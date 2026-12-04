@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <!-- 16-32px variant of icon.svg: full-bleed tile, larger mark and thicker frame so it stays legible.
+  <!-- 16-24px variant of icon.svg: full-bleed tile, larger mark and thicker frame so it stays legible.
        Optical-size exception, do not "fix" it to a double chevron: at 16-24px the two 56-unit chevrons of
        icon.svg collapse into one orange blob (a 16px pixel is 64 viewBox units, so the gap between the two
        strokes is sub-pixel). Here the mark uses a single, larger, centred chevron instead; the glyph is still

@@ -133,16 +133,16 @@ The deb package installs the app to `/opt/Moji Next`, the `moji-next` command, a
 
 **AUR** (Arch Linux): once the release workflow's AUR key is configured, it publishes `moji-next-bin`, which installs the same prebuilt package.
 
-**Nix** (flake, Linux x64): the flake wraps the AppImage published in the release, so nothing is compiled and no Node or pnpm is needed:
+**Nix** (flake, Linux x64): the flake wraps the AppImage published in the release, so nothing is compiled and no Node or pnpm is needed. The package lives on the `next` branch, which is the ref these commands use: the default branch `main` does not carry it, and no existing tag does either:
 
 ```bash
-nix profile install github:jvegaf/Moji
+nix profile install github:jvegaf/Moji/next
 ```
 
 As a system input:
 
 ```nix
-inputs.moji-next.url = "github:jvegaf/Moji";
+inputs.moji-next.url = "github:jvegaf/Moji/next";
 # ...
 environment.systemPackages = [ inputs.moji-next.packages.${pkgs.system}.default ];
 ```
@@ -153,6 +153,8 @@ With the overlay:
 nixpkgs.overlays = [ inputs.moji-next.overlays.default ];
 environment.systemPackages = [ pkgs.moji-next ];
 ```
+
+The branch follows the latest commit, so pin it when reproducibility matters: `github:jvegaf/Moji/next` accepts a `flake.lock` revision, and the immutable ref `github:jvegaf/Moji/v<version>` becomes usable as soon as a release tag points at a commit that contains the flake package. No such tag exists yet: the package was added after the last release, so the first tag that carries it is the next one.
 
 The package exists only for `x86_64-linux`, the only Linux binary the release publishes, and it installs the `moji-next` command, the menu entry, the icons and the metainfo. After a release, the only value to update in the flake is the AppImage hash.
 

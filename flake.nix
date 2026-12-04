@@ -113,11 +113,16 @@
         };
       });
 
-      # Guarded so a consumer on a system without the package still evaluates the overlay.
+      # Guarded so a consumer on a system without the package still evaluates the overlay. The
+      # system is read from `stdenv.hostPlatform`: forcing `prev.system` inside an overlay recurses
+      # in nixpkgs 26.05, and a `prev` without nixpkgs attributes has neither attribute.
       overlays.default =
         _final: prev:
-        nixpkgs.lib.optionalAttrs (builtins.elem prev.system packageSystems) {
-          moji-next = self.packages.${prev.system}.moji-next;
+        let
+          system = prev.stdenv.hostPlatform.system or prev.system or null;
+        in
+        nixpkgs.lib.optionalAttrs (system != null && builtins.elem system packageSystems) {
+          moji-next = self.packages.${system}.moji-next;
         };
     };
 }

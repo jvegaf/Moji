@@ -77,6 +77,8 @@ Ganchos en el upstream, a revisar en cada sincronización:
 
 El `flake.nix` de la raíz ofrece dos cosas: un entorno de desarrollo (`nix develop`) con Node, pnpm, just y git para trabajar en Linux y macOS con las herramientas del proyecto sin instalarlas en el sistema, y un paquete instalable (`packages.x86_64-linux.default`, con alias `moji-next`) que envuelve el AppImage ya publicado en el release. El paquete no compila nada: no ejecuta `pnpm install`, no descarga Electron y no usa el `electron` de nixpkgs, así que el consumidor lo instala sin build. Además del input del sistema, el flake expone `apps.x86_64-linux.default` y `overlays.default`. `flake.lock` fija la revisión de nixpkgs.
 
+Refs que publicamos: el paquete vive en la rama `next`, así que el ref que se documenta es `github:jvegaf/Moji/next`. La rama por omisión `main` no lo tiene, y ninguna etiqueta anterior lo tiene tampoco: `github:jvegaf/Moji` a secas falla hoy al instalar. La forma inmutable `github:jvegaf/Moji/vX.Y.Z` sirve recién cuando una etiqueta de release apunta a un commit que contiene el flake con el paquete; la primera que lo cumple es la del próximo release, así que hasta entonces la documentación no la presenta como si funcionara. Verificar el ref con `git ls-remote --heads origin next` antes de publicar un comando, en vez de suponerlo.
+
 Dos límites deliberados:
 
 - El paquete existe solo para `x86_64-linux`, la única arquitectura para la que el CI produce binario Linux. En el resto de los sistemas el paquete no existe (`overlays.default` no agrega nada) en vez de simularse.

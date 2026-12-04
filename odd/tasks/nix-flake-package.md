@@ -11,7 +11,7 @@ tres formas de consumo funcionen y estén documentadas textualmente:
 
 ```nix
 # como input del sistema
-inputs.moji-next.url = "github:jvegaf/Moji";
+inputs.moji-next.url = "github:jvegaf/Moji/next";
 environment.systemPackages = [ inputs.moji-next.packages.${pkgs.system}.default ];
 ```
 
@@ -22,7 +22,7 @@ environment.systemPackages = [ pkgs.moji-next ];
 ```
 
 ```sh
-nix profile install github:jvegaf/Moji
+nix profile install github:jvegaf/Moji/next
 ```
 
 `overlays.default` no debe romper la evaluación en un sistema donde el paquete no existe.
@@ -38,9 +38,9 @@ flake, y la URL del asset se deriva de ella:
 `https://github.com/jvegaf/Moji/releases/download/v<version>/Moji-Next-<version>-x86_64.AppImage`.
 El único dato que se actualiza por versión es el hash del AppImage.
 
-S4 — El devShell no cambia. `nix develop` sigue ofreciendo Node 22, pnpm 11, just y git en
-`x86_64-linux`, `aarch64-linux`, `x86_64-darwin` y `aarch64-darwin`, con la descripción y el `shellHook`
-actuales.
+S4 — El devShell no cambia. El bloque `devShells` queda igual: `nix develop` sigue ofreciendo Node 22, pnpm 11, just y git en
+`x86_64-linux`, `aarch64-linux`, `x86_64-darwin` y `aarch64-darwin`, con el mismo `shellHook`. La descripción del flake no está
+congelada: S1 exige que el flake anuncie el paquete, así que puede y debe nombrarlo.
 
 S5 — Paquete de escritorio completo. El resultado instala el ejecutable `moji-next` en `$out/bin`, una
 entrada `.desktop` con `StartupWMClass` y `MimeType` de Markdown, los iconos de `build/next/icons` y el
@@ -64,13 +64,22 @@ S8 — Marca y checks actuales. `pnpm run verify` sigue en verde: `scripts/check
 
 S9 — `nix build` no ensucia el repositorio. `.gitignore` ignora `/result`.
 
+S10 — Refs de consumo. Todo comando de instalación y snippet que publique la documentación apunta a un ref
+que contiene el paquete. Hoy es `github:jvegaf/Moji/next`, porque la rama por omisión `main` no tiene el
+paquete y ninguna etiqueta anterior tampoco; esto fija el ref de los tres snippets de S1, que conservan su
+forma. La forma inmutable (`github:jvegaf/Moji/vX.Y.Z`) se documenta con su condición real: sirve cuando una
+etiqueta de release apunta a un commit que contiene el flake con el paquete, y la primera que lo cumple es la
+del próximo release, así que no se presenta como si funcionara hoy. El ref se verifica con
+`git ls-remote --heads origin next` antes de publicarlo, no se supone, y un `nix profile install` contra el
+remoto no se declara exitoso mientras el mantenedor no haya empujado el commit.
+
 ## Tasks
 
 | ID | Qué | Specs | Ruta | Commit |
 | --- | --- | --- | --- | --- |
-| T1 | `flake.nix` (paquete, apps, overlay) + `.gitignore` + docs (`FORK.md`, `README.md`, `CHANGELOG.md`) | S1–S5, S7, S9 | writer | — |
-| T2 | Verificación observada: build, flake check, devShell, contenido instalado, humo bajo xvfb | S6, S8 | parent + verify | — |
-| T3 | Seguimiento de los hallazgos del review y del verifier | S1–S9 | writer | — |
+| T1 | `flake.nix` (paquete, apps, overlay) + `.gitignore` + docs (`FORK.md`, `README.md`, `CHANGELOG.md`) | S1–S5, S7, S9 | writer | `2db3046` |
+| T2 | Verificación observada: build, flake check, devShell, contenido instalado, humo bajo xvfb | S6, S8 | parent + verify | `2db3046` (verificación observada sobre ese commit) |
+| T3 | Corrección de los hallazgos del verificador independiente: recursión del overlay y refs de consumo | S1, S7, S10 | writer | pendiente |
 
 Pronóstico de líneas tocadas a mano (adiciones + borrados, sin archivos generados): ~125, una sola unidad de
 entrega.
@@ -92,3 +101,17 @@ los `.nix` de la raíz; el release `v1.9.1` publica `Moji-Next-1.9.1-x86_64.AppI
 junto a deb, pacman, universal zip y exe; el host tiene Nix 2.36.0 con `flakes` y `nix-command` habilitados
 y `appimageTools` existe en `nixpkgs` de 26.05; `package.json:3` declara `version: 1.9.1`; `electron-builder.yml:86-115`
 fija `executableName: moji-next`, los `mimeTypes` y el `.desktop` de `build/linux/`.
+
+L4 — El primer candidato, `2db3046`, fue aprobado y quedó quemado por el review nativo (linaje
+`review-b707b1cefb3e0c4b`). El verificador independiente encontró dos defectos. (1) `overlays.default`
+forzaba `prev.system` dentro del cuerpo del overlay; en nixpkgs 26.05 (`system` reemplazado por
+`stdenv.hostPlatform.system`) eso recursa. La expresión de reproducción
+`(import (builtins.getFlake "path:$PWD") { system = "x86_64-linux"; overlays = [ (builtins.getFlake "path:$PWD").overlays.default ]; }).hello.name`
+falla antes con `path '…-source/default.nix' does not exist`, porque `import` no acepta el attrset de un
+flake; con la forma correcta,
+`let f = builtins.getFlake "path:$PWD"; in (import f.inputs.nixpkgs { system = "x86_64-linux"; overlays = [ f.overlays.default ]; }).hello.name`,
+se observa `error: infinite recursion encountered` en `pkgs/top-level/aliases.nix:19`. El guard corregido es
+`prev.stdenv.hostPlatform.system or prev.system or null`, que además tolera un `prev` sin atributos de
+nixpkgs. (2) La documentación publicaba `github:jvegaf/Moji`, que resuelve a `main`, donde el flake no tiene
+paquete, y ninguna etiqueta existente lo tiene: el ref verdadero hoy es `github:jvegaf/Moji/next`. Se agregó
+S10 y se reescribió S4.

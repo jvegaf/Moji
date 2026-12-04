@@ -73,7 +73,7 @@ la imagen slim por defecto no trae git.
 | T3 | `packaging/aur/PKGBUILD` + `.install` + `pacman.depends` | S5 | writer | `c412c0d` (misma unidad que T2) |
 | T4 | `FORK.md`, `README.md`, `CHANGELOG.md` | S7 | writer | `185a286` |
 | T5 | Verificación: `act` real, `pnpm run verify`, `pnpm test`, verifier independiente, review | S1–S8 | parent + verify | — |
-| T6 | Seguimiento de los hallazgos del review y del verifier | S3, S3b, S5, S6 | writer | pendiente |
+| T6 | Seguimiento de los hallazgos del review y del verifier | S3, S3b, S5, S6 | writer | `b21a986` |
 
 ## Log
 

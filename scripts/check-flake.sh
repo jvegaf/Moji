@@ -55,9 +55,11 @@ for doc in $docs; do
   [ -f "$doc" ] || fail "scanned file '$doc' is missing, so the refs it publishes cannot be checked"
 done
 
-# This shell has no pipefail, so a pipeline reports only its last command: `grep` matching nothing
-# would still exit 0, leave `refs` empty, skip the loop below and print `check-flake: ok`. The
-# matches and the parsed refs are therefore checked explicitly instead of trusted from the pipeline.
+# `grep` exits 1 when it matches nothing, but that status never stops the script: the `matches=`
+# assignment is followed by `|| matches=`, so `set -e` is satisfied, and the `refs=` pipeline reports
+# only its last command (`sort -u`, which succeeds) because this shell has no pipefail. `refs` would
+# then be empty, the loop below would be skipped and the script would print `check-flake: ok`. The
+# matches and the parsed refs are therefore checked explicitly instead of trusted from the commands.
 matches=$(grep -ohE "$ref_pattern" $docs) || matches=
 refs=$(printf '%s\n' "$matches" |
   sed 's#^github:jvegaf/Moji/\([a-z0-9._-]*\).*#\1#' | sort -u)

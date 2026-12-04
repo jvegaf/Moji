@@ -1,7 +1,7 @@
-# Moji Plus: just recipes that mirror the npm scripts in package.json.
+# Moji Next: just recipes that mirror the pnpm scripts in package.json.
 #
-# Every recipe only delegates to its npm script (or to the sync script), so the
-# npm scripts stay the single source of truth for what each task does.
+# Every recipe only delegates to its pnpm script (or to the sync script), so the
+# pnpm scripts stay the single source of truth for what each task does.
 # Requires Node ^20.19.0 || >=22.12.0 (see "engines" in package.json).
 #
 # Note: just runs recipes with sh by default, including on Windows, so a POSIX
@@ -13,69 +13,69 @@
 default:
     @just --list
 
-# Install dependencies from the lockfile (npm ci) plus the Electron binary.
+# Install dependencies from the lockfile (pnpm install --frozen-lockfile) plus the Electron binary.
 install:
-    npm ci
+    pnpm install --frozen-lockfile
 
 # Run the app in development mode with hot reload.
 dev:
-    npm run dev
+    pnpm run dev
 
 # Run in development mode with the update flow mocked.
 dev-update:
-    npm run dev:update
+    pnpm run dev:update
 
 # Build main, preload and renderer bundles with electron-vite.
 build:
-    npm run build
+    pnpm run build
 
 # Type-check the project with tsc (no emit).
 typecheck:
-    npm run typecheck
+    pnpm run typecheck
 
 # Preview the production build.
 preview:
-    npm run preview
+    pnpm run preview
 
 # Run typecheck and the branding check (used before packaging).
 verify:
-    npm run verify
+    pnpm run verify
 
 # Regenerate the app icons from their sources.
 icons:
-    npm run icons
+    pnpm run icons
 
 # Generate the benchmark input corpus.
 benchmark-corpus:
-    npm run benchmark:corpus
+    pnpm run benchmark:corpus
 
 # Measure IPC transport performance.
 benchmark-ipc:
-    npm run benchmark:ipc
+    pnpm run benchmark:ipc
 
 # Build, generate the corpus and record a new benchmark baseline.
 benchmark-record:
-    npm run benchmark:record
+    pnpm run benchmark:record
 
 # Compare a benchmark run against the recorded baseline.
 benchmark-compare:
-    npm run benchmark:compare
+    pnpm run benchmark:compare
 
 # Package the app for every platform configured in electron-builder.
 dist:
-    npm run dist
+    pnpm run dist
 
 # Package the app for Windows only (see the sh note at the top of this file).
 dist-win:
-    npm run dist:win
+    pnpm run dist:win
 
 # Package the app for Linux only.
 dist-linux:
-    npm run dist:linux
+    pnpm run dist:linux
 
 # Package the app for macOS only.
 dist-mac:
-    npm run dist:mac
+    pnpm run dist:mac
 
 # Merge the upstream Moji changes into a sync branch; extra args go to the script.
 sync-upstream *args:

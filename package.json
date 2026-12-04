@@ -1,16 +1,16 @@
 {
-  "name": "moji-plus",
+  "name": "moji-next",
   "version": "1.8.0",
   "upstreamVersion": "1.0.7",
-  "desktopName": "moji-plus.desktop",
-  "description": "Moji+ (Moji Plus): a derivative of Moji, the clean cross-platform Markdown viewer and editor (React + Electron)",
+  "desktopName": "moji-next.desktop",
+  "description": "Moji+ (Moji Next): a derivative of Moji and Moji Plus, the clean cross-platform Markdown viewer and editor (React + Electron)",
   "homepage": "https://github.com/jacbmelo/Moji",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jacbmelo/Moji.git"
+    "url": "git+https://github.com/jvegaf/Moji.git"
   },
   "bugs": {
-    "url": "https://github.com/jacbmelo/Moji/issues"
+    "url": "https://github.com/jvegaf/Moji/issues"
   },
   "keywords": [
     "markdown",
@@ -20,13 +20,17 @@
     "desktop"
   ],
   "author": {
-    "name": "João Melo",
-    "url": "https://github.com/jacbmelo"
+    "name": "Jose Vega",
+    "url": "https://github.com/jvegaf"
   },
   "contributors": [
     {
       "name": "Alex Ishida",
       "url": "https://github.com/alexishida"
+    },
+    {
+      "name": "João Melo",
+      "url": "https://github.com/jacbmelo"
     }
   ],
   "license": "MIT",
@@ -42,15 +46,15 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "benchmark:corpus": "node scripts/generate-benchmark-corpus.cjs",
     "benchmark:ipc": "node scripts/measure-ipc-transport.cjs",
-    "benchmark:record": "npm run build && npm run benchmark:corpus && node scripts/run-benchmark.cjs --benchmark-corpus=.tmp/benchmark-corpus --benchmark-output=docs/baseline-v1.json",
+    "benchmark:record": "pnpm run build && pnpm run benchmark:corpus && node scripts/run-benchmark.cjs --benchmark-corpus=.tmp/benchmark-corpus --benchmark-output=docs/baseline-v1.json",
     "benchmark:compare": "node scripts/compare-benchmark.cjs",
     "preview": "node scripts/run-electron-vite.cjs preview",
-    "dist": "npm run verify && electron-vite build && electron-builder",
-    "dist:win": "npm run verify && electron-vite build && electron-builder --win",
-    "dist:linux": "npm run verify && electron-vite build && electron-builder --linux",
-    "dist:mac": "npm run verify && electron-vite build && electron-builder --mac",
+    "dist": "pnpm run verify && electron-vite build && electron-builder",
+    "dist:win": "pnpm run verify && electron-vite build && electron-builder --win",
+    "dist:linux": "pnpm run verify && electron-vite build && electron-builder --linux",
+    "dist:mac": "pnpm run verify && electron-vite build && electron-builder --mac",
     "icons": "node scripts/render-icons.cjs",
-    "verify": "npm run typecheck && node scripts/check-branding.cjs"
+    "verify": "pnpm run typecheck && node scripts/check-branding.cjs"
   },
   "dependencies": {
     "@codemirror/commands": "^6.7.1",

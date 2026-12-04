@@ -12,7 +12,7 @@
 
 <p align="center">A lightweight, clean desktop app for opening, reading, editing, and exporting Markdown files, on macOS, Windows, and Linux.</p>
 
-<p align="center"><strong>Current version:</strong> v1.8.0</p>
+<p align="center"><strong>Current version:</strong> v1.9.0</p>
 
 <p align="center">
   <picture>
@@ -27,14 +27,16 @@
 </p>
 
 <p align="center">
-  <strong>Download v1.8.0:</strong>
-  <a href="https://github.com/jvegaf/Moji/releases/download/v1.8.0/Moji-Next.Setup.1.8.0.exe">Windows</a>
+  <strong>Download v1.9.0:</strong>
+  <a href="https://github.com/jvegaf/Moji/releases/download/v1.9.0/Moji-Next.Setup.1.9.0.exe">Windows</a>
   ·
-  <a href="https://github.com/jvegaf/Moji/releases/download/v1.8.0/Moji-Next-1.8.0-universal.dmg">macOS (DMG)</a>
+  <a href="https://github.com/jvegaf/Moji/releases/download/v1.9.0/Moji-Next-1.9.0-universal.dmg">macOS (DMG)</a>
   ·
-  <a href="https://github.com/jvegaf/Moji/releases/download/v1.8.0/Moji-Next-1.8.0-x86_64.AppImage">Linux (AppImage)</a>
+  <a href="https://github.com/jvegaf/Moji/releases/download/v1.9.0/Moji-Next-1.9.0-x86_64.AppImage">Linux (AppImage)</a>
   ·
-  <a href="https://github.com/jvegaf/Moji/releases/download/v1.8.0/Moji-Next-1.8.0-amd64.deb">Linux (DEB)</a>
+  <a href="https://github.com/jvegaf/Moji/releases/download/v1.9.0/Moji-Next-1.9.0-amd64.deb">Linux (DEB)</a>
+  ·
+  <a href="https://github.com/jvegaf/Moji/releases/download/v1.9.0/Moji-Next-1.9.0-x64.pkg.tar.zst">Linux (pacman)</a>
 </p>
 
 <p align="center">

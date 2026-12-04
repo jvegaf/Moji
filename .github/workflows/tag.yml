@@ -1,0 +1,82 @@
+name: Tag
+
+# Merging a version bump releases it: this workflow tags the commit whose CI passed and starts the
+# release. It is triggered by `workflow_run`, not by `push`, because only a completed CI run can say
+# that this exact commit built and tested; a `push` trigger would run beside CI and could tag a
+# commit that then fails. The job below keeps only a successful CI on a `push` to `next`, so the CI
+# of a pull request never tags.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+# The tag is created and pushed with the built-in GITHUB_TOKEN: `contents: write` pushes it and
+# `actions: write` dispatches the release workflow. No secret, PAT or GitHub App is involved.
+permissions:
+  contents: write
+  actions: write
+
+# Tag creation must not be cancelled halfway, between `git tag` and `git push`, so a run is never
+# interrupted; its own group serializes runs, so two merges cannot create the same version twice.
+concurrency:
+  group: tag-version
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    name: Tag the package version
+    # All three conditions matter: the CI run must have succeeded, it must come from a `push` (a
+    # pull-request run must never tag), and that push must be on `next`.
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'next'
+    runs-on: ubuntu-latest
+    steps:
+      # The exact commit CI validated, not the current tip of `next`, which may already be a newer
+      # commit whose own CI has not finished.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Create and push the version tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="v$(node -p "require('./package.json').version")"
+          # The remote is asked, not a local tag list: a fresh checkout has no tags, and a tag list
+          # fetched earlier could be stale. Both probes below turn the expected non-zero exit into
+          # an explicit flag inside an if/else, so the failure never kills the script under `set -e`
+          # and is never swallowed either.
+          if git ls-remote --exit-code --tags origin "refs/tags/${TAG}" > /dev/null; then
+            TAG_EXISTS=true
+          else
+            TAG_EXISTS=false
+          fi
+          # A tag on its own does not mean the release was started: the dispatch below is a separate
+          # step, and if it fails the tag is already pushed. Asking whether a release exists for the
+          # tag is what turns a rerun into a repair instead of a no-op, and it is also what keeps an
+          # already shipped release from being rebuilt.
+          if gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" > /dev/null 2>&1; then
+            RELEASE_EXISTS=true
+          else
+            RELEASE_EXISTS=false
+          fi
+          if [ "${RELEASE_EXISTS}" = "true" ]; then
+            echo "::notice::The tag ${TAG} and its release already exist; nothing to tag or release."
+            exit 0
+          fi
+          if [ "${TAG_EXISTS}" = "true" ]; then
+            echo "::notice::The tag ${TAG} exists without a release; dispatching the release without tagging again."
+          else
+            # `git tag -a` records a tagger, so it needs an identity. The fork publishes no email
+            # address, so the commit uses the GitHub noreply form, as release.yml does.
+            git config user.name "Jose Vega"
+            git config user.email "${GITHUB_ACTOR_ID}+${GITHUB_ACTOR}@users.noreply.github.com"
+            git tag -a "${TAG}" -m "Moji Next ${TAG#v}"
+            git push origin "${TAG}"
+          fi
+          # Pushing the tag does NOT start release.yml: GitHub does not run workflows for events the
+          # GITHUB_TOKEN produces, and only `workflow_dispatch` and `repository_dispatch` escape
+          # that rule. The release is started explicitly instead, on the tag that now exists.
+          gh workflow run release.yml --ref "${TAG}" --repo "${GITHUB_REPOSITORY}"

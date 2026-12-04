@@ -6,11 +6,15 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-04 — based on Moji 1.0.7
+
 ### Added
 
 - Continuous integration on GitHub Actions: every push and pull request to `next` runs the type and brand checks, the test suite and the build on Node 22.x with pnpm 11.
 - Releases are built from a `vX.Y.Z` tag on Linux, Windows and macOS, and the GitHub release only becomes public when the three builds succeed, so a broken artifact never reaches the update check.
+- Merging a version bump now releases it: once CI is green on `next`, a workflow tags that commit with the version in `package.json` and starts the release, and the tag is skipped when it already exists.
 - An AUR package, `moji-next-bin`, built from the published Linux package and its metainfo and published by the release workflow when the AUR key is configured.
+- A Nix development shell (`nix develop`) with Node, pnpm, `just` and git, for working on Linux and macOS without installing the toolchain on the system. It is a development environment only, not a hermetic build.
 
 ### Fixed
 

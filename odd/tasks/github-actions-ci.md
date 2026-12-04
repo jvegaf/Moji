@@ -54,11 +54,11 @@ la imagen slim por defecto no trae git.
 
 | ID | Qué | Specs | Ruta | Commit |
 | --- | --- | --- | --- | --- |
-| T1 | `.github/workflows/ci.yml` | S1, S2, S8 | writer | pendiente |
-| T2 | `.github/workflows/release.yml` | S3, S4 | writer | pendiente |
-| T3 | `packaging/aur/PKGBUILD` + integración AUR en el release | S5, S6 | writer | pendiente |
-| T4 | `FORK.md`, `README.md`, `CHANGELOG.md` | S7 | writer | pendiente |
-| T5 | Verificación: `act`, `pnpm run verify`, `pnpm test`, verifier independiente | S1–S8 | parent + verify | — |
+| T1 | `.github/workflows/ci.yml` + `.actrc` | S1, S2, S8 | writer | `929f0e3` |
+| T2 | `.github/workflows/release.yml` | S3, S4, S6 | writer | `c412c0d` |
+| T3 | `packaging/aur/PKGBUILD` + `.install` + `pacman.depends` | S5 | writer | `c412c0d` (misma unidad que T2) |
+| T4 | `FORK.md`, `README.md`, `CHANGELOG.md` | S7 | writer | `185a286` |
+| T5 | Verificación: `act` real, `pnpm run verify`, `pnpm test`, verifier independiente, review | S1–S8 | parent + verify | — |
 
 ## Log
 
@@ -87,3 +87,16 @@ L5 — Evidencia recogida antes de escribir código: `odd/rules/FORK.md:106` dic
 AUR (RPC v5: solo existe un `moji` no relacionado, de `microck/moji`); `build/linux/moji-next.desktop`,
 `build/metainfo/dev.jvegaf.mojinext.metainfo.xml` y `build/next/icons/` ya existen y los instala el paquete
 pacman.
+
+L6 — `jvegaf/Moji` tiene etiquetas pero **ninguna release de GitHub**: `/releases/latest` redirige a la lista
+de releases y los tres assets de `v1.8.0` (AppImage, deb, exe) devuelven 404. El `sha256sums` del PKGBUILD
+del repo lleva `SKIP` por eso, y el workflow sustituye los digests reales antes de empujar a AUR; el
+metainfo del tag `v1.8.0` también da 404 porque el archivo se agregó después de esa etiqueta.
+
+L7 — Verificación observada, no supuesta. `act` real del workflow de validación: Node `v22.23.5`, pnpm
+`11.29.0`, `pnpm install --frozen-lockfile` en 25.7 s, `# tests 26 · # pass 26 · # fail 0`,
+`check-branding: ok`, build en 21.7 s, job succeeded. `makepkg --printsrcinfo` del PKGBUILD corrió en
+`archlinux:base-devel` como usuario sin privilegios y produjo `.SRCINFO`; los 31 `depends` resuelven en el
+sync DB de Arch, y `http-parser` y `libappindicator-gtk3` ya no existen. Los jobs de release (Windows,
+macOS, push a AUR) no son ejecutables en local: ahí la verificación es estructural y el verifier
+independiente revisa el contrato, no una ejecución.

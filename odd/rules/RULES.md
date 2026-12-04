@@ -1,171 +1,171 @@
-# Regras para IA
+# Reglas para IA
 
-Este arquivo e a fonte oficial das regras do projeto.
+Este archivo es la fuente oficial de las reglas del proyecto.
 
-Projeto atual: Moji Next, aplicativo desktop Electron + React + TypeScript para abrir, visualizar, editar e exportar arquivos Markdown. Versao derivada do Moji, de Alex Ishida, e do Moji Plus, de Joao Melo.
+Proyecto actual: Moji Next, aplicación de escritorio Electron + React + TypeScript para abrir, visualizar, editar y exportar archivos Markdown. Versión derivada de Moji, de Alex Ishida, y de Moji Plus, de João Melo.
 
-## Regras Gerais
+## Reglas generales
 
-- Responder e alterar com base no estado real do repositorio.
-- Antes de documentar feature, confirmar se esta integrada no fluxo principal, nao apenas presente em componente isolado.
-- Manter alteracoes pequenas e alinhadas ao pedido.
-- Preservar mudancas locais de usuario; nao reverter arquivos fora do escopo solicitado.
-- Preferir `rg` para localizar arquivos/texto.
-- Usar `pnpm run typecheck` (ou `pnpm run verify`, que corre o typecheck e o `scripts/check-branding.cjs`) para validar TypeScript quando houver alteracao em codigo. Ha dois ficheiros de testes automatizados: `electron/settingsMigration.test.ts`, sobre a migracao de definicoes, e `scripts/agentConfig.test.ts`, sobre a disposicao da configuracao de agentes (regras, specs, historico e skills). Correr os dois com `pnpm test` (precisa de Node 22.18 ou mais recente, porque executa TypeScript sem build; em Node 20.19, que o `engines` tambem permite, `pnpm run verify` e a verificacao que funciona). Nao presumir cobertura de testes para o resto da app; estender o harness exige uma razao e um pedido explicito.
+- Responder y alterar con base en el estado real del repositorio.
+- Antes de documentar una característica, confirmar si está integrada en el flujo principal, no sólo presente en un componente aislado.
+- Mantener alteraciones pequeñas y alineadas al pedido.
+- Preservar cambios locales del usuario; no revertir archivos fuera del alcance solicitado.
+- Preferir `rg` para localizar archivos/texto.
+- Usar `pnpm run typecheck` (o `pnpm run verify`, que ejecuta el typecheck y el `scripts/check-branding.cjs`) para validar TypeScript cuando haya alteración en código. Hay dos archivos de pruebas automatizadas: `electron/settingsMigration.test.ts`, sobre la migración de las definiciones, y `scripts/agentConfig.test.ts`, sobre la disposición de la configuración de agentes (reglas, specs, histórico y skills). Ejecutar los dos con `pnpm test` (necesita Node 22.18 o más reciente, porque ejecuta TypeScript sin build; en Node 20.19, que el `engines` también permite, `pnpm run verify` es la verificación que funciona). No presumir cobertura de pruebas para el resto de la app; extender el arnés exige una razón y un pedido explícito.
 
-## Stack e Arquitetura
+## Stack y Arquitectura
 
-### Main Process (`electron/`)
+### Proceso principal (`electron/`)
 
-- `main.ts`: janela (`BrowserWindow` 1000x760, min 640x480, sem title bar nativa: `titleBarStyle: 'hidden'` com semaforos via `trafficLightPosition` no macOS e `titleBarOverlay` no Windows/Linux; estado de fullscreen enviado ao renderer por `IPC.fullscreenChanged`), single-instance lock com forward de argumentos de arquivo, handlers IPC (via wrapper que so aceita eventos vindos da janela do app), abertura via dialogo nativo, CLI (`process.argv`), evento `open-file` (macOS/Linux), drag-drop (via `webUtils.getPathForFile`) e menu de aplicacao (apenas no macOS; Windows e Linux ficam sem menu).
-- `preload.ts`: expoe API segura ao renderer via `contextBridge` com tipagem completa (`RendererApi`).
-- `shared.ts`: tipos e constantes compartilhados entre main, preload e renderer (`Settings`, `ExportFormat`, `SUPPORTED_LANGUAGES`, canais `IPC`, formatos/tamanhos de exportacao, tipos de progresso de abertura/exportacao/atualizacao, tipos de draft (`AutoSaveDraft`, `RestoredDraft`), sessao (`SessionState`, `SessionEntry`), alteracoes externas (`DocumentChangedEvent`, `SaveOptions`) e metricas de performance).
-- `ipcInput.ts`: normaliza valores vindos do renderer por IPC (`sanitizeSettingsPatch`, `sanitizeSession`, `sanitizeDraft`, `suggestedMarkdownName`, `isMarkdown`). Todo payload do renderer passa por aqui antes de ser persistido ou usado em dialogo nativo.
-- `assetPaths.ts` / `assetCache.ts`: autorizacao e cache do protocolo `moji-asset://` (`assetPathFromUrl`, `isPathWithin`, `authorizedAsset`, `assetContentType`, `AssetCache`). Resolve por `realpath` e so serve imagem dentro de diretorio liberado pelo documento aberto; cache evita releitura de disco por metadado (tamanho/mtime).
-- `documentStream.ts` / `documentDecoder.ts`: leitura de arquivo em chunks (`readFileChunks`) entregue ao renderer via `MessagePort` como bytes UTF-8 (canal `file:read-path-stream`), evitando materializar a string inteira no main; `stripLeadingBom` remove BOM de UTF-8 com assinatura.
-- `documentWatcher.ts`: `DocumentWatcher` observa as pastas dos documentos abertos (nao o ficheiro, para sobreviver a guardar atomico por rename) e compara com a versao conhecida pelo renderer (`size`/`mtimeMs`/sha256 registados no fim do stream de leitura e apos cada save). Notifica `IPC.documentChanged` (`modified`/`deleted`) so quando os bytes mudam, sem repetir o mesmo estado; `checkAll` corre no `focus` da janela como fallback para `fs.watch`.
-- `openPool.ts`: `mapWithConcurrency` para abrir multiplos arquivos em paralelo com limite de concorrencia, usado no fluxo de abertura em lote (`openManyProgress`/`openManyDone`).
-- `fileCapabilities.ts`: deteccao de capacidades do sistema de arquivos relevantes para abertura/gravacao.
-- `settings.ts`: persiste configuracoes do usuario em `settings.json` no `userData`; resolve idioma inicial a partir do locale do SO; aplica limites numericos (`boundedNumber`).
-- `drafts.ts` / `draftStore.ts` / `draftJournal.ts` / `draftCapacity.ts`: persistem rascunhos internos de documentos sem caminho e das alteracoes por guardar de ficheiros (com `path` e `baseHash`, o hash da versao do disco sobre a qual as edicoes foram feitas) em `drafts/` no `userData`. `draftJournal` grava um journal append-only de edicoes (`appendDraftEdits`) em vez de reescrever o rascunho inteiro a cada tick; `draftCapacity` calcula limites de memoria/disco (`DraftPersistProblem`) e recusa a escrita quando a maquina nao comporta o resultado, sempre informando os numeros por tras da recusa.
-- `export.ts`: exporta documento ativo como PDF (via `printToPDF` em `BrowserWindow` oculta), PNG (via captura em fatias + worker de PNG) ou HTML (escrita direta). Suporta A4/Letter/Legal e portrait/landscape, com progresso por fase (`ExportPhase`) reportado ao renderer.
-- `png.ts` / `pngWorker.ts` / `pngScanlines.ts` / `pngScanlineConverter.ts`: codificacao PNG da exportacao rodando o loop de pixels (`toScanlines`) em `worker_threads`, isolado do encoder para poder ser reutilizado e testado isoladamente.
-- `benchmark.ts` / `performance.ts`: coleta local de metricas de performance (`PerformanceMetric`/`PerformanceReport`, nunca com conteudo de documento, caminhos ou dados do usuario) e scripts de benchmark (`benchmark:corpus`, `benchmark:ipc`, `benchmark:record`, `benchmark:compare`) fora do bundle do app.
-- `updater.ts`: gerencia verificacao, download e instalacao de GitHub Releases com `electron-updater`; habilitado apenas em Windows NSIS empacotado e Linux AppImage.
+- `main.ts`: ventana (`BrowserWindow` 1000x760, min 640x480, sin title bar nativa: `titleBarStyle: 'hidden'` con semáforos vía `trafficLightPosition` en macOS y `titleBarOverlay` en Windows/Linux; estado de fullscreen enviado al renderer por `IPC.fullscreenChanged`), single-instance lock con forward de argumentos de archivo, handlers IPC (vía wrapper que sólo acepta eventos venidos de la ventana de la app), apertura vía diálogo nativo, CLI (`process.argv`), evento `open-file` (macOS/Linux), drag-drop (vía `webUtils.getPathForFile`) y menú de aplicación (sólo en macOS; Windows y Linux quedan sin menú).
+- `preload.ts`: expone API segura al renderer vía `contextBridge` con tipado completo (`RendererApi`).
+- `shared.ts`: tipos y constantes compartidos entre main, preload y renderer (`Settings`, `ExportFormat`, `SUPPORTED_LANGUAGES`, canales `IPC`, formatos/tamaños de exportación, tipos de progreso de apertura/exportación/actualización, tipos de draft (`AutoSaveDraft`, `RestoredDraft`), sesión (`SessionState`, `SessionEntry`), alteraciones externas (`DocumentChangedEvent`, `SaveOptions`) y métricas de performance).
+- `ipcInput.ts`: normaliza valores venidos del renderer por IPC (`sanitizeSettingsPatch`, `sanitizeSession`, `sanitizeDraft`, `suggestedMarkdownName`, `isMarkdown`). Todo payload del renderer pasa por aquí antes de ser persistido o usado en diálogo nativo.
+- `assetPaths.ts` / `assetCache.ts`: autorización y caché del protocolo `moji-asset://` (`assetPathFromUrl`, `isPathWithin`, `authorizedAsset`, `assetContentType`, `AssetCache`). Resuelve por `realpath` y sólo sirve imagen dentro de directorio liberado por el documento abierto; la caché evita relectura de disco por metadato (tamaño/mtime).
+- `documentStream.ts` / `documentDecoder.ts`: lectura de archivo en chunks (`readFileChunks`) entregada al renderer vía `MessagePort` como bytes UTF-8 (canal `file:read-path-stream`), evitando materializar la cadena entera en el main; `stripLeadingBom` remueve BOM de UTF-8 con firma.
+- `documentWatcher.ts`: `DocumentWatcher` observa las carpetas de los documentos abiertos (no el archivo, para sobrevivir a guardado atómico por rename) y compara con la versión conocida por el renderer (`size`/`mtimeMs`/sha256 registrados al final del stream de lectura y después de cada save). Notifica `IPC.documentChanged` (`modified`/`deleted`) sólo cuando los bytes cambian, sin repetir el mismo estado; `checkAll` corre en el `focus` de la ventana como fallback para `fs.watch`.
+- `openPool.ts`: `mapWithConcurrency` para abrir múltiples archivos en paralelo con límite de concurrencia, usado en el flujo de apertura en lote (`openManyProgress`/`openManyDone`).
+- `fileCapabilities.ts`: detección de capacidades del sistema de archivos relevantes para apertura/grabación.
+- `settings.ts`: persiste ajustes del usuario en `settings.json` en el `userData`; resuelve idioma inicial a partir del locale del SO; aplica límites numéricos (`boundedNumber`).
+- `drafts.ts` / `draftStore.ts` / `draftJournal.ts` / `draftCapacity.ts`: persisten drafts internos de documentos sin ruta y de las alteraciones por guardar de archivos (con `path` y `baseHash`, el hash de la versión del disco sobre la que las ediciones fueron hechas) en `drafts/` en el `userData`. `draftJournal` graba un journal append-only de ediciones (`appendDraftEdits`) en vez de reescribir el draft entero a cada tick; `draftCapacity` calcula límites de memoria/disco (`DraftPersistProblem`) y rechaza la grabación cuando la máquina no soporta el resultado, siempre informando los números detrás del rechazo.
+- `export.ts`: exporta documento activo como PDF (vía `printToPDF` en `BrowserWindow` oculta), PNG (vía captura en porciones + worker de PNG) u HTML (grabación directa). Soporta A4/Letter/Legal y portrait/landscape, con progreso por fase (`ExportPhase`) reportado al renderer.
+- `png.ts` / `pngWorker.ts` / `pngScanlines.ts` / `pngScanlineConverter.ts`: codificación PNG de la exportación ejecutando el loop de píxeles (`toScanlines`) en `worker_threads`, aislado del encoder para poder ser reutilizado y probado aisladamente.
+- `benchmark.ts` / `performance.ts`: recolección local de métricas de performance (`PerformanceMetric`/`PerformanceReport`, nunca con contenido de documento, rutas o datos del usuario) y scripts de benchmark (`benchmark:corpus`, `benchmark:ipc`, `benchmark:record`, `benchmark:compare`) fuera del bundle de la app.
+- `updater.ts`: gestiona verificación, descarga e instalación de GitHub Releases con `electron-updater`; habilitado sólo en Windows NSIS empaquetado y Linux AppImage.
 
 ### Renderer (`src/`)
 
-- `App.tsx`: estado principal (documentos, aba ativa, modo view/edit/split/search/export, tema Markdown, drag-drop, outline scroll-spy, contagem de palavras/linhas/tokens, progresso de abertura/exportacao, estado de atualizacao).
-- `src/components/`: componentes React incluindo `AboutDialog`, `ConfirmDialog`, `DocumentTabs`, `Editor`, `ExportDialog`, `ExternalChangeDialog`, `ExportProgress`, `FontSizeButton`, `MermaidDiagramDialog`, `OpenProgress`, `OutlineTree`, `Preview`, `SettingsButton`, `SettingsDialog`, `Sidebar`, `SplitView`, `StatusBar`, `TopBar`, `UpdateNotice`, `Welcome`, `icons`.
-- `SplitView.tsx`: exibe editor e preview lado a lado durante a edicao (controlado por `settings.splitView`), com divisor ajustavel (`settings.splitRatio`, 20-80%) e largura minima de workspace (`SPLIT_MIN_WIDTH_PX`) abaixo da qual o split nao cabe.
-- `src/lib/`: utilitarios incluindo `draftEdits`, `draftFailure`, `editorIndent`, `exportHtml`, `markdown`, `markdownCore`, `markdownWorkerClient`/`markdownWorkerProtocol` (renderizacao Markdown em worker), `mermaid`/`mermaidGuide`, `outline`, `performanceMetrics`, `previewLayoutMetrics`, `previewSchedule`, `previewScroll`, `previewSearch`, `previewSelection`, `previewVirtualization`, `search`, `splitScroll` (sincroniza rolagem entre editor e preview no split view), `useDebounced`.
-- `src/locales/`: arquivos JSON de traducao para todos os idiomas definidos em `SUPPORTED_LANGUAGES`.
-- `src/styles/`: `theme.css` (tokens), `markdown.css` (preview/exportacao), `app.css` (layout).
-- `src/types/`: `api.d.ts` (tipagem da API do preload), `vite-env.d.ts`.
+- `App.tsx`: estado principal (documentos, pestaña activa, modo view/edit/split/search/export, tema Markdown, drag-drop, outline scroll-spy, conteo de palabras/líneas/tokens, progreso de apertura/exportación, estado de actualización).
+- `src/components/`: componentes React incluyendo `AboutDialog`, `ConfirmDialog`, `DocumentTabs`, `Editor`, `ExportDialog`, `ExternalChangeDialog`, `ExportProgress`, `FontSizeButton`, `MermaidDiagramDialog`, `OpenProgress`, `OutlineTree`, `Preview`, `SettingsButton`, `SettingsDialog`, `Sidebar`, `SplitView`, `StatusBar`, `TopBar`, `UpdateNotice`, `Welcome`, `icons`.
+- `SplitView.tsx`: muestra editor y preview lado a lado durante la edición (controlado por `settings.splitView`), con divisor ajustable (`settings.splitRatio`, 20-80%) y ancho mínimo de workspace (`SPLIT_MIN_WIDTH_PX`) por debajo del cual el split no cabe.
+- `src/lib/`: utilitarios incluyendo `draftEdits`, `draftFailure`, `editorIndent`, `exportHtml`, `markdown`, `markdownCore`, `markdownWorkerClient`/`markdownWorkerProtocol` (renderización Markdown en worker), `mermaid`/`mermaidGuide`, `outline`, `performanceMetrics`, `previewLayoutMetrics`, `previewSchedule`, `previewScroll`, `previewSearch`, `previewSelection`, `previewVirtualization`, `search`, `splitScroll` (sincroniza scroll entre editor y preview en el split view), `useDebounced`.
+- `src/locales/`: archivos JSON de traducción para todos los idiomas definidos en `SUPPORTED_LANGUAGES`.
+- `src/styles/`: `theme.css` (tokens), `markdown.css` (preview/exportación), `app.css` (layout).
+- `src/types/`: `api.d.ts` (tipado de la API del preload), `vite-env.d.ts`.
 
-### Demais diretorios
+### Otros directorios
 
-- `samples/`: documentos Markdown de referencia empacotados com o app.
-- `scripts/`: scripts auxiliares para `electron-vite`, instalacao do binario do Electron e benchmarks (`generate-benchmark-corpus`, `measure-ipc-transport`, `run-benchmark`, `compare-benchmark`).
-- `build/`: icones e recursos para `electron-builder`.
-- `odd/specs/`: especificacoes de comportamento atuais.
+- `samples/`: documentos Markdown de referencia empaquetados con la app.
+- `scripts/`: scripts auxiliares para `electron-vite`, instalación del binario de Electron y benchmarks (`generate-benchmark-corpus`, `measure-ipc-transport`, `run-benchmark`, `compare-benchmark`).
+- `build/`: íconos y recursos para `electron-builder`.
+- `odd/specs/`: especificaciones de comportamiento actuales.
 
-### Stack tecnica
+### Stack técnica
 
-- Markdown renderizado por `markdown-it` com plugins (`markdown-it-anchor`, `markdown-it-task-lists`, `markdown-it-footnote`, `markdown-it-deflist`, `markdown-it-sub`, `markdown-it-sup`, `markdown-it-mark`, `markdown-it-ins`, `markdown-it-abbr`, `markdown-it-emoji`, `markdown-it-texmath`), formulas LaTeX via `katex`, codigo destacado com `highlight.js`, diagramas com `mermaid` e HTML sanitizado com `DOMPurify`. A renderizacao roda em worker (`markdownWorkerClient`/`markdownWorkerProtocol`) para nao bloquear a UI em documentos grandes.
-- Editor baseado em CodeMirror 6 (`@codemirror/commands`, `@codemirror/lang-markdown`, `@codemirror/search`).
-- Internacionalizacao com `i18next` + `react-i18next`.
-- Build/desenvolvimento com `electron-vite`.
-- Empacotamento com `electron-builder` (NSIS para Windows, AppImage/deb para Linux, DMG/ZIP universal para macOS).
-- Atualizacao automatica com `electron-updater` e metadados publicados em GitHub Releases. Indisponivel no macOS: builds nao assinados nao podem se auto-atualizar.
-- Node exigido: `^20.19.0 || >=22.12.0` (Vite 7 / electron-vite 5, e `require()` de ESM no empacotamento). Declarado em `engines` no `package.json`.
+- Markdown renderizado por `markdown-it` con plugins (`markdown-it-anchor`, `markdown-it-task-lists`, `markdown-it-footnote`, `markdown-it-deflist`, `markdown-it-sub`, `markdown-it-sup`, `markdown-it-mark`, `markdown-it-ins`, `markdown-it-abbr`, `markdown-it-emoji`, `markdown-it-texmath`), fórmulas LaTeX vía `katex`, código destacado con `highlight.js`, diagramas con `mermaid` y HTML sanitizado con `DOMPurify`. La renderización corre en worker (`markdownWorkerClient`/`markdownWorkerProtocol`) para no bloquear la UI en documentos grandes.
+- Editor basado en CodeMirror 6 (`@codemirror/commands`, `@codemirror/lang-markdown`, `@codemirror/search`).
+- Internacionalización con `i18next` + `react-i18next`.
+- Build/desarrollo con `electron-vite`.
+- Empaquetado con `electron-builder` (NSIS para Windows, AppImage/deb para Linux, DMG/ZIP universal para macOS).
+- Actualización automática con `electron-updater` y metadatos publicados en GitHub Releases. Indisponible en macOS: builds no firmadas no pueden autoactualizarse.
+- Node exigido: `^20.19.0 || >=22.12.0` (Vite 7 / electron-vite 5, y `require()` de ESM en el empaquetado). Declarado en `engines` en el `package.json`.
 
-### Formatos de exportacao suportados
+### Formatos de exportación soportados
 
-`pdf`, `html`, `png` (definido em `ExportFormat` no `electron/shared.ts`).
+`pdf`, `html`, `png` (definido en `ExportFormat` en `electron/shared.ts`).
 
-### Idiomas suportados
+### Idiomas soportados
 
-`en`, `en-GB`, `pt-BR`, `pt-PT`, `es`, `fr`, `de`, `it`, `nl`, `ar`, `hi`, `ja`, `zh`, `zh-TW`, `ru` (definido em `SUPPORTED_LANGUAGES` no `electron/shared.ts`).
+`en`, `en-GB`, `pt-BR`, `pt-PT`, `es`, `fr`, `de`, `it`, `nl`, `ar`, `hi`, `ja`, `zh`, `zh-TW`, `ru` (definido en `SUPPORTED_LANGUAGES` en `electron/shared.ts`).
 
-## Regras de Codigo
+## Reglas de Código
 
-- Escrever codigo claro, organizado e de facil manutencao.
-- Respeitar a estrutura atual: `electron/main.ts` para janela/IPC/ciclo de vida; `electron/preload.ts` para ponte segura; `electron/shared.ts` para tipos/contratos; `electron/settings.ts` para persistencia; `electron/export.ts` para exportacao; `src/` para renderer/componentes/libs/estilos/locales.
-- Manter `nodeIntegration: false`, `contextIsolation: true` e `sandbox: true` no renderer.
+- Escribir código claro, organizado y de fácil mantenimiento.
+- Respetar la estructura actual: `electron/main.ts` para ventana/IPC/ciclo de vida; `electron/preload.ts` para puente seguro; `electron/shared.ts` para tipos/contratos; `electron/settings.ts` para persistencia; `electron/export.ts` para exportación; `src/` para renderer/componentes/libs/estilos/locales.
+- Mantener `nodeIntegration: false`, `contextIsolation: true` y `sandbox: true` en el renderer.
 - Sanitizar HTML renderizado antes de usar `dangerouslySetInnerHTML`.
-- Abrir links externos no navegador do sistema (`shell.openExternal`), nao dentro do app.
-- Tratar arquivos suportados como `.md` e `.markdown`.
-- Proteger fechamento de documento/app quando houver alteracoes nao salvas (fluxo `requestClose` -> `confirmClose` -> `forceQuit`).
-- Distinguir fechar janela de encerrar app: no macOS a janela fechada nao encerra o processo. Toda saida (Cmd+Q, Quit do Dock, `before-quit`) passa por `requestQuit` -> guarda de nao salvos -> `app.quit()`.
-- Menu de aplicacao existe apenas no macOS, onde o sistema roteia os atalhos de area de transferencia (Cmd+C/V/X/A) pelo menu; sem ele o renderer nunca os recebe. Manter os roles padrao de Edit ao mexer no menu.
-- Ao adicionar formato de exportacao, atualizar `ExportFormat` em `electron/shared.ts`, filtros em `electron/export.ts`, UI em `ExportDialog.tsx`, traducoes nos locales e documentacao.
-- Ao adicionar idioma, atualizar `SUPPORTED_LANGUAGES` em `electron/shared.ts`, criar locale JSON em `src/locales/` e documentar.
-- Paineis inline do workspace (exportacao, configuracoes, sobre) compartilham a estrutura de `.export-dialog`; reutilizar esse padrao ao criar novos.
-- Exibir a versao do app a partir de `package.json`, nao com string fixa.
-- Ao modificar `electron/shared.ts`, verificar consistencia com `electron/preload.ts` (API exposta) e handlers em `electron/main.ts`.
-- Configuracoes de usuario persistem via `electron/settings.ts` em JSON; adicionar novos campos com valores default e validacao de limites (`boundedNumber`).
-- Lista de arquivos recentes usa `settings.recentFiles`, limite `MAX_RECENT_FILES` em `electron/shared.ts`, e deve manter caminhos deduplicados em ordem mais-recente primeiro.
-- Dialogos nativos de abrir, salvar como e exportar usam `settings.lastDialogDirectory`; lembrar diretorio apos operacao concluida ou caminho escolhido.
-- Guias Markdown em `samples/` abrem no modo editor com split view ativado, mostrando codigo-fonte somente leitura e preview lado a lado quando houver largura suficiente. Permitir selecao, copia, busca e rolagem sincronizada; nao permitir edicao, substituicao, atalhos de formatacao, salvar ou salvar como sobre recursos empacotados.
-- Novos documentos sem arquivo devem receber titulo localizado: o primeiro usa `app.untitled`; os seguintes usam o mesmo titulo com sequencia crescente.
-- Documentos sem arquivo usam rascunho interno de recuperacao por padrao (`settings.autoSave`); reabrem na proxima sessao e removem o rascunho ao salvar como arquivo, fechar a aba ou descartar. Fechar a aba de um documento com conteudo pergunta sempre (guardar/descartar/cancelar), mesmo com rascunho gravado; so sair confia no rascunho e nao pergunta. Edicoes sao gravadas via journal append-only (`draftJournal.ts`) sempre que possivel; cair para gravacao integral do rascunho apenas quando o journal reportar `out-of-sync` ou `unknown-draft`.
-- Ficheiros com alteracoes por guardar tambem usam rascunho com `settings.autoSave`: sair nao pergunta e reabrem com as alteracoes, mesmo com `settings.reopenFiles` desligado; fechar o separador continua a perguntar. Quando o ficheiro volta a ficar igual ao disco (guardar, recarregar ou desfazer), o rascunho e removido e o documento recebe um `draftId` novo (o `DraftStore` nunca reutiliza ids).
-- Sessao: `settings.session` guarda os separadores (`path` e/ou `draftId`) e o ativo; o arranque restaura-os por essa ordem. Ficheiros sem rascunho so reabrem com `settings.reopenFiles`. Nunca gravar a sessao antes de a restaurar.
-- Disposicao: `settings.viewMode` (gravado so com documentos abertos), `settings.outlineVisible`, `settings.previewFluidWidth` e `settings.windowMaximized` (este gravado pelo main) sao restaurados no arranque.
-- Posicao de leitura por documento: linha do codigo-fonte (fracionaria) no topo da vista, a mesma coordenada de `splitScroll.ts`, guardada em `session.documents[].scrollLine` (com debounce e ao sair) e reposta ao ativar o separador. Durante a reposicao, ignorar o scroll desse separador.
-- Estado alterado compara o texto com `savedContent` (normalizado para `\n`, como o CodeMirror), so quando o comprimento coincide, para desfazer ate ao original limpar a marca.
-- Recusa de gravacao de rascunho (`DraftPersistProblem`) deve sempre informar a razao (`memory-budget`/`disk-space`) e os numeros envolvidos (`requiredBytes`/`availableBytes`) para a UI, nunca um erro generico.
-- Alteracoes externas a documentos abertos: documento sem alteracoes locais recarrega em silencio com aviso; com alteracoes locais ou ficheiro removido, `ExternalChangeDialog` pergunta (recarregar/guardar/guardar como/manter) apenas para o separador ativo, nunca trocando de separador sozinho. `IPC.save` recusa com `error: 'conflict'` quando o disco divergiu da versao conhecida; so escrever por cima com `{ overwrite: true }` apos confirmacao explicita. Guias em `samples/` nao sao observados.
-- Abertura de documentos grandes usa leitura em stream por chunks (`documentStream.ts`) via `MessagePort`; abertura de multiplos arquivos usa `mapWithConcurrency` (`openPool.ts`) e reporta progresso incremental (`openManyProgress`/`openManyDone`).
-- Atalhos globais devem respeitar composicao de texto, prevenir comportamento padrao quando acionados e ter referencia localizada em Configuracoes.
-- Atalhos de formatacao Markdown pertencem ao keymap do CodeMirror; preservar selecao e foco apos aplicar a transformacao.
-- Exportacoes PDF e PNG devem quebrar linhas longas de blocos de codigo, sem cortar conteudo horizontalmente. A exportacao PNG usa fatias (`slice`/`slices`) codificadas por worker thread (`pngWorker.ts`), reportando progresso por fase (`ExportPhase`).
-- Metricas de performance (`PerformanceMetric`) nunca podem carregar conteudo de documento, caminhos de arquivo ou outros dados do usuario.
+- Abrir links externos en el navegador del sistema (`shell.openExternal`), no dentro de la app.
+- Tratar archivos soportados como `.md` y `.markdown`.
+- Proteger cierre de documento/app cuando haya alteraciones no guardadas (flujo `requestClose` -> `confirmClose` -> `forceQuit`).
+- Distinguir cerrar ventana de terminar app: en macOS la ventana cerrada no termina el proceso. Toda salida (Cmd+Q, Quit del Dock, `before-quit`) pasa por `requestQuit` -> guarda de no guardados -> `app.quit()`.
+- Menú de aplicación existe sólo en macOS, donde el sistema enruta los atajos de área de transferencia (Cmd+C/V/X/A) por el menú; sin él el renderer nunca los recibe. Mantener los roles por defecto de Edit al tocar el menú.
+- Al agregar formato de exportación, actualizar `ExportFormat` en `electron/shared.ts`, filtros en `electron/export.ts`, UI en `ExportDialog.tsx`, traducciones en los locales y documentación.
+- Al agregar idioma, actualizar `SUPPORTED_LANGUAGES` en `electron/shared.ts`, crear locale JSON en `src/locales/` y documentar.
+- Paneles inline del workspace (exportación, ajustes, acerca de) comparten la estructura de `.export-dialog`; reutilizar ese patrón al crear nuevos.
+- Mostrar la versión de la app a partir de `package.json`, no con string fija.
+- Al modificar `electron/shared.ts`, verificar consistencia con `electron/preload.ts` (API expuesta) y handlers en `electron/main.ts`.
+- Ajustes de usuario persisten vía `electron/settings.ts` en JSON; agregar nuevos campos con valores default y validación de límites (`boundedNumber`).
+- Lista de archivos recientes usa `settings.recentFiles`, límite `MAX_RECENT_FILES` en `electron/shared.ts`, y debe mantener rutas deduplicadas en orden más-reciente primero.
+- Diálogos nativos de abrir, guardar como y exportar usan `settings.lastDialogDirectory`; recordar directorio después de operación concluida o ruta elegida.
+- Guías Markdown en `samples/` abren en el modo editor con split view activado, mostrando código fuente sólo lectura y preview lado a lado cuando haya ancho suficiente. Permitir selección, copia, búsqueda y scroll sincronizado; no permitir edición, sustitución, atajos de formato, guardar o guardar como sobre recursos empaquetados.
+- Documentos nuevos sin archivo deben recibir título localizado: el primero usa `app.untitled`; los siguientes usan el mismo título con secuencia creciente.
+- Documentos sin archivo usan draft interno de recuperación por defecto (`settings.autoSave`); reabren en la próxima sesión y remueven el draft al guardar como archivo, cerrar la pestaña o descartar. Cerrar la pestaña de un documento con contenido pregunta siempre (guardar/descartar/cancelar), incluso con draft grabado; sólo salir confía en el draft y no pregunta. Las ediciones se graban vía journal append-only (`draftJournal.ts`) siempre que sea posible; caer a grabación integral del draft sólo cuando el journal reporte `out-of-sync` o `unknown-draft`.
+- Archivos con alteraciones por guardar también usan draft con `settings.autoSave`: salir no pregunta y reabren con las alteraciones, incluso con `settings.reopenFiles` desactivado; cerrar la pestaña sigue preguntando. Cuando el archivo vuelve a quedar igual al disco (guardar, recargar o deshacer), el draft es removido y el documento recibe un `draftId` nuevo (el `DraftStore` nunca reutiliza ids).
+- Sesión: `settings.session` guarda las pestañas (`path` y/o `draftId`) y la activa; el arranque las restaura por ese orden. Archivos sin draft sólo reabren con `settings.reopenFiles`. Nunca grabar la sesión antes de restaurarla.
+- Disposición: `settings.viewMode` (grabado sólo con documentos abiertos), `settings.outlineVisible`, `settings.previewFluidWidth` y `settings.windowMaximized` (este grabado por el main) son restaurados en el arranque.
+- Posición de lectura por documento: línea del código fuente (fraccionaria) en la parte superior de la vista, la misma coordenada de `splitScroll.ts`, guardada en `session.documents[].scrollLine` (con debounce y al salir) y repuesta al activar la pestaña. Durante la reposición, ignorar el scroll de esa pestaña.
+- Estado alterado compara el texto con `savedContent` (normalizado a `\n`, como el CodeMirror), sólo cuando la longitud coincide, para que deshacer hasta el original limpie la marca.
+- Rechazo de grabación de draft (`DraftPersistProblem`) debe siempre informar la razón (`memory-budget`/`disk-space`) y los números involucrados (`requiredBytes`/`availableBytes`) a la UI, nunca un error genérico.
+- Alteraciones externas a documentos abiertos: documento sin alteraciones locales recarga en silencio con aviso; con alteraciones locales o archivo removido, `ExternalChangeDialog` pregunta (recargar/guardar/guardar como/mantener) sólo para la pestaña activa, nunca cambiando de pestaña sola. `IPC.save` rechaza con `error: 'conflict'` cuando el disco divergió de la versión conocida; sólo escribir por encima con `{ overwrite: true }` después de confirmación explícita. Guías en `samples/` no son observadas.
+- Apertura de documentos grandes usa lectura en stream por chunks (`documentStream.ts`) vía `MessagePort`; apertura de múltiples archivos usa `mapWithConcurrency` (`openPool.ts`) y reporta progreso incremental (`openManyProgress`/`openManyDone`).
+- Atajos globales deben respetar composición de texto, prevenir comportamiento por defecto cuando accionados y tener referencia localizada en Ajustes.
+- Atajos de formato Markdown pertenecen al keymap del CodeMirror; preservar selección y foco después de aplicar la transformación.
+- Exportaciones PDF y PNG deben dividir líneas largas de bloques de código, sin cortar contenido horizontalmente. La exportación PNG usa porciones (`slice`/`slices`) codificadas por worker thread (`pngWorker.ts`), reportando progreso por fase (`ExportPhase`).
+- Métricas de performance (`PerformanceMetric`) nunca pueden cargar contenido de documento, rutas de archivo u otros datos del usuario.
 
 ## Split View
 
-- O split view (editor + preview lado a lado) so aparece durante edicao e e controlado por `settings.splitView`; a proporcao entre os paineis usa `settings.splitRatio` (20-80%, padrao 50%) e nao pode ser aplicada quando o workspace for menor que `SPLIT_MIN_WIDTH_PX`.
-- Rolagem do editor e do preview deve permanecer sincronizada no split view (`src/lib/splitScroll.ts`); a sincronizacao usa a posicao logica no documento, nao apenas pixels, para se manter correta apos re-render do preview (ex.: troca de tema).
-- A direcao da sincronizacao acompanha a interacao do usuario, inclusive clique na barra sem deslocamento, sem timeout que permita eventos de layout atrasados tomarem o controle. Reutilizar as posicoes dos headings enquanto o layout nao mudar e preservar as barras nativas.
-- Ao chegar ao fim da rolagem do editor, alinhar o preview ao fim tambem, inclusive apos digitar ou inserir linhas. Considerar a fracao visivel de linhas quebradas e aguardar a medicao do CodeMirror ao sincronizar a partir do preview, evitando saltos na edicao seguinte.
-- Patches de DOM do preview (tema, highlight, mermaid) devem ser reaplicados apos qualquer re-render que substitua o HTML, inclusive dentro do split view.
+- El split view (editor + preview lado a lado) sólo aparece durante edición y es controlado por `settings.splitView`; la proporción entre los paneles usa `settings.splitRatio` (20-80%, por defecto 50%) y no puede ser aplicada cuando el workspace sea menor que `SPLIT_MIN_WIDTH_PX`.
+- Scroll del editor y del preview debe permanecer sincronizado en el split view (`src/lib/splitScroll.ts`); la sincronización usa la posición lógica en el documento, no sólo píxeles, para mantenerse correcta después de re-render del preview (ej.: cambio de tema).
+- La dirección de la sincronización acompaña la interacción del usuario, incluso clic en la barra sin desplazamiento, sin timeout que permita a eventos de layout atrasados tomar el control. Reutilizar las posiciones de los headings mientras el layout no cambie y preservar las barras nativas.
+- Al llegar al fin del scroll del editor, alinear el preview al fin también, incluso después de tipear o insertar líneas. Considerar la fracción visible de líneas partidas y aguardar la medición del CodeMirror al sincronizar desde el preview, evitando saltos en la edición siguiente.
+- Patches de DOM del preview (tema, highlight, mermaid) deben ser reaplicados después de cualquier re-render que sustituya el HTML, incluso dentro del split view.
 
-## Modais e Dialogos
+## Modales y Diálogos
 
-- Todo modal, incluindo os atuais e futuros, segue o chrome do tema ativo (claro ou escuro), superficie `--modal-surface`, borda `--modal-border`, sombra `--shadow` e controles compactos neutros.
-- Cabecalhos de modal usam titulo claro, icone sem cor de destaque, acao de fechar separada das demais acoes e espacos definidos por tokens. Controles de navegacao ou acoes auxiliares permanecem neutros ate hover/foco.
-- Todo modal deve aceitar arraste pelas quatro bordas e quatro cantos, respeitar tamanho minimo e limites da janela e manter a borda oposta fixa ao redimensionar por esquerda ou topo.
-- Quando houver backdrop, `Escape` e clique fora do conteudo fecham/cancelam somente quando isto for seguro para o fluxo; interacoes internas nao podem propagar para o backdrop.
-- Modais e dialogos devem ter `role="dialog"`, rotulo acessivel, botoes iconicos com `title`/`aria-label` e contraste AA.
+- Todo modal, incluyendo los actuales y futuros, sigue el chrome del tema activo (claro u oscuro), superficie `--modal-surface`, borde `--modal-border`, sombra `--shadow` y controles compactos neutros.
+- Encabezados de modal usan título claro, ícono sin color de acento, acción de cerrar separada de las demás acciones y espacios definidos por tokens. Controles de navegación o acciones auxiliares permanecen neutros hasta hover/foco.
+- Todo modal debe aceptar arrastre por los cuatro bordes y cuatro esquinas, respetar tamaño mínimo y límites de la ventana y mantener el borde opuesto fijo al redimensionar por izquierda o arriba.
+- Cuando haya backdrop, `Escape` y clic fuera del contenido cierran/cancelan sólo cuando esto sea seguro para el flujo; interacciones internas no pueden propagarse al backdrop.
+- Modales y diálogos deben tener `role="dialog"`, rótulo accesible, botones icónicos con `title`/`aria-label` y contraste AA.
 
 ## Diagramas Mermaid
 
-- Todo bloco Mermaid valido deve renderizar no preview, sem filtro por tipo de diagrama; usar tema Mermaid `default` no preview claro e `dark` no preview escuro.
-- Clicar em um diagrama abre o visualizador `.diagram-modal`. O cabecalho mostra nome declarado do diagrama (ou seu tipo), icone neutro, navegacao central `< atual/total >` e controles de zoom, ajuste, download e fechamento.
-- A navegacao entre diagramas deve preservar posicao na colecao, desabilitar a seta quando nao houver anterior/proximo e nao aplicar cor de destaque a essas setas ou ao icone do titulo.
-- Zoom do visualizador usa apenas niveis fixos de 10% a 1000%, inclui `Fit to view`, permite pan livre por arraste e mostra o minimapa apenas acima de 100%.
-- O minimapa representa a area de trabalho (diagrama, viewport e margem vazia), aceita clique/arraste nos dois eixos e nao deve impor limites ao pan do canvas.
-- O visualizador herda o padrao global de modais e usa minimo de 480x360px.
-- Exportacao individual do diagrama gera PNG pelo IPC seguro e sugere nome `arquivo-nome-do-diagrama-n.png`; remover caracteres invalidos de nome de arquivo antes de enviar ao dialogo nativo.
-- A area de trabalho e o SVG seguem o tema atual do preview, sem alterar artificialmente cores do diagrama alem do tema Mermaid correspondente.
+- Todo bloque Mermaid válido debe renderizar en el preview, sin filtro por tipo de diagrama; usar tema Mermaid `default` en el preview claro y `dark` en el preview oscuro.
+- Clic en un diagrama abre el visualizador `.diagram-modal`. El encabezado muestra nombre declarado del diagrama (o su tipo), ícono neutro, navegación central `< actual/total >` y controles de zoom, ajuste, descarga y cierre.
+- La navegación entre diagramas debe preservar posición en la colección, deshabilitar la flecha cuando no haya anterior/siguiente y no aplicar color de acento a esas flechas ni al ícono del título.
+- Zoom del visualizador usa sólo niveles fijos de 10% a 1000%, incluye `Ajustar a la vista`, permite pan libre por arrastre y muestra el minimapa sólo por encima de 100%.
+- El minimapa representa el área de trabajo (diagrama, viewport y margen vacío), acepta clic/arrastre en los dos ejes y no debe imponer límites al pan del canvas.
+- El visualizador hereda el patrón global de modales y usa mínimo de 480x360px.
+- Exportación individual del diagrama genera PNG por el IPC seguro y sugiere nombre `archivo-nombre-del-diagrama-n.png`; remover caracteres inválidos de nombre de archivo antes de enviar al diálogo nativo.
+- El área de trabajo y el SVG siguen el tema actual del preview, sin alterar artificialmente colores del diagrama más allá del tema Mermaid correspondiente.
 
-## Busca e Substituicao
+## Búsqueda y Sustitución
 
-- Campos de busca e de substituir usam `type="search"` com botao X nativo para limpar o texto (estilizado via `::-webkit-search-cancel-button` em `src/styles/app.css`).
-- Busca no preview abre popover com contador atual/total e acoes anterior/proxima; ao alternar para editar, popover assume modo de substituicao com campo de destino, linha de navegacao anterior/proxima e linha separada para substituir/substituir tudo.
-- Match ativo usa destaque amarelo no preview (`search-highlight--active`) e editor (`cm-external-searchMatch--active`); demais matches usam cor accent padrao. Anterior/proxima move destaque ativo junto com contador e rolagem.
-- Fluxo passa `searchTerm`/`activeSearchIndex` para preview e editor; `activeSearchIndex` controla destaque do match ativo.
+- Campos de búsqueda y de sustituir usan `type="search"` con botón X nativo para limpiar el texto (estilizado vía `::-webkit-search-cancel-button` en `src/styles/app.css`).
+- Búsqueda en el preview abre popover con contador actual/total y acciones anterior/siguiente; al alternar a editar, el popover asume modo de sustitución con campo de destino, línea de navegación anterior/siguiente y línea separada para sustituir/sustituir todo.
+- El match activo usa resaltado amarillo en el preview (`search-highlight--active`) y editor (`cm-external-searchMatch--active`); los demás matches usan color accent por defecto. Anterior/siguiente mueve el resaltado activo junto con el contador y el scroll.
+- El flujo pasa `searchTerm`/`activeSearchIndex` al preview y al editor; `activeSearchIndex` controla el resaltado del match activo.
 
-## Regras de Layout e Design
+## Reglas de Layout y Diseño
 
-O padrao visual esta documentado em `odd/rules/DESIGN.md`.
+El patrón visual está documentado en `odd/rules/DESIGN.md`.
 
-- Usar `src/styles/theme.css` como fonte de tokens.
-- O tema vale para a aplicacao inteira (chrome, editor, modais e preview). A preferencia `settings.appearance` (`system`/`light`/`dark`, padrao `system`) e aplicada em `nativeTheme.themeSource` no main; o renderer le o tema resolvido por `prefers-color-scheme` e grava `data-theme` no `<html>`. O botao sol/lua da top bar grava a escolha explicita oposta ao tema atual; Configuracoes > Geral permite voltar a `Sistema`. Exportacao (HTML/PDF/PNG) sempre usa o tema claro.
-- Todo token de cor do chrome precisa de valor nas duas paletas de `theme.css` (`:root` escuro e `:root[data-theme='light']`).
-- A fonte padrao de exibicao e `Inter`; nao alterar o valor padrao, remove-la das configuracoes ou troca-la por stack de sistema sem pedido explicito do usuario.
-- Reutilizar classes/componentes existentes antes de criar variacoes.
-- A janela nao tem title bar nativa; a top bar ocupa o topo e deve manter livre a area dos controles nativos (`data-platform`/`data-fullscreen` em `<html>`). Todo elemento interativo novo na top bar precisa de `-webkit-app-region: no-drag`. No Windows/Linux as cores do overlay dos controles (`titleBarOverlay()` em `electron/main.ts`) espelham `--chrome-bg` e `--text-muted` do tema resolvido e sao atualizadas em `nativeTheme` `updated`; manter em sincronia ao mudar esses tokens.
-- Manter layout compacto: top bar, abas de documentos, sidebar/outline, workspace (editor, preview ou split view) e status bar.
-- Priorizar leitura, contraste, truncamento de textos longos e estados visuais previsiveis.
-- Nao usar cores, sombras, raios ou espacamentos soltos quando houver token existente.
-- Garantir que textos nao estourem botoes, abas, popovers ou dialogos.
-- Criar novas solucoes visuais somente quando houver necessidade real de produto, usabilidade ou escala.
+- Usar `src/styles/theme.css` como fuente de tokens.
+- El tema vale para la aplicación entera (chrome, editor, modales y preview). La preferencia `settings.appearance` (`system`/`light`/`dark`, por defecto `system`) es aplicada en `nativeTheme.themeSource` en el main; el renderer lee el tema resuelto por `prefers-color-scheme` y graba `data-theme` en el `<html>`. El botón sol/luna de la top bar graba la elección explícita opuesta al tema actual; Ajustes > General permite volver a `Sistema`. Exportación (HTML/PDF/PNG) siempre usa el tema claro.
+- Todo token de color del chrome necesita valor en las dos paletas de `theme.css` (`:root` oscuro y `:root[data-theme='light']`).
+- La fuente por defecto de visualización es `Inter`; no alterar el valor por defecto, removerla de los ajustes o cambiarla por la pila del sistema sin pedido explícito del usuario.
+- Reutilizar clases/componentes existentes antes de crear variaciones.
+- La ventana no tiene title bar nativa; la top bar ocupa la parte superior y debe mantener libre el área de los controles nativos (`data-platform`/`data-fullscreen` en `<html>`). Todo elemento interactivo nuevo en la top bar necesita `-webkit-app-region: no-drag`. En Windows/Linux los colores del overlay de los controles (`titleBarOverlay()` en `electron/main.ts`) reflejan `--chrome-bg` y `--text-muted` del tema resuelto y son actualizados en `nativeTheme` `updated`; mantener en sincronía al cambiar esos tokens.
+- Mantener layout compacto: top bar, pestañas de documentos, sidebar/outline, workspace (editor, preview o split view) y status bar.
+- Priorizar lectura, contraste, truncamiento de textos largos y estados visuales previsibles.
+- No usar colores, sombras, radios o espaciados sueltos cuando haya token existente.
+- Garantizar que textos no desborden botones, pestañas, popovers o diálogos.
+- Crear nuevas soluciones visuales sólo cuando haya necesidad real de producto, usabilidad o escala.
 
-## Documentacao
+## Documentación
 
-- `README.md` deve descrever uso, recursos e comandos reais do projeto.
-- `odd/rules/DESIGN.md` deve espelhar tokens e componentes implementados.
-- Atualizar a versao exibida no README, `package.json`, `package-lock.json` e CHANGELOG ao preparar uma nova versao.
-- Atualizar referencias de versao visiveis no HTML e nos locales ao preparar uma nova versao, enquanto a tela Sobre continua lendo `package.json`.
-- Nao prometer recursos incompletos como prontos; se necessario, marcar como em andamento.
-- Atualizar README, DESIGN e regras quando mudar arquitetura, exportacao, temas, idiomas ou fluxo principal.
+- `README.md` debe describir uso, recursos y comandos reales del proyecto.
+- `odd/rules/DESIGN.md` debe reflejar tokens y componentes implementados.
+- Actualizar la versión mostrada en el README, `package.json` y CHANGELOG al preparar una nueva versión; `pnpm-lock.yaml` no registra la versión del proyecto y no cambia por eso.
+- Actualizar referencias de versión visibles en el HTML y en los locales al preparar una nueva versión, mientras la pantalla Acerca de sigue leyendo `package.json`.
+- No prometer recursos incompletos como listos; si es necesario, marcar como en curso.
+- Actualizar README, DESIGN y reglas cuando cambie arquitectura, exportación, temas, idiomas o flujo principal.
 
 ## Guard Rails
 
-- Nao executar comandos diretamente em ambiente de producao.
-- Nao fazer alteracoes destrutivas ou irreversiveis sem confirmacao explicita e explicacao do impacto.
-- Nao introduzir dependencias, abstracoes, estilos ou estruturas apenas por preferencia pessoal.
-- Nao ignorar impacto em seguranca, desempenho, usabilidade, manutencao ou consistencia visual.
-- Nao editar arquivos gerados ou lockfiles sem necessidade ligada ao pedido.
+- No ejecutar comandos directamente en ambiente de producción.
+- No hacer alteraciones destructivas o irreversibles sin confirmación explícita y explicación del impacto.
+- No introducir dependencias, abstracciones, estilos o estructuras sólo por preferencia personal.
+- No ignorar impacto en seguridad, desempeño, usabilidad, mantenimiento o consistencia visual.
+- No editar archivos generados o lockfiles sin necesidad ligada al pedido.

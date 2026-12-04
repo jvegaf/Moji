@@ -152,7 +152,7 @@ async function main() {
   await Promise.all([mkdir(assets, { recursive: true }), mkdir(tabs, { recursive: true })])
 
   const imagePath = join(assets, 'benchmark-image.svg')
-  await writeFile(imagePath, '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="100%" height="100%" fill="#282c34"/><text x="32" y="96" fill="#ffffff" font-size="36">Moji benchmark image</text></svg>')
+  await writeFile(imagePath, '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="100%" height="100%" fill="#282c34"/><text x="32" y="96" fill="#ffffff" font-size="36">Moji Next benchmark image</text></svg>')
 
   const corpus = [
     { path: join(output, 'plain-1mb.md'), kind: 'plain', write: () => writeRepeated(join(output, 'plain-1mb.md'), MEBIBYTE, '# Plain benchmark\n\n', PLAIN_LINE) },

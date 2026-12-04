@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Moji Plus: gera os PNG do icone e do logotipo a partir dos SVG em build/plus/.
+// Moji Next: gera os PNG do icone e do logotipo a partir dos SVG em build/next/.
 // Uso: npm run icons   (corre este ficheiro dentro do Electron do projeto, sem janela visivel)
 const { readFileSync, writeFileSync, mkdirSync, rmSync } = require('node:fs')
 const { join, dirname } = require('node:path')
 
 const root = join(__dirname, '..')
-const source = (name) => readFileSync(join(root, 'build/plus', name), 'utf8')
+const source = (name) => readFileSync(join(root, 'build/next', name), 'utf8')
 
 const ICON_SIZES = [16, 24, 32, 48, 64, 128, 256, 512, 1024]
 // Abaixo de 48 px usa-se a variante simplificada (moldura mais grossa, sem margem do azulejo).
@@ -24,9 +24,9 @@ function outputs() {
   const logo = source('logo-mark.svg')
   const logoOnLight = source('logo-mark-on-light.svg')
   return [
-    { file: 'build/plus/icon.png', svg: icon, width: 1024, height: 1024 },
+    { file: 'build/next/icon.png', svg: icon, width: 1024, height: 1024 },
     ...ICON_SIZES.map((size) => ({
-      file: `build/plus/icons/${size}x${size}.png`,
+      file: `build/next/icons/${size}x${size}.png`,
       svg: size <= SMALL_ICON_MAX ? small : icon,
       width: size,
       height: size
@@ -70,9 +70,9 @@ async function main() {
   // Instalador (DMG e setup do Windows) e desinstalador: icone da app com um selo.
   const installer = source('installer.svg')
   const uninstaller = source('uninstaller.svg')
-  await writeIco(window.webContents, installer, 'build/plus/installer.ico')
-  await writeIco(window.webContents, uninstaller, 'build/plus/uninstaller.ico')
-  await writeIcns(window.webContents, installer, 'build/plus/installer.icns')
+  await writeIco(window.webContents, installer, 'build/next/installer.ico')
+  await writeIco(window.webContents, uninstaller, 'build/next/uninstaller.ico')
+  await writeIcns(window.webContents, installer, 'build/next/installer.icns')
   app.quit()
 }
 
@@ -110,7 +110,7 @@ async function writeIcns(webContents, svg, file) {
     return
   }
   const { execFileSync } = require('node:child_process')
-  const iconset = join(root, 'build/plus/installer.iconset')
+  const iconset = join(root, 'build/next/installer.iconset')
   rmSync(iconset, { recursive: true, force: true })
   mkdirSync(iconset, { recursive: true })
   for (const base of [16, 32, 128, 256, 512]) {

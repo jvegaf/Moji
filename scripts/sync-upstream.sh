@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Moji Plus: integra as alteracoes do Moji original (alexishida/Moji) num branch de sincronizacao.
+# Moji Next: integra as alteracoes do Moji original (alexishida/Moji) num branch de sincronizacao.
 #
 #   scripts/sync-upstream.sh           # fetch + merge de upstream/main num branch sync/upstream-<data>
 #   scripts/sync-upstream.sh --post    # depois de resolver conflitos e fazer commit do merge
@@ -79,9 +79,9 @@ if [[ "${1:-}" == "--post" ]]; then
 fi
 
 require_clean_tree
-# README.md e CHANGELOG.md sao do Moji Plus (.gitattributes merge=ours); este driver mantem a nossa versao.
+# README.md e CHANGELOG.md sao do Moji Next (.gitattributes merge=ours); este driver mantem a nossa versao.
 git config merge.ours.driver true
-# As tags v* sao do Moji Plus; as do Moji original nao sao trazidas para evitar colisoes.
+# As tags v* sao do Moji Next; as do Moji original nao sao trazidas para evitar colisoes.
 git config remote.upstream.tagOpt --no-tags
 git fetch upstream
 
@@ -93,7 +93,7 @@ if ! git merge --no-ff --no-edit "$UPSTREAM_REF"; then
   echo "Conflitos a resolver:" >&2
   git diff --name-only --diff-filter=U >&2
   echo
-  echo "Em package.json / package-lock.json manter a 'version' do Moji Plus." >&2
+  echo "Em package.json / package-lock.json manter a 'version' do Moji Next." >&2
   echo "Depois de resolver: git add <ficheiros> && git commit --no-edit && scripts/sync-upstream.sh --post" >&2
   exit 1
 fi

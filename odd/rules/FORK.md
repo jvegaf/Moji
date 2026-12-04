@@ -73,6 +73,10 @@ Ganchos en el upstream, a revisar en cada sincronización:
 - Los enlaces al proyecto original en las guías de `samples/` son créditos correctos y quedan como están.
 - No divulgar emails en el código, la configuración o la documentación de la bifurcación. El autor de Moji Next se identifica por el perfil de GitHub (https://github.com/jvegaf) y por el repositorio; el autor de Moji Plus por https://github.com/jacbmelo y el autor original por https://github.com/alexishida. El check-branding falla si encuentra una dirección de email.
 
+## Entorno de desarrollo con Nix
+
+El `flake.nix` de la raíz define un entorno de desarrollo (`nix develop`) con Node, pnpm, just y git, para trabajar en Linux y macOS con las herramientas del proyecto sin instalarlas en el sistema. Es solo un entorno de desarrollo: no empaqueta ni distribuye la app y no es una vía de build hermética, porque `pnpm install` dentro del shell sigue descargando el binario de Electron. `flake.lock` fija la revisión de nixpkgs.
+
 ## Instalador Windows
 
 - `build/installer.nsh` (incluido por electron-builder por omisión) define `customCheckAppRunning`: busca `Moji Next.exe` por el nombre, solo en los procesos del usuario (`tasklist`/`taskkill`), en vez de la verificación del electron-builder 26 por PowerShell, que atrapa cualquier proceso dentro de la carpeta de instalación. Con políticas que bloquean ejecutables en `%TEMP%`, el desinstalador antiguo corre dentro de esa carpeta, se encuentra a sí mismo, se mata, y el setup acaba en "No se puede cerrar el Moji Next". Revisar al actualizar el electron-builder.

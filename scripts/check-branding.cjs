@@ -142,7 +142,9 @@ function isGuardDefinition(file, line) {
 // file.
 const textFiles = [
   ...walk(join(root, 'scripts')).filter((path) => /\.(sh|cjs|mjs)$/.test(path)),
-  ...walk(join(root, 'build')).filter((path) => /\.(svg|desktop|xml)$/.test(path))
+  ...walk(join(root, 'build')).filter((path) => /\.(svg|desktop|xml)$/.test(path)),
+  // A flake.nix carries the app name in its description, so the root Nix files are scanned too.
+  ...readdirSync(root).filter((name) => name.endsWith('.nix')).map((name) => join(root, name))
 ]
 // Exact copies of the original project's packaging files are reference material, like
 // docs/upstream: history, not this app's identity. This names one file only.

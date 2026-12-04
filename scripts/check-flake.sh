@@ -13,6 +13,11 @@ fail() {
   exit 1
 }
 
+# Every assertion below needs nix; without this guard a missing binary would abort with an opaque
+# 127 that says nothing about which assertions were skipped.
+command -v nix >/dev/null 2>&1 ||
+  fail "nix is not installed, so the overlay and published-ref assertions cannot run (this check is not part of 'just verify')"
+
 # Names that `prev` gains from the overlay.
 overlay_added() {
   nix eval --impure --raw --expr "
@@ -44,9 +49,20 @@ echo "check-flake: overlay without nixpkgs attributes -> nothing"
 
 # Ref placeholders such as `v<version>` and `vX.Y.Z` are not published refs; the token boundary
 # keeps them out while accepting real branch and tag names.
-refs=$(grep -ohE 'github:jvegaf/Moji/[a-z][a-z0-9._-]*([^A-Za-z0-9._/<>-]|$)' \
-  README.md CHANGELOG.md odd/rules/FORK.md |
+docs="README.md CHANGELOG.md odd/rules/FORK.md"
+ref_pattern='github:jvegaf/Moji/[a-z][a-z0-9._-]*([^A-Za-z0-9._/<>-]|$)'
+for doc in $docs; do
+  [ -f "$doc" ] || fail "scanned file '$doc' is missing, so the refs it publishes cannot be checked"
+done
+
+# This shell has no pipefail, so a pipeline reports only its last command: `grep` matching nothing
+# would still exit 0, leave `refs` empty, skip the loop below and print `check-flake: ok`. The
+# matches and the parsed refs are therefore checked explicitly instead of trusted from the pipeline.
+matches=$(grep -ohE "$ref_pattern" $docs) || matches=
+refs=$(printf '%s\n' "$matches" |
   sed 's#^github:jvegaf/Moji/\([a-z0-9._-]*\).*#\1#' | sort -u)
+[ -n "$refs" ] ||
+  fail "no published ref matched '$ref_pattern' in $docs; expected at least one 'github:jvegaf/Moji/<ref>', and without one this check would pass without verifying any ref"
 
 for ref in $refs; do
   git ls-remote --exit-code --heads --tags origin "$ref" >/dev/null 2>&1 ||
@@ -58,7 +74,7 @@ for ref in $refs; do
       f = builtins.getFlake \"git+file://$PWD?rev=$sha\";
     in builtins.concatStringsSep \" \" (builtins.attrNames (f.packages or { }))
   " 2>/dev/null) || fail "ref '$ref' has no readable flake"
-  [ -n "$packages" ] || fail "ref '$ref' has no nixpkgs package"
+  [ -n "$packages" ] || fail "ref '$ref' flake.nix exposes no 'packages' output"
   echo "check-flake: ref '$ref' exists in origin and offers packages"
 done
 

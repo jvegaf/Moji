@@ -2,7 +2,7 @@
 name: openspec-apply-change
 description: Implement tasks from an OpenSpec change. Use when the user wants to start implementing, continue implementation, or work through tasks.
 license: MIT
-compatibility: Requires openspec CLI.
+compatibility: No external tooling. Works on plain files under odd/; the openspec CLI is optional and not installed in this repository.
 metadata:
   author: openspec
   version: "1.0"
@@ -20,41 +20,41 @@ Implement tasks from an OpenSpec change.
    If a name is provided, use it. Otherwise:
    - Infer from conversation context if the user mentioned a change
    - Auto-select if only one active change exists
-   - If ambiguous, run `openspec list --json` to get available changes and use the **AskUserQuestion tool** to let the user select
+     ```bash
+     ls -d odd/changes/*/ | grep -v 'archive/$'
+     ```
+   - If ambiguous, run that same command to list the active changes and ask the user to select one
 
-   Always announce: "Using change: <name>" and how to override (e.g., `/opsx:apply <other>`).
+   Always announce: "Using change: <name>" and how to override (ask again with another change name).
 
-2. **Check status to understand the schema**
+2. **Check the change's artifacts**
    ```bash
-   openspec status --change "<name>" --json
+   ls odd/changes/<name>
    ```
-   Parse the JSON to understand:
-   - `schemaName`: The workflow being used (e.g., "spec-driven")
-   - Which artifact contains the tasks (typically "tasks" for spec-driven, check status for others)
+   Read what is there:
+   - the schema is the value of `schema` in `odd/changes/<name>/.openspec.yaml` (typically `spec-driven`)
+   - which artifacts exist (`proposal.md`, `design.md`, `specs/`, `tasks.md`)
+   - for `spec-driven`, `tasks.md` holds the task list
 
-3. **Get apply instructions**
+3. **Collect the apply context**
 
-   ```bash
-   openspec instructions apply --change "<name>" --json
-   ```
-
-   This returns:
-   - `contextFiles`: artifact ID -> array of concrete file paths (varies by schema - could be proposal/specs/design/tasks or spec/tests/implementation/docs)
-   - Progress (total, complete, remaining)
-   - Task list with status
-   - Dynamic instruction based on current state
+   The `openspec` CLI is not installed in this repository, so read the files directly instead of
+   asking a tool for them:
+   - every artifact in `odd/changes/<name>/`
+   - progress: count `- [ ]` (pending) and `- [x]` (complete) in `tasks.md`
+   - the task list with its status
 
    **Handle states:**
-   - If `state: "blocked"` (missing artifacts): show message, suggest using openspec-continue-change
-   - If `state: "all_done"`: congratulate, suggest archive
+   - If `tasks.md` is missing: show what is missing and suggest finishing the change with the `openspec-propose` skill
+   - If every task is `- [x]`: congratulate, suggest archiving (`openspec-archive-change` skill)
    - Otherwise: proceed to implementation
 
 4. **Read context files**
 
-   Read every file path listed under `contextFiles` from the apply instructions output.
+   Read every artifact of the change before touching code.
    The files depend on the schema being used:
-   - **spec-driven**: proposal, specs, design, tasks
-   - Other schemas: follow the contextFiles from CLI output
+   - **spec-driven**: proposal, delta specs under `specs/<capability>/spec.md`, design, tasks
+   - Other schemas: read whatever the change directory contains
 
 5. **Show current progress**
 
@@ -62,7 +62,7 @@ Implement tasks from an OpenSpec change.
    - Schema being used
    - Progress: "N/M tasks complete"
    - Remaining tasks overview
-   - Dynamic instruction from CLI
+   - The next task and what it requires
 
 6. **Implement tasks (loop until done or blocked)**
 
@@ -140,13 +140,13 @@ What would you like to do?
 
 **Guardrails**
 - Keep going through tasks until done or blocked
-- Always read context files before starting (from the apply instructions output)
+- Always read the change's artifacts before starting
 - If task is ambiguous, pause and ask before implementing
 - If implementation reveals issues, pause and suggest artifact updates
 - Keep code changes minimal and scoped to each task
 - Update task checkbox immediately after completing each task
 - Pause on errors, blockers, or unclear requirements - don't guess
-- Use contextFiles from CLI output, don't assume specific file names
+- Read the change's own files; don't assume specific artifact names
 
 **Fluid Workflow Integration**
 

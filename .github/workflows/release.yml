@@ -20,11 +20,11 @@ jobs:
     name: Build Linux
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
         with:
           version: 11
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22.x
           cache: pnpm
@@ -54,6 +54,14 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       # deb and pacman users upgrade through their package manager, so these are plain release
       # assets: uploading them must not overwrite the metadata the previous step published.
+      # fpm builds the pacman .MTREE by shelling out to bsdtar, which Ubuntu runners do not ship
+      # (it lives in libarchive-tools); without it the pacman target dies with exit 127. The deb
+      # target does not use bsdtar, but this step is required for the pacman package and cannot
+      # be dropped.
+      - name: Install bsdtar for the pacman package
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libarchive-tools
       - name: Build the deb and pacman packages
         run: pnpm exec electron-builder --linux deb pacman --publish never
       # The draft release exists already because the AppImage invocation published it, so the
@@ -67,11 +75,11 @@ jobs:
     name: Build Windows
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
         with:
           version: 11
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22.x
           cache: pnpm
@@ -94,11 +102,11 @@ jobs:
     name: Build macOS
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
         with:
           version: 11
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22.x
           cache: pnpm
@@ -159,7 +167,7 @@ jobs:
         # packages, and a partial sync leaves the container half-upgraded.
         run: pacman -Syu --noconfirm --needed git openssh pacman-contrib
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: env.HAS_AUR_KEY == 'true'
 
       - name: Configure SSH for the AUR

@@ -1,6 +1,6 @@
 {
   "name": "moji-next",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "upstreamVersion": "1.0.7",
   "desktopName": "moji-next.desktop",
   "description": "Moji Next: a derivative of Moji and Moji Plus, the clean cross-platform Markdown viewer and editor (React + Electron)",

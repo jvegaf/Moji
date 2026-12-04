@@ -55,9 +55,9 @@
   </keywords>
   <content_rating type="oars-1.1" />
   <releases>
-    <release version="1.9.0" date="2026-12-04">
+    <release version="1.9.1" date="2026-12-04">
       <description>
-        <p>Continuous integration and release automation: every change to the fork is checked on GitHub Actions, a merged version bump is tagged and released automatically, and the GitHub release only becomes public when the Linux, Windows and macOS builds succeed. This release also fixes the Arch package, which could not be installed because of dependencies no Arch repository provides, publishes an AUR package recipe, and adds a Nix development shell.</p>
+        <p>Continuous integration and release automation: every change to the fork is checked on GitHub Actions, a merged version bump is tagged and released automatically, and the GitHub release only becomes public when the Linux, Windows and macOS builds succeed. This release also fixes the Arch package, which could not be installed because of dependencies no Arch repository provides, publishes an AUR package recipe, and adds a Nix development shell. It also fixes the Arch package build on the release runner, which needs <code>libarchive-tools</code> for <code>bsdtar</code>.</p>
       </description>
     </release>
     <release version="1.8.0" date="2026-11-27">

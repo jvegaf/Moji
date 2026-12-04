@@ -6,7 +6,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-## [1.9.0] - 2026-12-04 — based on Moji 1.0.7
+## [1.9.1] - 2026-12-04 — based on Moji 1.0.7
 
 ### Added
 
@@ -19,6 +19,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - The Arch package no longer asks for `http-parser` or `libappindicator-gtk3`, which no Arch repository provides, so the published `.pkg.tar.zst` installs again. The dependency list is now the one the payload really links.
+- The Arch package (`pacman`) now builds on the release runner. `fpm` needs `bsdtar`, which Ubuntu does not ship, so the Linux job installs `libarchive-tools` before packaging.
+- The workflows move `actions/checkout`, `actions/setup-node` and `pnpm/action-setup` to the majors that declare `node24`, since `@v4` targeted the deprecated `node20`.
 
 ## [1.8.0] - 2026-11-27 — based on Moji 1.0.7
 

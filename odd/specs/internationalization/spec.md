@@ -1,7 +1,7 @@
 # internationalization Specification
 
 ## Purpose
-TBD - created by archiving change add-markdown-viewer-editor. Update Purpose after archive.
+The internationalization capability makes every user-facing string — menus, dialogs, controls, notices, and status text — come from a translation layer rather than being hardcoded, so the whole interface can be shown in the active language. It defines the shipped languages, the runtime language switcher, the first-run selection from the operating system locale with an English fallback, and the persistence of the chosen language. It also sets the one-resource-file-per-language structure with English fallback for missing keys and the locale-based names of the bundled Markdown guides.
 ## Requirements
 ### Requirement: Localized user interface
 The system SHALL present all user-facing interface text — native menu, dialogs, buttons, tooltips, status text, and messages — through a translation layer rather than hardcoded strings, so the entire UI can be shown in the active language.

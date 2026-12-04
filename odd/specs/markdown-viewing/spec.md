@@ -1,7 +1,7 @@
 # markdown-viewing Specification
 
 ## Purpose
-TBD - created by archiving change add-markdown-viewer-editor. Update Purpose after archive.
+The markdown-viewing capability turns a document's Markdown into the styled preview the user reads, covering GitHub Flavored Markdown, YAML front matter as a highlighted block, and syntax-highlighted code. It also covers safe rendering of untrusted content, in-document anchor navigation, and the read-only bundled Markdown guides. Mermaid diagrams belong here too: valid fences render as inline SVG, each can be opened in a zoomable modal and saved as PNG, and malformed fences fall back to a readable code block.
 ## Requirements
 ### Requirement: Render Markdown to clean preview
 The system SHALL parse Markdown content and render it as clean, styled HTML in a preview area. Rendering SHALL support GitHub Flavored Markdown: headings, lists, tables, task lists, blockquotes, links, images, and inline/fenced code.

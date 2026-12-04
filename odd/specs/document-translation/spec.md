@@ -1,7 +1,7 @@
 # document-translation Specification
 
 ## Purpose
-TBD - created by archiving change add-preview-translation. Update Purpose after archive.
+The document-translation capability lets the user translate an open document's Markdown through a configured external translation service and review the result before it touches the source. It covers the Translate entry point and its setup guidance, source-language detection and target selection, and the protected Markdown regions the service must leave intact. The translated Markdown is kept as a temporary labeled preview that can be copied or deliberately applied to the editor, and the capability fixes how the service credential is stored and how requests are validated, cancelled, and contained.
 ## Requirements
 ### Requirement: Translation entry point and setup guidance
 The system SHALL provide a localized Translate action for an open document in preview mode. The action SHALL be disabled when no document is open. When translation service configuration is incomplete, opening the translation panel SHALL explain the missing prerequisite and provide a localized route to Settings without sending document content.

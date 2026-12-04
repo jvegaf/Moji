@@ -1,7 +1,7 @@
 # appearance Specification
 
 ## Purpose
-TBD - created by archiving change add-markdown-viewer-editor. Update Purpose after archive.
+The appearance capability governs how documents and the surrounding interface look while they are on screen: the clean reading column, its configurable width and full-width toggle, and independent preview and editor font sizes that persist across launches. It also defines the light and dark themes, their persistence, and the System, Light, and Dark preference that follows the operating system by default. Exports made from the application always use the light theme.
 ## Requirements
 ### Requirement: Clean minimal template
 The system SHALL present a clean, minimal, distraction-free interface: generous reading width, clear typographic hierarchy, and controls that stay out of the way of the content.

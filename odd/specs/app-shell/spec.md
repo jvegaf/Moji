@@ -1,7 +1,7 @@
 # app-shell Specification
 
 ## Purpose
-TBD - created by archiving change add-markdown-viewer-editor. Update Purpose after archive.
+The application shell defines how Moji runs and how the user gets documents into it: an Electron desktop application packaged for Windows, Linux, and macOS, with OS file associations, command-line and in-app open paths, and a native macOS menu. It also owns the application-wide lifecycle guarantees around that shell — the isolated renderer boundary and narrow preload API, the restored workspace layout and reading positions, quitting as distinct from closing the window, the unsaved-changes guard, file access limited to files the user opened, and recovery drafts bounded by storage rather than a fixed length.
 ## Requirements
 ### Requirement: Cross-platform desktop application
 The system SHALL run as a desktop application on Windows, Linux, and macOS, built with Electron and a React renderer, packaged into installable artifacts for each platform.

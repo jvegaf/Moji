@@ -1,7 +1,7 @@
 # automatic-updates Specification
 
 ## Purpose
-TBD - created by archiving change add-automatic-updates. Update Purpose after archive.
+The automatic-updates capability covers how a packaged Moji build learns that a newer stable release exists and how the user is directed to it. It applies to installed Windows NSIS and Linux AppImage builds, checks GitHub Releases after startup and on demand from the About view, and marks development builds, Linux DEB, and macOS as unsupported. It also defines the recoverable failure state, the release metadata published from version tags, and the blue update action that opens the official GitHub Releases page without downloading, installing, or restarting the application itself.
 ## Requirements
 ### Requirement: Packaged app checks stable GitHub releases
 The system SHALL check for a newer stable GitHub Release after startup when running as an installed Windows NSIS application or Linux AppImage, and SHALL not perform update checks in development or unsupported package formats. Linux DEB and macOS packages SHALL be treated as unsupported package formats.

@@ -1,7 +1,7 @@
 # markdown-editing Specification
 
 ## Purpose
-TBD - created by archiving change add-markdown-viewer-editor. Update Purpose after archive.
+The markdown-editing capability covers changing a document's Markdown source and keeping that work safe: toggling into edit mode, the split live preview with synchronized scrolling, dirty-state tracking, and Save and Save As. It also defines how the application reacts to external file changes, how untitled documents and unsaved edits are recovered through internal drafts, and how open files are reopened on launch. Indentation inside the source editor — Tab and Shift+Tab with two spaces per level — belongs here as well.
 ## Requirements
 ### Requirement: Toggle between view and edit modes
 The system SHALL default to a view-only preview and allow the user to toggle an edit mode that reveals a Markdown source editor.

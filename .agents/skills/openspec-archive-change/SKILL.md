@@ -110,9 +110,9 @@ Archive a completed change in the experimental workflow.
 
    **Main spec files.** If `odd/specs/<capability>/spec.md` does not exist and the delta only adds
    requirements, create it with that same shape (`# <capability> Specification`, `## Purpose`,
-   `## Requirements`) and apply the deltas. Write its `## Purpose` as the single line
-   `TBD - created by archiving change <change-name>. Update Purpose after archive.`, with
-   `<change-name>` replaced by this change's name.
+   `## Requirements`) and apply the deltas. Write its `## Purpose` as two to four sentences of prose
+   describing the capability the applied requirements define — what it is for and what is in scope —
+   grounded in those requirements, in English and in the register of the `### Requirement:` statements.
    If it does not exist and the delta modifies or removes requirements, stop and report the
    capability — there is nothing to modify.
 

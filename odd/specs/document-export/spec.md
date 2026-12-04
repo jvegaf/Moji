@@ -1,7 +1,7 @@
 # document-export Specification
 
 ## Purpose
-TBD - created by archiving change add-markdown-viewer-editor. Update Purpose after archive.
+The document-export capability turns the current document into a file the user can keep or share, supporting HTML, PDF, and PNG from the Export menu while staying extensible to further formats. Exports use the current content including unsaved edits, reproduce the configured preview typography, embed rendered Mermaid diagrams as self-contained SVG, and render without network access. It also governs the export session: reporting success and failure, showing progress for sliced PNG captures, allowing cancellation without leaving a partial file, and refusing a second export while one is already running.
 ## Requirements
 ### Requirement: Export to HTML
 The system SHALL export the current document as a self-contained HTML file that preserves the clean preview styling.

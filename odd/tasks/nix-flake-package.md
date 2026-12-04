@@ -90,7 +90,9 @@ seguir funcionando.
 | T1 | `flake.nix` (paquete, apps, overlay) + `.gitignore` + docs (`FORK.md`, `README.md`, `CHANGELOG.md`) | S1–S5, S7, S9 | writer | `2db3046` |
 | T2 | Verificación observada: build, flake check, devShell, contenido instalado, humo bajo xvfb | S6, S8 | parent + verify | `2db3046` (verificación observada sobre ese commit) |
 | T3 | Corrección de los hallazgos del verificador independiente: recursión del overlay y refs de consumo | S1, S7, S10 | writer | `64e3b02` |
-| T4 | Guarda de regresión del flake: `scripts/check-flake.sh`, receta `check-flake` y comentario del overlay | S1, S10, S11 | writer | pendiente (esta unidad) |
+| T4 | Guarda de regresión del flake: `scripts/check-flake.sh`, receta `check-flake` y comentario del overlay | S1, S10, S11 | writer | `a99e65a` |
+| T5 | Endurecimiento de la guarda: no puede pasar sin comprobar nada | S11 | writer | `bd9f7cb` |
+| T6 | Corrección del comentario de la guarda tras el review nativo, que señaló que la explicación era falsa | S11 | writer | `bb111db` |
 
 Pronóstico de líneas tocadas a mano (adiciones + borrados, sin archivos generados): ~125, una sola unidad de
 entrega.
@@ -137,4 +139,14 @@ review nativo: el comentario del overlay ahora explica por qué existe cada rama
 (`stdenv.hostPlatform.system` en nixpkgs 26.05, `system` sólo para un `prev` hecho a mano sin `stdenv`,
 `null` para que un `prev` sin ninguno de los dos no agregue nada), en vez de dejar la advertencia de
 recursión aparentemente contradiciendo el código. De esta ronda sale S11.
+
+L6 — La unidad de la guarda cerró en dos commits después de `a99e65a`: `bd9f7cb` endureció
+`scripts/check-flake.sh` para que no pueda pasar mientras no comprueba nada, y `bb111db` corrigió el
+comentario de esa guarda porque la explicación que daba no era la real. El quinto review nativo aprobó esa
+unidad de sólo comentario; su otro hallazgo, una variable sin comillas, quedó falsificado —ya estaba
+entrecomillada— así que no cambió código por él. El bloqueador de S10 sólo se cerró cuando el mantenedor
+autorizó empujar la rama: `next` quedó en `22934ac..bb111db` y por primera vez `scripts/check-flake.sh`
+corrió contra `origin` con resultado `check-flake: ok`, salida 0, incluida la comprobación
+`ref 'next' exists in origin and offers packages`. Conviene dejarlo explícito: el rojo anterior era la falta
+de push, no un defecto del flake.
 

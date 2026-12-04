@@ -101,7 +101,7 @@ Proyecto actual: Moji Next, aplicación de escritorio Electron + React + TypeScr
 - Atajos globales deben respetar composición de texto, prevenir comportamiento por defecto cuando accionados y tener referencia localizada en Ajustes.
 - Atajos de formato Markdown pertenecen al keymap del CodeMirror; preservar selección y foco después de aplicar la transformación.
 - Exportaciones PDF y PNG deben dividir líneas largas de bloques de código, sin cortar contenido horizontalmente. La exportación PNG usa porciones (`slice`/`slices`) codificadas por worker thread (`pngWorker.ts`), reportando progreso por fase (`ExportPhase`).
-- Métricas de performance (`PerformanceMetric`) nunca pueden cargar contenido de documento, rutas de archivo u otros datos del usuario.
+- Métricas de performance (`PerformanceMetric`) nunca pueden contener contenido de documento, rutas de archivo u otros datos del usuario.
 
 ## Split View
 
@@ -144,7 +144,7 @@ El patrón visual está documentado en `odd/rules/DESIGN.md`.
 - Usar `src/styles/theme.css` como fuente de tokens.
 - El tema vale para la aplicación entera (chrome, editor, modales y preview). La preferencia `settings.appearance` (`system`/`light`/`dark`, por defecto `system`) es aplicada en `nativeTheme.themeSource` en el main; el renderer lee el tema resuelto por `prefers-color-scheme` y graba `data-theme` en el `<html>`. El botón sol/luna de la top bar graba la elección explícita opuesta al tema actual; Ajustes > General permite volver a `Sistema`. Exportación (HTML/PDF/PNG) siempre usa el tema claro.
 - Todo token de color del chrome necesita valor en las dos paletas de `theme.css` (`:root` oscuro y `:root[data-theme='light']`).
-- La fuente por defecto de visualización es `Inter`; no alterar el valor por defecto, removerla de los ajustes o cambiarla por la pila del sistema sin pedido explícito del usuario.
+- La fuente por defecto de visualización es `Inter`; no alterar el valor por defecto, removerla de los ajustes o cambiarla por las fuentes del sistema sin pedido explícito del usuario.
 - Reutilizar clases/componentes existentes antes de crear variaciones.
 - La ventana no tiene title bar nativa; la top bar ocupa la parte superior y debe mantener libre el área de los controles nativos (`data-platform`/`data-fullscreen` en `<html>`). Todo elemento interactivo nuevo en la top bar necesita `-webkit-app-region: no-drag`. En Windows/Linux los colores del overlay de los controles (`titleBarOverlay()` en `electron/main.ts`) reflejan `--chrome-bg` y `--text-muted` del tema resuelto y son actualizados en `nativeTheme` `updated`; mantener en sincronía al cambiar esos tokens.
 - Mantener layout compacto: top bar, pestañas de documentos, sidebar/outline, workspace (editor, preview o split view) y status bar.

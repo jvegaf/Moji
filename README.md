@@ -133,6 +133,29 @@ The deb package installs the app to `/opt/Moji Next`, the `moji-next` command, a
 
 **AUR** (Arch Linux): once the release workflow's AUR key is configured, it publishes `moji-next-bin`, which installs the same prebuilt package.
 
+**Nix** (flake, Linux x64): the flake wraps the AppImage published in the release, so nothing is compiled and no Node or pnpm is needed:
+
+```bash
+nix profile install github:jvegaf/Moji
+```
+
+As a system input:
+
+```nix
+inputs.moji-next.url = "github:jvegaf/Moji";
+# ...
+environment.systemPackages = [ inputs.moji-next.packages.${pkgs.system}.default ];
+```
+
+With the overlay:
+
+```nix
+nixpkgs.overlays = [ inputs.moji-next.overlays.default ];
+environment.systemPackages = [ pkgs.moji-next ];
+```
+
+The package exists only for `x86_64-linux`, the only Linux binary the release publishes, and it installs the `moji-next` command, the menu entry, the icons and the metainfo. After a release, the only value to update in the flake is the AppImage hash.
+
 ## Updating
 
 - **Windows**, **macOS**, and **Linux AppImage**: Moji Next checks GitHub Releases. When a newer version exists, it shows a notice with a link to the release page, where you download the new file. On macOS, drag the new app into **Applications** to replace the old one; because the app is not signed, macOS asks you to allow it again (see [macOS](#macos)).

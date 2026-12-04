@@ -6,6 +6,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Nix installation from the flake: `packages.x86_64-linux.default` (alias `moji-next`), `apps.x86_64-linux.default` and `overlays.default` wrap the AppImage published in the release, so `nix profile install github:jvegaf/Moji` and the system-input and overlay forms install the app without compiling anything. The version comes from `package.json` and the package exists only for `x86_64-linux`, the only Linux binary the release publishes; the `nix develop` shell is unchanged.
+
 ## [1.9.1] - 2026-12-04 — based on Moji 1.0.7
 
 ### Added

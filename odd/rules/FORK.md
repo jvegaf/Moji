@@ -73,9 +73,21 @@ Ganchos en el upstream, a revisar en cada sincronización:
 - Los enlaces al proyecto original en las guías de `samples/` son créditos correctos y quedan como están.
 - No divulgar emails en el código, la configuración o la documentación de la bifurcación. El autor de Moji Next se identifica por el perfil de GitHub (https://github.com/jvegaf) y por el repositorio; el autor de Moji Plus por https://github.com/jacbmelo y el autor original por https://github.com/alexishida. El check-branding falla si encuentra una dirección de email.
 
-## Entorno de desarrollo con Nix
+## Nix
 
-El `flake.nix` de la raíz define un entorno de desarrollo (`nix develop`) con Node, pnpm, just y git, para trabajar en Linux y macOS con las herramientas del proyecto sin instalarlas en el sistema. Es solo un entorno de desarrollo: no empaqueta ni distribuye la app y no es una vía de build hermética, porque `pnpm install` dentro del shell sigue descargando el binario de Electron. `flake.lock` fija la revisión de nixpkgs.
+El `flake.nix` de la raíz ofrece dos cosas: un entorno de desarrollo (`nix develop`) con Node, pnpm, just y git para trabajar en Linux y macOS con las herramientas del proyecto sin instalarlas en el sistema, y un paquete instalable (`packages.x86_64-linux.default`, con alias `moji-next`) que envuelve el AppImage ya publicado en el release. El paquete no compila nada: no ejecuta `pnpm install`, no descarga Electron y no usa el `electron` de nixpkgs, así que el consumidor lo instala sin build. Además del input del sistema, el flake expone `apps.x86_64-linux.default` y `overlays.default`. `flake.lock` fija la revisión de nixpkgs.
+
+Dos límites deliberados:
+
+- El paquete existe solo para `x86_64-linux`, la única arquitectura para la que el CI produce binario Linux. En el resto de los sistemas el paquete no existe (`overlays.default` no agrega nada) en vez de simularse.
+- El shell de desarrollo no es una vía de build hermética: `pnpm install` dentro de él sigue descargando el binario de Electron.
+
+### Actualizar el paquete al publicar un release
+
+1. Publicar el release `vX.Y.Z` con `Moji-Next-X.Y.Z-x86_64.AppImage` (lo hace el workflow).
+2. `version` en `package.json` es la única fuente de la versión: el flake la lee de ahí y arma con ella la URL del asset, así que no se repite a mano.
+3. Actualizar el único dato que cambia por versión, `appImageHash` en `flake.nix`, con `nix store prefetch-file --json --hash-type sha256 https://github.com/jvegaf/Moji/releases/download/vX.Y.Z/Moji-Next-X.Y.Z-x86_64.AppImage` y copiar el campo `hash` (formato SRI).
+4. Verificar con `nix build .#default`, `nix flake check` y `nix develop --command node --version`.
 
 ## Instalador Windows
 

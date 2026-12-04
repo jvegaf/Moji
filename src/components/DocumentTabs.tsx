@@ -86,7 +86,7 @@ function DocumentTabsView({
           }}
           onContextMenu={(event) => {
             event.preventDefault()
-            // Moji Plus: native menu instead of the HTML one below (see FORK.md).
+            // Moji Next: native menu instead of the HTML one below (see FORK.md).
             void showTabContextMenu(t, tabs, tab.id, { onClose, onCloseOthers, onCloseToRight, onCloseSaved, onCloseAll })
           }}
         >

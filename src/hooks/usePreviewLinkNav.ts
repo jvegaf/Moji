@@ -1,4 +1,4 @@
-// Moji Plus: DOM glue for the Vim link-navigation mode (Ctrl+M). It owns an index plus a CSS
+// Moji Next: DOM glue for the Vim link-navigation mode (Ctrl+M). It owns an index plus a CSS
 // class over the preview anchors; it never steals DOM focus, so Tab order, focusAcceptsText()
 // and native anchor activation stay untouched. See src/lib/plusLinkNav.ts and FORK.md.
 

@@ -1,35 +1,35 @@
 {
   "app": {
-    "name": "Moji+ v{{version}}"
+    "name": "Moji Next v{{version}}"
   },
   "statusbar": {
-    "brand": "Moji+ v{{version}}",
+    "brand": "Moji Next v{{version}}",
     "tokenCount": "トークン: ~{{count}}",
     "tokenEstimate": "推定値: 1 トークンあたり約 4 文字。実際の数はモデルと言語によって異なります。",
     "vim": "VIM",
     "vimNavigation": "Vimキーボードナビゲーションが有効です"
   },
   "welcome": {
-    "title": "Moji+ v{{version}}",
+    "title": "Moji Next v{{version}}",
     "dropHint": "または、このウィンドウのどこかに Markdown またはテキストファイルをドロップ"
   },
   "aboutDialog": {
-    "updateCurrent": "Moji+ {{version}} は最新です。",
-    "updateAvailable": "Moji+ {{version}} を利用できます。",
-    "whyNameTitle": "なぜ Moji+？",
-    "whyNameBody": "Moji+ は、短く覚えやすく、文字や書くことを連想させるオリジナルの Moji の名前を受け継ぎ、その上に加えた変更を表す「+」を付けています。",
+    "updateCurrent": "Moji Next {{version}} は最新です。",
+    "updateAvailable": "Moji Next {{version}} を利用できます。",
+    "whyNameTitle": "なぜ Moji Next？",
+    "whyNameBody": "Moji Next は、短く覚えやすく、文字や書くことを連想させるオリジナルの Moji の名前を受け継ぎ、その上に加えた変更を表す「Next」を付けています。",
     "upstreamTitle": "ベース",
-    "upstreamBody": "Moji+ は Alex Ishida による Moji の派生版で、MIT ライセンスで配布されています。オリジナルのプロジェクトの変更を引き続き取り込みつつ、独自に管理する変更を加えています。",
+    "upstreamBody": "Moji Next は Alex Ishida による Moji と João Melo による Moji Plus の派生版で、MIT ライセンスで配布されています。オリジナルのプロジェクトの変更を引き続き取り込みつつ、独自に管理する変更を加えています。",
     "profileLabel": "GitHub"
   },
   "update": {
-    "availableBody": "Moji+ {{version}} を GitHub Releases からダウンロードできます。"
+    "availableBody": "Moji Next {{version}} を GitHub Releases からダウンロードできます。"
   },
   "externalChange": {
     "modifiedTitle": "ファイルが別のアプリで変更されました",
-    "modifiedBody": "「{{name}}」は Moji+ の外部で変更されましたが、ここには未保存の変更があります。再読み込みすると変更は破棄されます。名前を付けて保存すると両方のバージョンを残せます。",
+    "modifiedBody": "「{{name}}」は Moji Next の外部で変更されましたが、ここには未保存の変更があります。再読み込みすると変更は破棄されます。名前を付けて保存すると両方のバージョンを残せます。",
     "deletedTitle": "ファイルが削除されました",
-    "deletedBody": "「{{name}}」は Moji+ の外部で削除または移動されました。保存して再作成するか、別の名前で保存してください。",
+    "deletedBody": "「{{name}}」は Moji Next の外部で削除または移動されました。保存して再作成するか、別の名前で保存してください。",
     "conflictTitle": "ディスク上のファイルが変更されました",
     "conflictBody": "「{{name}}」は開いた後に別のアプリで変更されました。置き換えるとその変更は破棄されます。",
     "reload": "再読み込み",

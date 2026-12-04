@@ -1,35 +1,35 @@
 {
   "app": {
-    "name": "Moji+ v{{version}}"
+    "name": "Moji Next v{{version}}"
   },
   "statusbar": {
-    "brand": "Moji+ v{{version}}",
+    "brand": "Moji Next v{{version}}",
     "tokenCount": "Tokens: ~{{count}}",
     "tokenEstimate": "Estimate: about 4 characters per token. The actual count depends on the model and language.",
     "vim": "VIM",
     "vimNavigation": "Vim keyboard navigation is on"
   },
   "welcome": {
-    "title": "Moji+ v{{version}}",
+    "title": "Moji Next v{{version}}",
     "dropHint": "or drop a Markdown or text file anywhere in this window"
   },
   "aboutDialog": {
-    "updateCurrent": "Moji+ {{version}} is up to date.",
-    "updateAvailable": "Moji+ {{version}} is available.",
-    "whyNameTitle": "Why Moji+?",
-    "whyNameBody": "Moji+ keeps the name of the original Moji—short, easy to remember, and evocative of characters and writing—and adds “+” for the changes it maintains on top of it.",
+    "updateCurrent": "Moji Next {{version}} is up to date.",
+    "updateAvailable": "Moji Next {{version}} is available.",
+    "whyNameTitle": "Why Moji Next?",
+    "whyNameBody": "Moji Next keeps the name of the original Moji—short, easy to remember, and evocative of characters and writing—and adds “Next” for the changes it maintains on top of it.",
     "upstreamTitle": "Based on",
-    "upstreamBody": "Moji+ is a derivative of Moji by Alex Ishida, distributed under the MIT Licence. It keeps receiving the changes made to the original project and adds its own, maintained independently.",
+    "upstreamBody": "Moji Next is a derivative of Moji by Alex Ishida and of Moji Plus by João Melo, distributed under the MIT Licence. It keeps receiving the changes made to the original project and adds its own, maintained independently.",
     "profileLabel": "GitHub"
   },
   "update": {
-    "availableBody": "Moji+ {{version}} is ready to download on GitHub Releases."
+    "availableBody": "Moji Next {{version}} is ready to download on GitHub Releases."
   },
   "externalChange": {
     "modifiedTitle": "File changed in another app",
-    "modifiedBody": "‘{{name}}’ was changed outside Moji+, and it has unsaved changes here. Reload discards your changes; Save As keeps both versions.",
+    "modifiedBody": "‘{{name}}’ was changed outside Moji Next, and it has unsaved changes here. Reload discards your changes; Save As keeps both versions.",
     "deletedTitle": "File removed",
-    "deletedBody": "‘{{name}}’ was deleted or moved outside Moji+. Save to recreate it, or save it under a new name.",
+    "deletedBody": "‘{{name}}’ was deleted or moved outside Moji Next. Save to recreate it, or save it under a new name.",
     "conflictTitle": "File changed on disk",
     "conflictBody": "‘{{name}}’ was changed in another app since you opened it. Replacing it discards those changes.",
     "reload": "Reload",

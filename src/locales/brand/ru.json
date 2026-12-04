@@ -1,35 +1,35 @@
 {
   "app": {
-    "name": "Moji+ v{{version}}"
+    "name": "Moji Next v{{version}}"
   },
   "statusbar": {
-    "brand": "Moji+ v{{version}}",
+    "brand": "Moji Next v{{version}}",
     "tokenCount": "Токенов: ~{{count}}",
     "tokenEstimate": "Оценка: примерно 4 символа на токен. Точное число зависит от модели и языка.",
     "vim": "VIM",
     "vimNavigation": "Навигация Vim с клавиатуры включена"
   },
   "welcome": {
-    "title": "Moji+ v{{version}}",
+    "title": "Moji Next v{{version}}",
     "dropHint": "или перетащите файл Markdown или текстовый файл в это окно"
   },
   "aboutDialog": {
-    "updateCurrent": "Установлена актуальная версия Moji+ {{version}}.",
-    "updateAvailable": "Доступна версия Moji+ {{version}}.",
-    "whyNameTitle": "Почему Moji+?",
-    "whyNameBody": "Moji+ сохраняет имя оригинального Moji — короткое, легко запоминающееся и ассоциирующееся с символами и письмом — и добавляет «+» для изменений, поддерживаемых поверх него.",
+    "updateCurrent": "Установлена актуальная версия Moji Next {{version}}.",
+    "updateAvailable": "Доступна версия Moji Next {{version}}.",
+    "whyNameTitle": "Почему Moji Next?",
+    "whyNameBody": "Moji Next сохраняет имя оригинального Moji — короткое, легко запоминающееся и ассоциирующееся с символами и письмом — и добавляет «Next» для изменений, поддерживаемых поверх него.",
     "upstreamTitle": "Основано на",
-    "upstreamBody": "Moji+ — производная версия Moji от Alex Ishida, распространяемая по лицензии MIT. Она продолжает получать изменения исходного проекта и добавляет собственные, которые поддерживаются независимо.",
+    "upstreamBody": "Moji Next — производная версия Moji от Alex Ishida и Moji Plus от João Melo, распространяемая по лицензии MIT. Она продолжает получать изменения исходного проекта и добавляет собственные, которые поддерживаются независимо.",
     "profileLabel": "GitHub"
   },
   "update": {
-    "availableBody": "Moji+ {{version}} можно скачать в GitHub Releases."
+    "availableBody": "Moji Next {{version}} можно скачать в GitHub Releases."
   },
   "externalChange": {
     "modifiedTitle": "Файл изменён в другом приложении",
-    "modifiedBody": "«{{name}}» изменён вне Moji+, а здесь есть несохранённые изменения. Перезагрузка отменит ваши изменения; «Сохранить как» сохранит обе версии.",
+    "modifiedBody": "«{{name}}» изменён вне Moji Next, а здесь есть несохранённые изменения. Перезагрузка отменит ваши изменения; «Сохранить как» сохранит обе версии.",
     "deletedTitle": "Файл удалён",
-    "deletedBody": "«{{name}}» удалён или перемещён вне Moji+. Сохраните, чтобы создать его заново, или сохраните под другим именем.",
+    "deletedBody": "«{{name}}» удалён или перемещён вне Moji Next. Сохраните, чтобы создать его заново, или сохраните под другим именем.",
     "conflictTitle": "Файл изменён на диске",
     "conflictBody": "«{{name}}» изменён в другом приложении после открытия. Замена отменит эти изменения.",
     "reload": "Перезагрузить",

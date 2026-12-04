@@ -1,4 +1,4 @@
-// Moji Plus: plain-text documents (.txt) are shown exactly as written, not parsed as Markdown
+// Moji Next: plain-text documents (.txt) are shown exactly as written, not parsed as Markdown
 // (see FORK.md). Called from the Markdown worker, so preview and exports take the same path.
 import type { RawMarkdownBlock, RawMarkdownRenderResult, RenderMarkdownOptions } from './markdownCore'
 

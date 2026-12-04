@@ -276,7 +276,7 @@ function documentName(doc: Pick<DocumentState, 'path' | 'title'>, fallback: stri
 }
 
 function markdownFileName(name: string): string {
-  // Moji Plus: a .txt (or another supported type) keeps its extension (see FORK.md).
+  // Moji Next: a .txt (or another supported type) keeps its extension (see FORK.md).
   return hasPlusDocumentExtension(name) ? name : `${name}.md`
 }
 
@@ -464,7 +464,7 @@ export function App(): JSX.Element {
     : EMPTY_MARKDOWN_RESULT
   const html = preview.html
   const outline = useMemo(() => {
-    // Moji Plus: plain text has no headings, even where a line starts with # (see FORK.md).
+    // Moji Next: plain text has no headings, even where a line starts with # (see FORK.md).
     if (!outlineVisible || isPlainTextPath(activeDoc?.path)) return []
     return mode === 'view' ? preview.outline : editorOutline
   }, [activeDoc?.path, editorOutline, mode, outlineVisible, preview.outline])
@@ -695,7 +695,7 @@ export function App(): JSX.Element {
   }, [])
 
   /**
-   * Moji Plus: a task checkbox clicked in the preview. The edit goes through the editor, so it is
+   * Moji Next: a task checkbox clicked in the preview. The edit goes through the editor, so it is
    * dirty, undoable and autosaved like typing; the content is materialized at once so the preview
    * (and view mode, which reads `content`) stays in step.
    */
@@ -917,7 +917,7 @@ export function App(): JSX.Element {
   }, [activeDoc, dirty, hasDoc, t])
 
   // --- Unsaved-changes guard --------------------------------------------
-  // Moji Plus: a native alert instead of ConfirmDialog (see FORK.md).
+  // Moji Next: a native alert instead of ConfirmDialog (see FORK.md).
   const askUnsaved = useCallback(
     (docs: DocumentState[]): Promise<ConfirmChoice> =>
       askUnsavedNative(t, docs.map((doc) => documentName(doc, t('app.untitled')))),
@@ -936,7 +936,7 @@ export function App(): JSX.Element {
       const doc = stateRef.current.documents.find((item) => item.id === docId)
       if (!doc) return Promise.resolve(variant === 'conflict' ? 'cancel' : 'keep')
       setActiveDocId(docId)
-      // Moji Plus: a native alert instead of ExternalChangeDialog (see FORK.md).
+      // Moji Next: a native alert instead of ExternalChangeDialog (see FORK.md).
       return askExternalChangeNative(t, variant, documentName(doc, t('app.untitled')))
     },
     [t]
@@ -1177,7 +1177,7 @@ export function App(): JSX.Element {
       const savedText = doc.id === stateRef.current.activeDocId
         ? materializeEditorContent() ?? doc.content
         : doc.content
-      // Moji Plus: a new document suggests a slug of its title (see FORK.md).
+      // Moji Next: a new document suggests a slug of its title (see FORK.md).
       const suggested = (!doc.path && suggestedSlugName(savedText)) || markdownFileName(documentName(doc, 'untitled'))
       const savedRevision = doc.revision
       const res = await window.api.saveAs(savedText, suggested)
@@ -2120,7 +2120,7 @@ export function App(): JSX.Element {
     updateActiveHeadingFromEditorLine(editorRef.current?.getTopVisibleLine() ?? 0)
   }, [activeDocId, editorOutline, mode, outlineVisible, splitActive, updateActiveHeadingFromEditorLine])
 
-  // Moji Plus: Settings opens in its own window instead of replacing the document (see FORK.md).
+  // Moji Next: Settings opens in its own window instead of replacing the document (see FORK.md).
   const openSettings = useCallback(() => {
     window.api.openSettingsWindow()
   }, [])
@@ -2228,7 +2228,7 @@ export function App(): JSX.Element {
     void document.documentElement.requestFullscreen()
   }, [])
 
-  // Moji Plus: Ctrl+M moves a visual ring across the preview links (see FORK.md).
+  // Moji Next: Ctrl+M moves a visual ring across the preview links (see FORK.md).
   const activatePreviewLink = useCallback(
     (anchor: HTMLAnchorElement, kind: PreviewLinkKind): void => {
       // Anchors, external URLs and non-markdown files keep the delegation they already had.
@@ -2479,7 +2479,7 @@ export function App(): JSX.Element {
           return
         }
         if (event.shiftKey) void saveDocumentAs(doc.id)
-        // Moji Plus: like the disabled Save menu item, nothing happens without changes to save.
+        // Moji Next: like the disabled Save menu item, nothing happens without changes to save.
         else if (doc.revision !== doc.savedRevision) void saveDocument(doc.id)
         return
       }
@@ -2874,7 +2874,7 @@ export function App(): JSX.Element {
       />
 
       {hasDoc && (
-        // Moji Plus: the active tab's capsule slides between tabs (see FORK.md).
+        // Moji Next: the active tab's capsule slides between tabs (see FORK.md).
         <PlusTabsPill>
         <DocumentTabs
           tabs={tabs}
@@ -2890,7 +2890,7 @@ export function App(): JSX.Element {
       )}
 
       <div className="body">
-        {/* Moji Plus: the slot animates the sidebar in and out (see FORK.md). */}
+        {/* Moji Next: the slot animates the sidebar in and out (see FORK.md). */}
         <PlusSidebarSlot show={hasDoc && !settingsOpen && !aboutOpen && outlineVisible}>
           <Sidebar
             hasDoc={hasDoc}
@@ -2970,7 +2970,7 @@ export function App(): JSX.Element {
 
       <StatusBar hasDoc={hasDoc} vimNavigation={settings.vimNavigation} stats={stats} onGuide={doGuide} />
 
-      {/* Moji Plus: Export is a sheet over the document instead of replacing it (see FORK.md). */}
+      {/* Moji Next: Export is a sheet over the document instead of replacing it (see FORK.md). */}
       {hasDoc && exportDialogFormat && !settingsOpen && !aboutOpen && (
         <div className="plus-sheet-backdrop" onMouseDown={(e) => e.target === e.currentTarget && setExportDialogFormat(null)}>
           <Suspense fallback={null}>

@@ -1,4 +1,4 @@
-/* Moji Plus: interface aligned with Apple's Human Interface Guidelines, on every platform.
+/* Moji Next: interface aligned with Apple's Human Interface Guidelines, on every platform.
    Overrides theme.css and app.css without editing them, so upstream merges stay clean. Rules
    under :root[data-platform] apply to the macOS, Windows and Linux window alike (data-platform
    is always set; the attribute keeps the specificity that beats app.css). What only exists on
@@ -1358,7 +1358,7 @@
   }
 }
 
-/* --- Command palette (Moji Plus) ---------------------------------------- */
+/* --- Command palette (Moji Next) ---------------------------------------- */
 .plus-command-palette-backdrop {
   position: fixed;
   inset: 0;

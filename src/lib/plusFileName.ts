@@ -1,4 +1,4 @@
-// Moji Plus: the Save dialog of a new document suggests a slug of its title instead of
+// Moji Next: the Save dialog of a new document suggests a slug of its title instead of
 // "Untitled.md". The title is the front matter `title:`, else the first heading, else the
 // first line of text.
 

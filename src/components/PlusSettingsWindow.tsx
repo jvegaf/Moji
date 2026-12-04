@@ -1,4 +1,4 @@
-// Moji Plus: the Settings window (electron/plusSettingsWindow.ts). It reuses SettingsDialog; every
+// Moji Next: the Settings window (electron/plusSettingsWindow.ts). It reuses SettingsDialog; every
 // change is written at once, with no Save button, and main relays it to the main window.
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'

@@ -7,7 +7,7 @@ function getPreviewScroller(target: Element | null): HTMLElement | null {
 export function getHeadingTopInScroller(scroller: HTMLElement, heading: HTMLElement): number {
   const scrollerRect = scroller.getBoundingClientRect()
   const headingRect = heading.getBoundingClientRect()
-  // Moji Plus: measured from below the toolbar the document scrolls under (plusScrollInset.ts).
+  // Moji Next: measured from below the toolbar the document scrolls under (plusScrollInset.ts).
   return headingRect.top - scrollerRect.top + scroller.scrollTop - plusScrollInset(scroller)
 }
 

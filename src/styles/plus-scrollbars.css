@@ -1,4 +1,4 @@
-/* Moji Plus: macOS-like scrollbars on Windows and Linux. Chromium draws classic, always-visible
+/* Moji Next: macOS-like scrollbars on Windows and Linux. Chromium draws classic, always-visible
    scrollbars there, so they are painted transparent and shown only while a container scrolls or
    the pointer is over its scrollbar (see src/lib/autoHideScrollbars.ts). macOS keeps its native
    overlay scrollbars. The standard properties win over the ::-webkit-scrollbar rules in app.css. */

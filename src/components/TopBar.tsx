@@ -244,7 +244,7 @@ export const TopBar = memo(function TopBar(props: TopBarProps): JSX.Element {
     </div>
   )
 
-  // Moji Plus: the single-row toolbar on every platform; the app menu carries the rest.
+  // Moji Next: the single-row toolbar on every platform; the app menu carries the rest.
   return <PlusMacToolbar {...props} search={searchGroup} />
 
   return (

@@ -1,4 +1,4 @@
-// Moji Plus: YAML front matter rendered as a properties panel (a list of keys and values)
+// Moji Next: YAML front matter rendered as a properties panel (a list of keys and values)
 // instead of a code block, in the preview and in exports alike. markdownCore.ts calls it from
 // its front_matter rule; when the YAML does not parse to a map, the block stays the
 // highlighted source it was. See FORK.md.

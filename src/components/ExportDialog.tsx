@@ -126,7 +126,7 @@ export function ExportDialog({ initialFormat, onCancel, onExport }: ExportDialog
       </div>
 
       <footer className="export-dialog__footer">
-        {/* Moji Plus: sheets end with Cancel beside the default button (see FORK.md). */}
+        {/* Moji Next: sheets end with Cancel beside the default button (see FORK.md). */}
         <button className="btn" onClick={onCancel}>
           {t('dialog.cancel')}
         </button>

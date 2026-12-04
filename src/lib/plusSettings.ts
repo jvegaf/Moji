@@ -1,4 +1,4 @@
-// Moji Plus: keeps a window's settings in step with changes made in another window (the
+// Moji Next: keeps a window's settings in step with changes made in another window (the
 // Settings window writes, the main window follows, and the other way round). See FORK.md.
 import { useEffect, type Dispatch, type SetStateAction } from 'react'
 import i18n from 'i18next'

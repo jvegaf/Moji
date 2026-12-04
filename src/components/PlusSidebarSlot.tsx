@@ -1,4 +1,4 @@
-// Moji Plus: shows and hides the sidebar with the slide macOS apps use (Finder, Mail). App.tsx
+// Moji Next: shows and hides the sidebar with the slide macOS apps use (Finder, Mail). App.tsx
 // unmounts the sidebar as soon as it is hidden; this slot keeps it mounted while its column
 // closes, and opens the column from zero when it comes back. See plus-hig.css and FORK.md.
 import { useEffect, useState, type ReactNode } from 'react'

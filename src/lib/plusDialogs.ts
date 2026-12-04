@@ -1,4 +1,4 @@
-// Moji Plus: native alerts in place of the HTML dialogs (HIG "Alerts"). On macOS they appear as
+// Moji Next: native alerts in place of the HTML dialogs (HIG "Alerts"). On macOS they appear as
 // sheets attached to the window; the OS lays out the buttons in its own order. See FORK.md.
 import type { TFunction } from 'i18next'
 import type { ConfirmChoice } from '../components/ConfirmDialog'

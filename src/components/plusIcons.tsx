@@ -1,4 +1,4 @@
-// Moji Plus: extra icons in the style of icons.tsx, drawn after their SF Symbols counterparts.
+// Moji Next: extra icons in the style of icons.tsx, drawn after their SF Symbols counterparts.
 import type { SVGProps } from 'react'
 
 type IconProps = SVGProps<SVGSVGElement>

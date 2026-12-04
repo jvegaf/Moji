@@ -30,7 +30,7 @@ interface ShortcutItem {
   keys: readonly string[]
   /** A second chord that performs the same action, shown alongside the primary one. */
   altKeys?: readonly string[]
-  /** Moji Plus: the chord on macOS when it differs (menu bar conventions). */
+  /** Moji Next: the chord on macOS when it differs (menu bar conventions). */
   macKeys?: readonly string[]
 }
 
@@ -205,7 +205,7 @@ export function SettingsDialog({ settings, onClose, onChange }: SettingsDialogPr
                 />
               </label>
 
-              {/* Moji Plus: keep the tab bar with a single document (see FORK.md). */}
+              {/* Moji Next: keep the tab bar with a single document (see FORK.md). */}
               <label className="settings-field">
                 <span className="settings-field__label">{t('settingsDialog.alwaysShowTabs')}</span>
                 <input
@@ -216,7 +216,7 @@ export function SettingsDialog({ settings, onClose, onChange }: SettingsDialogPr
                 />
               </label>
 
-              {/* Moji Plus: enable Vim-style keyboard navigation outside the editor. */}
+              {/* Moji Next: enable Vim-style keyboard navigation outside the editor. */}
               <label className="settings-field">
                 <span className="settings-field__label">{t('settingsDialog.vimNavigation')}</span>
                 <input

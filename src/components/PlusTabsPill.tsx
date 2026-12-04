@@ -1,4 +1,4 @@
-// Moji Plus: the active tab's capsule slides to the tab you select, like the Preview/Editor
+// Moji Next: the active tab's capsule slides to the tab you select, like the Preview/Editor
 // switch (PlusMacToolbar.tsx). DocumentTabs stays upstream's; this host only watches its own
 // tabs and places the capsule (a pseudo-element of .document-tabs, see plus-hig.css).
 import { useLayoutEffect, useRef, type ReactNode } from 'react'

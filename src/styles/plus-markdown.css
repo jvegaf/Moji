@@ -1,4 +1,4 @@
-/* Moji Plus: a cleaner, more minimal reading style for the rendered Markdown. Overrides
+/* Moji Next: a cleaner, more minimal reading style for the rendered Markdown. Overrides
    markdown.css without editing it, so upstream merges stay clean; loaded after it in
    main.tsx and inlined after it in exports (exportHtml.ts). See FORK.md. */
 

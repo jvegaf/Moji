@@ -1,4 +1,4 @@
-// Moji Plus: command palette model and helpers (see odd/tasks/command-palette.md).
+// Moji Next: command palette model and helpers (see odd/tasks/command-palette.md).
 import type { TFunction } from 'i18next'
 import type { PlusMenuItem } from '../../electron/plusMenu'
 import {

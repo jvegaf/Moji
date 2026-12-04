@@ -63,7 +63,7 @@ void i18n.use(initReactI18next).init({
   returnEmptyString: false
 })
 
-// Moji Plus: textos que nomeiam a app vivem em `locales/brand/` e sobrepoem os do upstream,
+// Moji Next: textos que nomeiam a app vivem em `locales/brand/` e sobrepoem os do upstream,
 // para que os JSON originais nao precisem ser editados (e nao gerem conflitos nos merges).
 const brandLocales = import.meta.glob<{ default: Record<string, unknown> }>('./locales/brand/*.json', { eager: true })
 for (const [path, bundle] of Object.entries(brandLocales)) {

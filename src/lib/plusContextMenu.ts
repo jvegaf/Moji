@@ -1,4 +1,4 @@
-// Moji Plus: renderer side of the native context menus (electron/plusContextMenu.ts).
+// Moji Next: renderer side of the native context menus (electron/plusContextMenu.ts).
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'

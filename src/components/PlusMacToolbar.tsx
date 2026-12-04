@@ -1,4 +1,4 @@
-// Moji Plus: unified single-row toolbar (HIG "Toolbars"), on every platform. Commands that
+// Moji Next: unified single-row toolbar (HIG "Toolbars"), on every platform. Commands that
 // live in the app menu (New, Open, Save, Settings, About) leave the toolbar: the menu bar on
 // the Mac, the app menu button on Windows and Linux. The search field and its popover come
 // from TopBar unchanged. See FORK.md.

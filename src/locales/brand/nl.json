@@ -1,35 +1,35 @@
 {
   "app": {
-    "name": "Moji+ v{{version}}"
+    "name": "Moji Next v{{version}}"
   },
   "statusbar": {
-    "brand": "Moji+ v{{version}}",
+    "brand": "Moji Next v{{version}}",
     "tokenCount": "Tokens: ~{{count}}",
     "tokenEstimate": "Schatting: ongeveer 4 tekens per token. Het werkelijke aantal hangt af van het model en de taal.",
     "vim": "VIM",
     "vimNavigation": "Vim-toetsenbordnavigatie is aan"
   },
   "welcome": {
-    "title": "Moji+ v{{version}}",
+    "title": "Moji Next v{{version}}",
     "dropHint": "of sleep een Markdown- of tekstbestand ergens in dit venster"
   },
   "aboutDialog": {
-    "updateCurrent": "Moji+ {{version}} is bijgewerkt.",
-    "updateAvailable": "Moji+ {{version}} is beschikbaar.",
-    "whyNameTitle": "Waarom Moji+?",
-    "whyNameBody": "Moji+ behoudt de naam van de oorspronkelijke Moji — kort, gemakkelijk te onthouden en verwijzend naar tekens en schrijven — en voegt “+” toe voor de wijzigingen die het daarbovenop onderhoudt.",
+    "updateCurrent": "Moji Next {{version}} is bijgewerkt.",
+    "updateAvailable": "Moji Next {{version}} is beschikbaar.",
+    "whyNameTitle": "Waarom Moji Next?",
+    "whyNameBody": "Moji Next behoudt de naam van de oorspronkelijke Moji — kort, gemakkelijk te onthouden en verwijzend naar tekens en schrijven — en voegt “Next” toe voor de wijzigingen die het daarbovenop onderhoudt.",
     "upstreamTitle": "Gebaseerd op",
-    "upstreamBody": "Moji+ is een afgeleide versie van Moji van Alex Ishida, verspreid onder de MIT-licentie. Het blijft de wijzigingen van het oorspronkelijke project ontvangen en voegt eigen wijzigingen toe, die onafhankelijk worden onderhouden.",
+    "upstreamBody": "Moji Next is een afgeleide versie van Moji van Alex Ishida en van Moji Plus van João Melo, verspreid onder de MIT-licentie. Het blijft de wijzigingen van het oorspronkelijke project ontvangen en voegt eigen wijzigingen toe, die onafhankelijk worden onderhouden.",
     "profileLabel": "GitHub"
   },
   "update": {
-    "availableBody": "Moji+ {{version}} is klaar om te downloaden via GitHub Releases."
+    "availableBody": "Moji Next {{version}} is klaar om te downloaden via GitHub Releases."
   },
   "externalChange": {
     "modifiedTitle": "Bestand gewijzigd in een andere app",
-    "modifiedBody": "‘{{name}}’ is buiten Moji+ gewijzigd en heeft hier niet-opgeslagen wijzigingen. Opnieuw laden verwijdert je wijzigingen; Opslaan als bewaart beide versies.",
+    "modifiedBody": "‘{{name}}’ is buiten Moji Next gewijzigd en heeft hier niet-opgeslagen wijzigingen. Opnieuw laden verwijdert je wijzigingen; Opslaan als bewaart beide versies.",
     "deletedTitle": "Bestand verwijderd",
-    "deletedBody": "‘{{name}}’ is buiten Moji+ verwijderd of verplaatst. Sla op om het opnieuw te maken, of sla het op onder een andere naam.",
+    "deletedBody": "‘{{name}}’ is buiten Moji Next verwijderd of verplaatst. Sla op om het opnieuw te maken, of sla het op onder een andere naam.",
     "conflictTitle": "Bestand gewijzigd op schijf",
     "conflictBody": "‘{{name}}’ is sinds het openen in een andere app gewijzigd. Vervangen verwijdert die wijzigingen.",
     "reload": "Opnieuw laden",

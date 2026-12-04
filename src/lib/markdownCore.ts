@@ -348,7 +348,7 @@ function frontMatterRule(state: StateBlock, startLine: number, endLine: number, 
   return true
 }
 
-/** Moji Plus: a properties panel (plusFrontMatter.ts); YAML source when it is not a map. */
+/** Moji Next: a properties panel (plusFrontMatter.ts); YAML source when it is not a map. */
 function renderFrontMatter(content: string, escape: (value: string) => string): string {
   const highlightYaml = (value: string): string => hljs.highlight(value, { language: 'yaml' }).value
   const properties = renderFrontMatterProperties(content, escape, highlightYaml)
@@ -386,7 +386,7 @@ function createMarkdownRenderer(): MarkdownIt {
     slugify: (value) => safeHeadingId(encodeURIComponent(String(value).trim().toLowerCase().replace(/\s+/g, '-')))
   })
   renderer.use(taskLists, { enabled: true, label: true })
-  // Moji Plus: tag each task item with its source line so a click in the preview can toggle it.
+  // Moji Next: tag each task item with its source line so a click in the preview can toggle it.
   renderer.core.ruler.after('github-task-lists', 'task_list_lines', (state) => {
     for (const token of state.tokens) {
       if (token.type === 'list_item_open' && token.map && token.attrGet('class')?.includes('task-list-item')) {
@@ -636,7 +636,7 @@ export async function renderMarkdownDocumentRawAsync(
   source: string,
   options: RenderMarkdownOptions = {}
 ): Promise<RawMarkdownRenderResult> {
-  // Moji Plus: plain-text documents are not Markdown (see FORK.md).
+  // Moji Next: plain-text documents are not Markdown (see FORK.md).
   if (isPlainTextPath(options.documentPath)) return renderPlainTextRaw(source, options)
   // Both of these have to settle before parsing: markdown-it's `highlight` hook is
   // synchronous, so a language that is not registered by the time it runs falls back to

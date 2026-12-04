@@ -1,4 +1,4 @@
-// Moji Plus: pure link-navigation logic for the Vim link mode (Ctrl+M). Framework-free so the
+// Moji Next: pure link-navigation logic for the Vim link mode (Ctrl+M). Framework-free so the
 // ring movement and href classification can be checked with plain Node; the DOM glue lives in
 // src/hooks/usePreviewLinkNav.ts. See FORK.md.
 

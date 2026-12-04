@@ -1,4 +1,4 @@
-// Moji Plus: describes the macOS menu bar (electron/plusMenu.ts builds it). Shortcuts that the
+// Moji Next: describes the macOS menu bar (electron/plusMenu.ts builds it). Shortcuts that the
 // app's own keydown handler already answers are only displayed (`registerAccelerator: false`),
 // so key handling stays exactly as it is; the rest are native roles or menu-owned commands.
 import { useEffect, useRef } from 'react'

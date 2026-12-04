@@ -50,7 +50,7 @@ applyDocumentTheme()
 const container = document.getElementById('root')
 if (!container) throw new Error('Root element not found')
 
-// Moji Plus: the same renderer also runs the Settings window (see FORK.md).
+// Moji Next: the same renderer also runs the Settings window (see FORK.md).
 const settingsWindow = window.location.hash === '#settings'
 if (settingsWindow) document.documentElement.dataset.window = 'settings'
 

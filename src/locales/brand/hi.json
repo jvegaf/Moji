@@ -1,35 +1,35 @@
 {
   "app": {
-    "name": "Moji+ v{{version}}"
+    "name": "Moji Next v{{version}}"
   },
   "statusbar": {
-    "brand": "Moji+ v{{version}}",
+    "brand": "Moji Next v{{version}}",
     "tokenCount": "टोकन: ~{{count}}",
     "tokenEstimate": "अनुमान: लगभग 4 वर्ण प्रति टोकन। वास्तविक संख्या मॉडल और भाषा पर निर्भर करती है।",
     "vim": "VIM",
     "vimNavigation": "Vim कीबोर्ड नेविगेशन चालू है"
   },
   "welcome": {
-    "title": "Moji+ v{{version}}",
+    "title": "Moji Next v{{version}}",
     "dropHint": "या इस विंडो में कहीं भी Markdown या टेक्स्ट फ़ाइल छोड़ें"
   },
   "aboutDialog": {
-    "updateCurrent": "Moji+ {{version}} नवीनतम है।",
-    "updateAvailable": "Moji+ {{version}} उपलब्ध है।",
-    "whyNameTitle": "Moji+ नाम क्यों?",
-    "whyNameBody": "Moji+ मूल Moji का नाम बनाए रखता है — छोटा, याद रखने में आसान और अक्षरों तथा लेखन का बोध कराने वाला — और उस पर बनाए गए बदलावों के लिए “+” जोड़ता है।",
+    "updateCurrent": "Moji Next {{version}} नवीनतम है।",
+    "updateAvailable": "Moji Next {{version}} उपलब्ध है।",
+    "whyNameTitle": "Moji Next नाम क्यों?",
+    "whyNameBody": "Moji Next मूल Moji का नाम बनाए रखता है — छोटा, याद रखने में आसान और अक्षरों तथा लेखन का बोध कराने वाला — और उस पर बनाए गए बदलावों के लिए “Next” जोड़ता है।",
     "upstreamTitle": "इस पर आधारित",
-    "upstreamBody": "Moji+, Alex Ishida द्वारा बनाए गए Moji का एक व्युत्पन्न संस्करण है, जो MIT लाइसेंस के अंतर्गत वितरित है। यह मूल प्रोजेक्ट में किए गए बदलाव प्राप्त करता रहता है और अपने स्वयं के बदलाव जोड़ता है, जिनका रखरखाव स्वतंत्र रूप से होता है।",
+    "upstreamBody": "Moji Next, Alex Ishida द्वारा बनाए गए Moji और João Melo द्वारा बनाए गए Moji Plus का एक व्युत्पन्न संस्करण है, जो MIT लाइसेंस के अंतर्गत वितरित है। यह मूल प्रोजेक्ट में किए गए बदलाव प्राप्त करता रहता है और अपने स्वयं के बदलाव जोड़ता है, जिनका रखरखाव स्वतंत्र रूप से होता है।",
     "profileLabel": "GitHub"
   },
   "update": {
-    "availableBody": "Moji+ {{version}} GitHub Releases से डाउनलोड करने के लिए तैयार है।"
+    "availableBody": "Moji Next {{version}} GitHub Releases से डाउनलोड करने के लिए तैयार है।"
   },
   "externalChange": {
     "modifiedTitle": "फ़ाइल किसी अन्य ऐप में बदली गई",
-    "modifiedBody": "\"{{name}}\" को Moji+ के बाहर बदला गया है, और यहाँ इसमें बिना सहेजे बदलाव हैं। फिर से लोड करने पर आपके बदलाव हट जाएँगे; इस रूप में सहेजें दोनों संस्करण रखता है।",
+    "modifiedBody": "\"{{name}}\" को Moji Next के बाहर बदला गया है, और यहाँ इसमें बिना सहेजे बदलाव हैं। फिर से लोड करने पर आपके बदलाव हट जाएँगे; इस रूप में सहेजें दोनों संस्करण रखता है।",
     "deletedTitle": "फ़ाइल हटाई गई",
-    "deletedBody": "\"{{name}}\" को Moji+ के बाहर हटाया या स्थानांतरित किया गया। इसे फिर से बनाने के लिए सहेजें, या नए नाम से सहेजें।",
+    "deletedBody": "\"{{name}}\" को Moji Next के बाहर हटाया या स्थानांतरित किया गया। इसे फिर से बनाने के लिए सहेजें, या नए नाम से सहेजें।",
     "conflictTitle": "डिस्क पर फ़ाइल बदली गई",
     "conflictBody": "\"{{name}}\" को खोलने के बाद किसी अन्य ऐप में बदला गया है। बदलने पर वे बदलाव हट जाएँगे।",
     "reload": "फिर से लोड करें",

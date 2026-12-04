@@ -249,7 +249,7 @@ const markdownKeymap = [
   // "toggle tab moves focus" affordance, so it also lands as something some users already know.
   {
     key: 'Mod-m',
-    // Moji Plus: Cmd+M is Minimize on the Mac (HIG), so the escape hatch there is Control-M.
+    // Moji Next: Cmd+M is Minimize on the Mac (HIG), so the escape hatch there is Control-M.
     mac: 'Ctrl-m',
     run: (view: EditorView) => {
       view.contentDOM.blur()
@@ -511,7 +511,7 @@ export const Editor = forwardRef<EditorHandle, EditorProps>(function Editor({ do
         externalSearchHighlight,
         syntaxHighlighting(defaultHighlightStyle, { fallback: true }),
         EditorView.lineWrapping,
-        // Moji Plus: keep scrolled-to lines clear of the toolbar the text scrolls under.
+        // Moji Next: keep scrolled-to lines clear of the toolbar the text scrolls under.
         EditorView.scrollMargins.of((view) => ({ top: plusScrollInset(view.scrollDOM) })),
         EditorView.domEventHandlers({
           blur: () => onBlurRef.current()

@@ -1,35 +1,35 @@
 {
   "app": {
-    "name": "Moji+ v{{version}}"
+    "name": "Moji Next v{{version}}"
   },
   "statusbar": {
-    "brand": "Moji+ v{{version}}",
+    "brand": "Moji Next v{{version}}",
     "tokenCount": "الرموز: ~{{count}}",
     "tokenEstimate": "تقدير: نحو 4 أحرف لكل رمز. يعتمد العدد الفعلي على النموذج واللغة.",
     "vim": "VIM",
     "vimNavigation": "تنقل Vim بلوحة المفاتيح مفعّل"
   },
   "welcome": {
-    "title": "Moji+ v{{version}}",
+    "title": "Moji Next v{{version}}",
     "dropHint": "أو أفلت ملف Markdown أو ملفًا نصيًا في أي مكان في هذه النافذة"
   },
   "aboutDialog": {
-    "updateCurrent": "Moji+ {{version}} محدّث.",
-    "updateAvailable": "Moji+ {{version}} متاح.",
-    "whyNameTitle": "لماذا Moji+؟",
-    "whyNameBody": "يحتفظ Moji+ باسم Moji الأصلي، القصير والسهل التذكر والذي يوحي بالأحرف والكتابة، ويضيف “+” للتغييرات التي يصونها فوقه.",
+    "updateCurrent": "Moji Next {{version}} محدّث.",
+    "updateAvailable": "Moji Next {{version}} متاح.",
+    "whyNameTitle": "لماذا Moji Next؟",
+    "whyNameBody": "يحتفظ Moji Next باسم Moji الأصلي، القصير والسهل التذكر والذي يوحي بالأحرف والكتابة، ويضيف “Next” للتغييرات التي يصونها فوقه.",
     "upstreamTitle": "مبني على",
-    "upstreamBody": "Moji+ إصدار مشتق من Moji للمطور Alex Ishida، ويُوزَّع بموجب ترخيص MIT. يواصل تلقي التغييرات التي تُجرى على المشروع الأصلي ويضيف تغييراته الخاصة التي تُصان بشكل مستقل.",
+    "upstreamBody": "Moji Next إصدار مشتق من Moji للمطور Alex Ishida ومن Moji Plus للمطور João Melo، ويُوزَّع بموجب ترخيص MIT. يواصل تلقي التغييرات التي تُجرى على المشروع الأصلي ويضيف تغييراته الخاصة التي تُصان بشكل مستقل.",
     "profileLabel": "GitHub"
   },
   "update": {
-    "availableBody": "Moji+ {{version}} جاهز للتنزيل من GitHub Releases."
+    "availableBody": "Moji Next {{version}} جاهز للتنزيل من GitHub Releases."
   },
   "externalChange": {
     "modifiedTitle": "تم تغيير الملف في تطبيق آخر",
-    "modifiedBody": "تم تغيير \"{{name}}\" خارج Moji+، ويحتوي هنا على تغييرات غير محفوظة. تؤدي إعادة التحميل إلى تجاهل تغييراتك؛ ويحتفظ الحفظ باسم بالنسختين.",
+    "modifiedBody": "تم تغيير \"{{name}}\" خارج Moji Next، ويحتوي هنا على تغييرات غير محفوظة. تؤدي إعادة التحميل إلى تجاهل تغييراتك؛ ويحتفظ الحفظ باسم بالنسختين.",
     "deletedTitle": "تمت إزالة الملف",
-    "deletedBody": "تم حذف \"{{name}}\" أو نقله خارج Moji+. احفظه لإعادة إنشائه، أو احفظه باسم جديد.",
+    "deletedBody": "تم حذف \"{{name}}\" أو نقله خارج Moji Next. احفظه لإعادة إنشائه، أو احفظه باسم جديد.",
     "conflictTitle": "تم تغيير الملف على القرص",
     "conflictBody": "تم تغيير \"{{name}}\" في تطبيق آخر منذ فتحه. يؤدي الاستبدال إلى تجاهل تلك التغييرات.",
     "reload": "إعادة التحميل",

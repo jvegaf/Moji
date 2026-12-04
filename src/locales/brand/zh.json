@@ -1,35 +1,35 @@
 {
   "app": {
-    "name": "Moji+ v{{version}}"
+    "name": "Moji Next v{{version}}"
   },
   "statusbar": {
-    "brand": "Moji+ v{{version}}",
+    "brand": "Moji Next v{{version}}",
     "tokenCount": "Tokens：~{{count}}",
     "tokenEstimate": "估算值：约每 4 个字符计 1 个 token。实际数量取决于模型和语言。",
     "vim": "VIM",
     "vimNavigation": "Vim 键盘导航已开启"
   },
   "welcome": {
-    "title": "Moji+ v{{version}}",
+    "title": "Moji Next v{{version}}",
     "dropHint": "或将 Markdown 或文本文件拖入此窗口任意位置"
   },
   "aboutDialog": {
-    "updateCurrent": "Moji+ {{version}} 已是最新版本。",
-    "updateAvailable": "Moji+ {{version}} 可用。",
-    "whyNameTitle": "为什么叫 Moji+？",
-    "whyNameBody": "Moji+ 沿用原版 Moji 的名字——简短、易记，让人联想到文字与书写——并以“+”表示在其基础上维护的更改。",
+    "updateCurrent": "Moji Next {{version}} 已是最新版本。",
+    "updateAvailable": "Moji Next {{version}} 可用。",
+    "whyNameTitle": "为什么叫 Moji Next？",
+    "whyNameBody": "Moji Next 沿用原版 Moji 的名字——简短、易记，让人联想到文字与书写——并以“Next”表示在其基础上维护的更改。",
     "upstreamTitle": "基于",
-    "upstreamBody": "Moji+ 是 Alex Ishida 开发的 Moji 的衍生版本，依据 MIT 许可证分发。它会持续同步原项目的更改，并加入独立维护的自有更改。",
+    "upstreamBody": "Moji Next 是 Alex Ishida 开发的 Moji 与 João Melo 开发的 Moji Plus 的衍生版本，依据 MIT 许可证分发。它会持续同步原项目的更改，并加入独立维护的自有更改。",
     "profileLabel": "GitHub"
   },
   "update": {
-    "availableBody": "Moji+ {{version}} 已可在 GitHub Releases 下载。"
+    "availableBody": "Moji Next {{version}} 已可在 GitHub Releases 下载。"
   },
   "externalChange": {
     "modifiedTitle": "文件已在其他应用中更改",
-    "modifiedBody": "“{{name}}”已在 Moji+ 之外被更改，且此处有未保存的更改。重新加载将丢弃你的更改；另存为可保留两个版本。",
+    "modifiedBody": "“{{name}}”已在 Moji Next 之外被更改，且此处有未保存的更改。重新加载将丢弃你的更改；另存为可保留两个版本。",
     "deletedTitle": "文件已移除",
-    "deletedBody": "“{{name}}”已在 Moji+ 之外被删除或移动。保存以重新创建，或以新名称保存。",
+    "deletedBody": "“{{name}}”已在 Moji Next 之外被删除或移动。保存以重新创建，或以新名称保存。",
     "conflictTitle": "磁盘上的文件已更改",
     "conflictBody": "“{{name}}”在你打开后已在其他应用中被更改。替换将丢弃这些更改。",
     "reload": "重新加载",

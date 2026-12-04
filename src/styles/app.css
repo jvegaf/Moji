@@ -1068,7 +1068,7 @@ body {
   filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.35));
 }
 
-/* The mark is drawn light-on-dark; the light theme swaps in the dark-ink version (Moji+),
+/* The mark is drawn light-on-dark; the light theme swaps in the dark-ink version (Moji Next),
    which keeps the exact orange of the "+" that an inverted filter would shift to blue. */
 :root[data-theme='light'] .welcome__logo,
 :root[data-theme='light'] .about-dialog__mark-img {

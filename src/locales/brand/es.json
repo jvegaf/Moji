@@ -1,35 +1,35 @@
 {
   "app": {
-    "name": "Moji+ v{{version}}"
+    "name": "Moji Next v{{version}}"
   },
   "statusbar": {
-    "brand": "Moji+ v{{version}}",
+    "brand": "Moji Next v{{version}}",
     "tokenCount": "Tokens: ~{{count}}",
     "tokenEstimate": "Estimación: unos 4 caracteres por token. El valor real depende del modelo y del idioma.",
     "vim": "VIM",
     "vimNavigation": "Navegación por teclado Vim activada"
   },
   "welcome": {
-    "title": "Moji+ v{{version}}",
+    "title": "Moji Next v{{version}}",
     "dropHint": "o suelta un archivo Markdown o de texto en cualquier parte de esta ventana"
   },
   "aboutDialog": {
-    "updateCurrent": "Moji+ {{version}} está actualizado.",
-    "updateAvailable": "Moji+ {{version}} está disponible.",
-    "whyNameTitle": "¿Por qué Moji+?",
-    "whyNameBody": "Moji+ conserva el nombre del Moji original —corto, fácil de recordar y evocador de caracteres y escritura— y añade «+» por los cambios que mantiene sobre él.",
+    "updateCurrent": "Moji Next {{version}} está actualizado.",
+    "updateAvailable": "Moji Next {{version}} está disponible.",
+    "whyNameTitle": "¿Por qué Moji Next?",
+    "whyNameBody": "Moji Next conserva el nombre del Moji original —corto, fácil de recordar y evocador de caracteres y escritura— y añade «Next» por los cambios que mantiene sobre él.",
     "upstreamTitle": "Basado en",
-    "upstreamBody": "Moji+ es una versión derivada de Moji, de Alex Ishida, distribuida bajo la Licencia MIT. Sigue recibiendo los cambios del proyecto original y añade los suyos, mantenidos de forma independiente.",
+    "upstreamBody": "Moji Next es una versión derivada de Moji, de Alex Ishida, y de Moji Plus, de João Melo, distribuida bajo la Licencia MIT. Sigue recibiendo los cambios del proyecto original y añade los suyos, mantenidos de forma independiente.",
     "profileLabel": "GitHub"
   },
   "update": {
-    "availableBody": "Moji+ {{version}} ya se puede descargar en GitHub Releases."
+    "availableBody": "Moji Next {{version}} ya se puede descargar en GitHub Releases."
   },
   "externalChange": {
     "modifiedTitle": "Archivo modificado en otra aplicación",
-    "modifiedBody": "«{{name}}» se modificó fuera de Moji+ y tiene cambios sin guardar aquí. Recargar descarta tus cambios; Guardar como conserva ambas versiones.",
+    "modifiedBody": "«{{name}}» se modificó fuera de Moji Next y tiene cambios sin guardar aquí. Recargar descarta tus cambios; Guardar como conserva ambas versiones.",
     "deletedTitle": "Archivo eliminado",
-    "deletedBody": "«{{name}}» se eliminó o movió fuera de Moji+. Guárdalo para volver a crearlo o guárdalo con otro nombre.",
+    "deletedBody": "«{{name}}» se eliminó o movió fuera de Moji Next. Guárdalo para volver a crearlo o guárdalo con otro nombre.",
     "conflictTitle": "Archivo modificado en el disco",
     "conflictBody": "«{{name}}» se modificó en otra aplicación desde que lo abriste. Reemplazarlo descarta esos cambios.",
     "reload": "Recargar",

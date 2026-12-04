@@ -1,4 +1,4 @@
-// Moji Plus: arrow-key navigation in the outline sidebar, as in a native outline view.
+// Moji Next: arrow-key navigation in the outline sidebar, as in a native outline view.
 // Up/Down move between visible headings, Right expands or enters a section, Left collapses or
 // goes to the parent, Home/End jump to the ends. Works on the rendered tree, so OutlineTree
 // keeps its upstream shape.

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <!-- Moji+ uninstaller icon: the app icon with a grey "remove" badge (Windows, npm run icons). -->
+  <!-- Moji Next uninstaller icon: the app icon with a grey "remove" badge (Windows, npm run icons). -->
   <rect x="100" y="100" width="824" height="824" rx="186" fill="#f6f4f1" stroke="#e4e0da" stroke-width="4"/>
   <rect x="196" y="332" width="632" height="360" rx="60" fill="none" stroke="#343436" stroke-width="44"/>
 <path d="M278 612 V412 H334 L384 478 L434 412 H490 V612 H434 V500 L384 562 L334 500 V612 Z" fill="#343436"/>

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>com.jacbmelo.mojiplus</id>
+  <id>dev.jvegaf.mojinext</id>
   <metadata_license>MIT</metadata_license>
   <project_license>MIT</project_license>
-  <name>Moji Plus</name>
+  <name>Moji Next</name>
   <summary>Clean Markdown viewer and editor, based on Moji</summary>
   <description>
     <p>
-      Moji+ opens, previews, edits, and exports Markdown files in a compact desktop workspace.
+      Moji Next opens, previews, edits, and exports Markdown files in a compact desktop workspace.
     </p>
     <p>
       It is a derivative of Moji by Alex Ishida (https://github.com/alexishida/Moji), distributed
@@ -18,29 +18,29 @@
       and export to PDF, HTML, and PNG.
     </p>
   </description>
-  <developer id="com.jacbmelo">
-    <name>João Melo</name>
+  <developer id="dev.jvegaf">
+    <name>Jose Vega</name>
   </developer>
-  <url type="homepage">https://github.com/jacbmelo/Moji</url>
-  <url type="bugtracker">https://github.com/jacbmelo/Moji/issues</url>
-  <url type="vcs-browser">https://github.com/jacbmelo/Moji</url>
+  <url type="homepage">https://github.com/jvegaf/Moji</url>
+  <url type="bugtracker">https://github.com/jvegaf/Moji/issues</url>
+  <url type="vcs-browser">https://github.com/jvegaf/Moji</url>
   <screenshots>
     <screenshot type="default">
       <caption>Main preview workspace</caption>
-      <image type="source">https://raw.githubusercontent.com/jacbmelo/Moji/main/docs/scr-main.jpg</image>
+      <image type="source">https://raw.githubusercontent.com/jvegaf/Moji/main/docs/scr-main.jpg</image>
     </screenshot>
     <screenshot>
       <caption>Markdown editor</caption>
-      <image type="source">https://raw.githubusercontent.com/jacbmelo/Moji/main/docs/scr-edit.jpg</image>
+      <image type="source">https://raw.githubusercontent.com/jvegaf/Moji/main/docs/scr-edit.jpg</image>
     </screenshot>
     <screenshot>
       <caption>Document export panel</caption>
-      <image type="source">https://raw.githubusercontent.com/jacbmelo/Moji/main/docs/scr-export.jpg</image>
+      <image type="source">https://raw.githubusercontent.com/jvegaf/Moji/main/docs/scr-export.jpg</image>
     </screenshot>
   </screenshots>
-  <launchable type="desktop-id">moji-plus.desktop</launchable>
+  <launchable type="desktop-id">moji-next.desktop</launchable>
   <provides>
-    <binary>moji-plus</binary>
+    <binary>moji-next</binary>
     <mediatype>text/markdown</mediatype>
   </provides>
   <categories>

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Moji Next
+Exec=AppRun --no-sandbox %U
+Terminal=false
+Type=Application
+Icon=moji-next
+StartupWMClass=moji-next
+Keywords=Markdown;Editor;Viewer;Documents;Notes;
+Comment=Moji Next, based on Moji by Alex Ishida and Moji Plus by João Melo, maintained by Jose Vega, is a desktop app for opening, reading, editing, and exporting Markdown files with split preview/editing, outline navigation, localized UI, and PDF, HTML, and PNG export.
+MimeType=text/markdown;text/plain;
+Categories=Office;

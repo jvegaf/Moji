@@ -1,13 +1,13 @@
-appId: com.jacbmelo.mojiplus
-productName: Moji Plus
-# Moji Plus is a derivative of Moji (https://github.com/alexishida/Moji) by Alex Ishida, MIT.
-copyright: Copyright © 2026 João Melo. Based on Moji, Copyright © 2026 Alex Ishida
+appId: dev.jvegaf.mojinext
+productName: Moji Next
+# Moji Next is a derivative of Moji (https://github.com/alexishida/Moji) by Alex Ishida, and Moji Plus (https://github.com/jacbmelo/Moji) by João Melo MIT.
+copyright: Copyright © 2026 Jose Vega. Based on Moji, Copyright © 2026 Alex Ishida and Moji Plus, Copyright © 2026 João Melo
 directories:
   output: release
   buildResources: build
 publish:
   provider: github
-  owner: jacbmelo
+  owner: jvegaf
   repo: Moji
   # CI keeps release hidden until every platform artifact is uploaded.
   releaseType: draft
@@ -16,7 +16,7 @@ files:
   - package.json
   - samples/**/*
 extraResources:
-  - from: build/plus/icon.png
+  - from: build/next/icon.png
     to: icon.png
 fileAssociations:
   - ext: md
@@ -32,19 +32,19 @@ fileAssociations:
 # Artifact names avoid the space in productName: GitHub renames release assets with spaces,
 # which would break the file names electron-updater reads from latest*.yml.
 mac:
-  icon: build/plus/icon.png
+  icon: build/next/icon.png
   category: public.app-category.productivity
   darkModeSupport: true
   # No CFBundleName override: Electron finds its helper apps by the bundle name
-  # ("<CFBundleName> Helper.app"), so "Moji+" there makes the app crash at launch (1.5.0).
-  artifactName: Moji-Plus-${version}-${arch}.${ext}
+  # ("<CFBundleName> Helper.app"), so overriding the display name there makes the app crash at launch (1.5.0).
+  artifactName: Moji-Next-${version}-${arch}.${ext}
   # Signing is driven by electron-builder's CSC_* environment variables. Unsigned
   # local builds still run; Gatekeeper only blocks copies downloaded from the web.
   hardenedRuntime: true
   gatekeeperAssess: false
   entitlements: build/entitlements.mac.plist
   entitlementsInherit: build/entitlements.mac.plist
-  # Moji Plus: the other types it opens are offered in "Open With" without claiming them
+  # Moji Next: the other types it opens are offered in "Open With" without claiming them
   # (rank Alternate). Not on Windows, where NSIS would make the app the handler of .txt.
   fileAssociations:
     - ext: [mdown, mkd, mkdn, markdn, mdx]
@@ -63,12 +63,12 @@ mac:
       arch:
         - universal
 dmg:
-  artifactName: Moji-Plus-${version}-${arch}.${ext}
+  artifactName: Moji-Next-${version}-${arch}.${ext}
   # Volume icon of the mounted DMG: the app icon with an install badge (npm run icons).
-  icon: build/plus/installer.icns
+  icon: build/next/installer.icns
 win:
-  icon: build/plus/icon.png
-  artifactName: Moji-Plus.Setup.${version}.${ext}
+  icon: build/next/icon.png
+  artifactName: Moji-Next.Setup.${version}.${ext}
   target:
     - target: nsis
       arch:
@@ -76,23 +76,25 @@ win:
 nsis:
   oneClick: false
   # Setup and uninstaller icons: the app icon with an install or remove badge (npm run icons).
-  installerIcon: build/plus/installer.ico
-  installerHeaderIcon: build/plus/installer.ico
-  uninstallerIcon: build/plus/uninstaller.ico
+  installerIcon: build/next/installer.ico
+  installerHeaderIcon: build/next/installer.ico
+  uninstallerIcon: build/next/uninstaller.ico
   perMachine: false
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
 linux:
+  # Explicit executable name so the binary matches the metainfo <binary> and StartupWMClass.
+  executableName: moji-next
   # No email on purpose: the maintainer is identified by the GitHub profile.
-  maintainer: João Melo (https://github.com/jacbmelo)
+  maintainer: Jose Vega (https://github.com/jvegaf)
   synopsis: Clean Markdown viewer and editor
-  description: Moji+, based on Moji by Alex Ishida, is a desktop app for opening, reading, editing, and exporting Markdown files with split preview/editing, outline navigation, localized UI, and PDF, HTML, and PNG export.
-  icon: build/plus/icons
+  description: Moji Next, based on Moji by Alex Ishida and Moji Plus by João Melo, is a desktop app for opening, reading, editing, and exporting Markdown files with split preview/editing, outline navigation, localized UI, and PDF, HTML, and PNG export.
+  icon: build/next/icons
   syncDesktopName: true
   extraFiles:
-    - from: build/linux/moji-plus.desktop
-      to: usr/share/applications/moji-plus.desktop
+    - from: build/linux/moji-next.desktop
+      to: usr/share/applications/moji-next.desktop
   desktop:
     entry:
       Keywords: Markdown;Editor;Viewer;Documents;Notes;
@@ -112,26 +114,26 @@ linux:
     - text/markdown
     - text/plain
 pacman:
-  artifactName: Moji-Plus-${version}-${arch}.pkg.tar.zst
+  artifactName: Moji-Next-${version}-${arch}.pkg.tar.zst
 
 appImage:
-  artifactName: Moji-Plus-${version}-${arch}.${ext}
+  artifactName: Moji-Next-${version}-${arch}.${ext}
   desktop:
     entry:
-      X-AppImage-Repository: https://github.com/jacbmelo/Moji
-      X-AppImage-Author: João Melo
-      X-AppImage-Homepage: https://github.com/jacbmelo/Moji
-      X-AppImage-Description: Moji+, based on Moji by Alex Ishida, is a desktop app for opening, reading, editing, and exporting Markdown files with split preview/editing, outline navigation, localized UI, and PDF, HTML, and PNG export.
+      X-AppImage-Repository: https://github.com/jvegaf/Moji
+      X-AppImage-Author: Jose Vega
+      X-AppImage-Homepage: https://github.com/jvegaf/Moji
+      X-AppImage-Description: Moji Next, based on Moji by Alex Ishida and Moji Plus by João Melo, is a desktop app for opening, reading, editing, and exporting Markdown files with split preview/editing, outline navigation, localized UI, and PDF, HTML, and PNG export.
 deb:
-  artifactName: Moji-Plus-${version}-${arch}.${ext}
+  artifactName: Moji-Next-${version}-${arch}.${ext}
   packageCategory: editors
   fpm:
     - --deb-field
-    - "Repository: https://github.com/jacbmelo/Moji"
+    - "Repository: https://github.com/jvegaf/Moji"
     - --deb-field
-    - "Author: João Melo"
+    - "Author: Jose Vega"
     - --deb-field
-    - "Vcs-Browser: https://github.com/jacbmelo/Moji"
+    - "Vcs-Browser: https://github.com/jvegaf/Moji"
     - --deb-field
-    - "Vcs-Git: https://github.com/jacbmelo/Moji.git"
-    - "build/metainfo/com.jacbmelo.mojiplus.metainfo.xml=/usr/share/metainfo/com.jacbmelo.mojiplus.metainfo.xml"
+    - "Vcs-Git: https://github.com/jvegaf/Moji.git"
+    - "build/metainfo/dev.jvegaf.mojinext.metainfo.xml=/usr/share/metainfo/dev.jvegaf.mojinext.metainfo.xml"

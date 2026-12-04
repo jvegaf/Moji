@@ -133,3 +133,11 @@ que no cancela, podía quedar colgado hasta el límite de Actions bloqueando pub
 agregaron `--connect-timeout`, `--max-time` y `--retry` con reintentos acotados, probados contra un servidor
 local para confirmar que `--retry` reintenta un 503 aun con `-f`, que un 404 no se reintenta y que
 `--max-time` corta un cuerpo estancado.
+
+L10 — Bloqueo externo: el registro de cuentas nuevas en el AUR está cerrado temporalmente ("New account
+registration is temporarily closed" por una ola de creación automatizada de cuentas, sin cola manual).
+Publicar exige una cuenta con la clave pública SSH cargada en el perfil, así que el paso de AUR queda
+detenido hasta que reabra; el nombre `moji-next-bin` sigue libre (RPC v5, `resultcount: 0`). Nada del código
+cambia por esto: sin el secreto `AUR_SSH_PRIVATE_KEY` el job emite `::warning::` y se saltea, así que un tag
+puede publicar la release completa sin tocar AUR. Cuando el registro reabra: cuenta, clave dedicada,
+secreto, y el primer push (manual) crea el paquete.

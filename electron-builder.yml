@@ -118,7 +118,8 @@ pacman:
   # fpm's pacman defaults are legacy: http-parser and libappindicator-gtk3 are gone from the Arch
   # repositories, so pacman refuses to install the package, and the rest is not linked at all.
   # This is the payload's real dependency set, from ldd over release/linux-unpacked mapped with
-  # pacman -Qo. Keep it in sync with packaging/aur/PKGBUILD.
+  # pacman -Qo, plus libxext, which the payload links and no other entry pulls in on its own.
+  # Keep it in sync with packaging/aur/PKGBUILD.
   depends:
     - alsa-lib
     - at-spi2-core
@@ -140,6 +141,7 @@ pacman:
     - libxcomposite
     - libxcursor
     - libxdamage
+    - libxext
     - libxfixes
     - libxi
     - libxinerama

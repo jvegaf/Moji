@@ -9,9 +9,11 @@ url='https://github.com/jvegaf/Moji'
 license=('MIT')
 provides=('moji-next')
 conflicts=('moji-next')
-# The modules the packaged payload links directly, derived with `ldd` over
+# The modules the packaged payload needs, derived with `ldd` over
 # linux-unpacked/{moji-next,chrome_crashpad_handler,libEGL.so,libGLESv2.so,libvulkan.so.1}
-# and mapped to packages with `pacman -Qo`. The fpm defaults electron-builder inherits are
+# and mapped to packages with `pacman -Qo`. It is not all direct links: the payload links
+# libXext.so.6 directly, and libxext is listed because no other entry pulls it in on its own.
+# The fpm defaults electron-builder inherits are
 # legacy and must not be used: http-parser and libappindicator-gtk3 do not exist in any Arch
 # repository, and c-ares, ffmpeg, libevent, libvpx, libxslt, minizip, re2 or snappy are not
 # linked at all. libsecret, libnotify and libxss are not linked either, and glibc, libgcc and
@@ -37,6 +39,7 @@ depends=(
   'libxcomposite'
   'libxcursor'
   'libxdamage'
+  'libxext'
   'libxfixes'
   'libxi'
   'libxinerama'
@@ -58,10 +61,11 @@ source=(
 )
 # The payload is extracted by hand in package() so its fpm metadata never lands in the package.
 noextract=("Moji-Next-${pkgver}-x64.pkg.tar.zst")
-# The release workflow replaces both sums with the sha256 of the published assets before it
-# pushes this file to the AUR, so the AUR package never ships without real digests. The repo
-# copy keeps SKIP because the v1.8.0 assets are produced by that same workflow: the tag exists
-# but no release, and therefore no artifact to hash, exists yet.
+# The release workflow rewrites pkgver, pkgrel and both sha256sums with the released version and
+# its real digests before it pushes this file to the AUR, so the AUR package never ships without
+# real digests. The repo copy keeps SKIP, which tells makepkg to skip the check for that source;
+# that is safe because nothing builds this copy directly and the pushed copy always carries the
+# digests of the assets published for this same version.
 sha256sums=('SKIP' 'SKIP')
 
 package() {

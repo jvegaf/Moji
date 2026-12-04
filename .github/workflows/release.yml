@@ -31,18 +31,35 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       # Same guard in every build job on purpose: a job that is added later cannot publish from a
-      # tag that does not match package.json, and no job depends on another for the check.
-      - name: Check that the tag matches the package version
+      # tag that does not match package.json, and no job depends on another for the check. The ref
+      # type is checked too, so a branch named like the tag cannot publish.
+      - name: Check that the ref is the tag matching the package version
         shell: bash
         run: |
           PACKAGE_VERSION="$(node -p "require('./package.json').version")"
-          if [ "v${PACKAGE_VERSION}" != "${GITHUB_REF_NAME}" ]; then
-            echo "::error::Tag ${GITHUB_REF_NAME} does not match the package version v${PACKAGE_VERSION}; refusing to publish."
+          if [ "${GITHUB_REF_TYPE}" != "tag" ] || [ "v${PACKAGE_VERSION}" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::Refusing to publish: the ref type is '${GITHUB_REF_TYPE}', which must be 'tag', and its name '${GITHUB_REF_NAME}' must be 'v${PACKAGE_VERSION}'."
             exit 1
           fi
-      # electron-builder creates/updates the draft release itself; nothing is uploaded here.
-      - name: Build and publish Linux artifacts
-        run: pnpm run dist:linux -- --publish always
+      - name: Run the repository checks
+        run: pnpm run verify
+      - name: Build the application
+        run: pnpm exec electron-vite build
+      # Only the AppImage publishes. All three Linux targets write latest-linux.yml and the last one
+      # wins, but only AppImage builds check for updates on Linux (electron/updater.ts requires
+      # process.env.APPIMAGE), so the published metadata must describe the AppImage.
+      - name: Build and publish the AppImage with its update metadata
+        run: pnpm exec electron-builder --linux AppImage --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # deb and pacman users upgrade through their package manager, so these are plain release
+      # assets: uploading them must not overwrite the metadata the previous step published.
+      - name: Build the deb and pacman packages
+        run: pnpm exec electron-builder --linux deb pacman --publish never
+      # The draft release exists already because the AppImage invocation published it, so the
+      # upload targets an existing release; --clobber replaces the assets on a rerun.
+      - name: Upload the deb and pacman packages to the release
+        run: gh release upload "$GITHUB_REF_NAME" release/*.deb release/*.pkg.tar.zst --clobber
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -60,12 +77,12 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Check that the tag matches the package version
+      - name: Check that the ref is the tag matching the package version
         shell: bash
         run: |
           PACKAGE_VERSION="$(node -p "require('./package.json').version")"
-          if [ "v${PACKAGE_VERSION}" != "${GITHUB_REF_NAME}" ]; then
-            echo "::error::Tag ${GITHUB_REF_NAME} does not match the package version v${PACKAGE_VERSION}; refusing to publish."
+          if [ "${GITHUB_REF_TYPE}" != "tag" ] || [ "v${PACKAGE_VERSION}" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::Refusing to publish: the ref type is '${GITHUB_REF_TYPE}', which must be 'tag', and its name '${GITHUB_REF_NAME}' must be 'v${PACKAGE_VERSION}'."
             exit 1
           fi
       - name: Build and publish Windows artifacts
@@ -87,12 +104,12 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Check that the tag matches the package version
+      - name: Check that the ref is the tag matching the package version
         shell: bash
         run: |
           PACKAGE_VERSION="$(node -p "require('./package.json').version")"
-          if [ "v${PACKAGE_VERSION}" != "${GITHUB_REF_NAME}" ]; then
-            echo "::error::Tag ${GITHUB_REF_NAME} does not match the package version v${PACKAGE_VERSION}; refusing to publish."
+          if [ "${GITHUB_REF_TYPE}" != "tag" ] || [ "v${PACKAGE_VERSION}" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::Refusing to publish: the ref type is '${GITHUB_REF_TYPE}', which must be 'tag', and its name '${GITHUB_REF_NAME}' must be 'v${PACKAGE_VERSION}'."
             exit 1
           fi
       # Unsigned on purpose: the app only checks for updates and opens the Releases page, so an
@@ -118,6 +135,12 @@ jobs:
     # Only after the GitHub release is public: the package sources point at its assets.
     needs: [publish]
     runs-on: ubuntu-latest
+    # Two different tag releases can reach this job at once and both push to master on the AUR,
+    # where the loser dies on a non-fast-forward push. One queue for every release serializes them,
+    # and cancel-in-progress stays false so a queued publish is never dropped.
+    concurrency:
+      group: aur-master
+      cancel-in-progress: false
     # Ubuntu runners have no makepkg, and .SRCINFO has to be generated by makepkg itself.
     container: archlinux:base-devel
     env:
@@ -132,7 +155,9 @@ jobs:
 
       - name: Install packaging tools
         if: env.HAS_AUR_KEY == 'true'
-        run: pacman -Sy --noconfirm --needed git openssh pacman-contrib
+        # -Syu, never -Sy alone: the base-devel image ships a sync database older than its own
+        # packages, and a partial sync leaves the container half-upgraded.
+        run: pacman -Syu --noconfirm --needed git openssh pacman-contrib
 
       - uses: actions/checkout@v4
         if: env.HAS_AUR_KEY == 'true'
@@ -165,9 +190,35 @@ jobs:
           aur_dir="${RUNNER_TEMP}/moji-next-bin"
           git clone ssh://aur@aur.archlinux.org/moji-next-bin.git "$aur_dir"
           cp packaging/aur/PKGBUILD packaging/aur/moji-next-bin.install "$aur_dir/"
-          # Real hashes of the published assets, which only exist once the release is public.
-          pkg_sha="$(curl -fsSL "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/Moji-Next-${version}-x64.pkg.tar.zst" | sha256sum | cut -d' ' -f1)"
-          metainfo_sha="$(curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_REF_NAME}/build/metainfo/dev.jvegaf.mojinext.metainfo.xml" | sha256sum | cut -d' ' -f1)"
+          # Real hashes of the published assets, which only exist once the release is public. Each
+          # asset is downloaded to a file first: a truncated or empty body still hashes to a
+          # well-formed digest, so the content is checked before anything is hashed.
+          pkg_file="${RUNNER_TEMP}/Moji-Next-${version}-x64.pkg.tar.zst"
+          metainfo_file="${RUNNER_TEMP}/dev.jvegaf.mojinext.metainfo.xml"
+          pkg_url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/Moji-Next-${version}-x64.pkg.tar.zst"
+          metainfo_url="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_REF_NAME}/build/metainfo/dev.jvegaf.mojinext.metainfo.xml"
+          curl -fsSL -o "$pkg_file" "$pkg_url"
+          curl -fsSL -o "$metainfo_file" "$metainfo_url"
+          if [ ! -s "$pkg_file" ]; then
+            echo "::error::${pkg_url} is empty; refusing to hash it."
+            exit 1
+          fi
+          # -tf writes the listing to a file: piping into `grep -q` closes the pipe early, and
+          # pipefail would turn the resulting SIGPIPE into a false failure.
+          if ! bsdtar -tf "$pkg_file" > "${RUNNER_TEMP}/pkg-list.txt"; then
+            echo "::error::${pkg_url} is not a readable tar archive."
+            exit 1
+          fi
+          if ! grep -q '\.PKGINFO$' "${RUNNER_TEMP}/pkg-list.txt"; then
+            echo "::error::${pkg_url} is not a pacman package (no .PKGINFO in the archive listing)."
+            exit 1
+          fi
+          if [ ! -s "$metainfo_file" ] || ! grep -q '<component' "$metainfo_file"; then
+            echo "::error::${metainfo_url} is empty or not an AppStream metainfo file (no <component)."
+            exit 1
+          fi
+          pkg_sha="$(sha256sum "$pkg_file" | cut -d' ' -f1)"
+          metainfo_sha="$(sha256sum "$metainfo_file" | cut -d' ' -f1)"
           cd "$aur_dir"
           sed -i \
             -e "s/^pkgver=.*/pkgver=${version}/" \
@@ -186,5 +237,12 @@ jobs:
           # The fork publishes no email address, so the commit uses the GitHub noreply form.
           git config user.email "${GITHUB_ACTOR_ID}+${GITHUB_ACTOR}@users.noreply.github.com"
           git add PKGBUILD moji-next-bin.install .SRCINFO
+          # A rerun for an already published tag finds nothing to commit, and `git commit` would fail
+          # after the GitHub release is public. A stale .SRCINFO is a real diff: it is regenerated
+          # above, before this check.
+          if git diff --cached --quiet; then
+            echo "::notice::The AUR package moji-next-bin is already at ${version}; nothing to push."
+            exit 0
+          fi
           git commit -m "Update to ${version}"
           git push origin master

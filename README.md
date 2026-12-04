@@ -129,6 +129,8 @@ sudo apt install ./Moji-Next-<version>-amd64.deb
 
 The deb package installs the app to `/opt/Moji Next`, the `moji-next` command, a menu entry, and the icons.
 
+**AUR** (Arch Linux): once the release workflow's AUR key is configured, it publishes `moji-next-bin`, which installs the same prebuilt package.
+
 ## Updating
 
 - **Windows**, **macOS**, and **Linux AppImage**: Moji Next checks GitHub Releases. When a newer version exists, it shows a notice with a link to the release page, where you download the new file. On macOS, drag the new app into **Applications** to replace the old one; because the app is not signed, macOS asks you to allow it again (see [macOS](#macos)).
@@ -215,6 +217,8 @@ pnpm run verify
 - `pnpm run verify` is the gate: TypeScript checks plus `scripts/check-branding.cjs`, which checks how the app is named in its texts and links.
 - `pnpm test` runs the suite with Node's own test runner. It executes a TypeScript test file directly, so it needs Node 22.18 or newer: on the Node 20.19 that `engines` also allows it does not run, and `pnpm run verify` is the check there.
 - `pnpm run dist`, `dist:win`, `dist:linux`, `dist:mac`: package the app into `release/`.
+- GitHub Actions runs `pnpm run verify`, `pnpm test` and `pnpm run build` on Node 22.x for every push and pull request to `next` (`.github/workflows/ci.yml`), and the same workflow runs locally with `act`.
+- A `vX.Y.Z` tag builds the app on Linux, Windows and macOS in `.github/workflows/release.yml`; each build publishes to a draft release, and the draft becomes public only when all three builds succeed. There is no GitHub release yet: the first run of that workflow creates it.
 
 ## History and the original Moji
 

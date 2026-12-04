@@ -103,4 +103,23 @@ Las etiquetas `vX.Y.Z` son de Moji Next. El remoto `upstream` usa `tagOpt --no-t
 
 ## Publicar release
 
-No hay CI. En cada plataforma: `GH_TOKEN=<token con acceso a jvegaf/Moji> pnpm run dist:<win|linux|mac> -- --publish always`. El electron-builder crea/actualiza un draft en `jvegaf/Moji`; crear la etiqueta `vX.Y.Z` y publicar el draft cuando Windows, Linux y macOS (incluidos `latest.yml`, `latest-linux.yml` y `latest-mac.yml`) estén cargados. Sin el `latest-mac.yml`, la comprobación de actualizaciones en macOS falla. El updater de los builds Moji Next solo lee las releases de `jvegaf/Moji`.
+Hay dos workflows en `.github/workflows/`: `ci.yml` valida y `release.yml` publica. `ci.yml` corre en cada `push` a `next` y en cada `pull_request` contra `next`, en Node `22.x` con pnpm `11`, y ejecuta `pnpm install --frozen-lockfile`, `pnpm run verify`, `pnpm test` y `pnpm run build`. Node `22.x` es el mínimo: `pnpm test` necesita 22.18 o más. Se puede correr en local con `act`, que usa la imagen mapeada en `.actrc`; los jobs de release no se pueden ejecutar en local.
+
+Para publicar una versión:
+
+1. Actualizar los archivos de la sección Versión (`version` en `package.json` y `pnpm-lock.yaml`, el título de `src/index.html`, el README, el `CHANGELOG.md` y el metainfo), fusionar en `next` y esperar el CI en verde.
+2. Crear y empujar la etiqueta `vX.Y.Z`. `release.yml` se dispara con los tags `v*` y con un `workflow_dispatch` de una etiqueta.
+3. Los tres jobs de build (`build-linux` en `ubuntu-latest` para AppImage, deb y pacman; `build-windows` en `windows-latest` para NSIS; `build-macos` en `macos-latest` para dmg y zip) corren `pnpm run dist:<win|linux|mac> -- --publish always` con el `GITHUB_TOKEN` y publican en el draft que crea `electron-builder.yml` (`releaseType: draft`). Cada uno comprueba antes que la etiqueta sea `v` más la `version` del `package.json` y falla si no coincide, así que la etiqueta y los artefactos no pueden divergir.
+4. El job `publish` (con `needs` de los tres) pasa el draft a público con `gh release edit <tag> --draft=false` solo si los tres terminaron con éxito. Un artefacto roto deja el draft sin publicar y no llega a los updaters; el estado final es non-draft, como exige `odd/specs/automatic-updates/spec.md`.
+
+Antes de etiquetar, revisar a mano que `version` coincide con la etiqueta en todos los archivos de la sección Versión, que `pacman.depends` de `electron-builder.yml` sigue igual a `depends` de `packaging/aur/PKGBUILD` (se mantienen en sync a mano) y que el CI del merge está en verde. Los nombres de los archivos de las releases siguen usando `Moji-Next` sin espacio. Sin el `latest-mac.yml` de cada release, la comprobación de actualizaciones en macOS falla. El updater de los builds Moji Next solo lee las releases de `jvegaf/Moji`.
+
+### Paquete de AUR
+
+`packaging/aur/PKGBUILD` y `moji-next-bin.install` publican el paquete `moji-next-bin` desde el `Moji-Next-<version>-x64.pkg.tar.zst` de la release más el metainfo de la etiqueta. El job `publish-aur` corre después de `publish` en un contenedor `archlinux:base-devel`, recalcula `pkgver`, `pkgrel` y los dos `sha256sums` reales, regenera `.SRCINFO` con `makepkg --printsrcinfo` como usuario sin privilegios y empuja a `ssh://aur@aur.archlinux.org/moji-next-bin.git`. Si el secreto `AUR_SSH_PRIVATE_KEY` no existe, el job registra un `::warning::` y se saltea la publicación: el CI nunca falla por un secreto que falta. La copia del repo lleva `sha256sums=('SKIP' 'SKIP')` a propósito; el workflow sustituye los digests reales antes de empujar.
+
+El `pacman.depends` de `electron-builder.yml` se corrigió: los defaults legacy de fpm nombraban `http-parser` y `libappindicator-gtk3`, que no existen en ningún repositorio de Arch, y el `.pkg.tar.zst` publicado no se podía instalar. La lista actual es la real del payload.
+
+### Estado de las releases
+
+`jvegaf/Moji` tiene etiquetas pero ninguna release de GitHub: las URLs `releases/download/v1.8.0/...` devuelven 404 y `/releases/latest` redirige a la lista de releases. La primera ejecución de `release.yml` crea la primera release real.

@@ -197,8 +197,11 @@ jobs:
           metainfo_file="${RUNNER_TEMP}/dev.jvegaf.mojinext.metainfo.xml"
           pkg_url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/Moji-Next-${version}-x64.pkg.tar.zst"
           metainfo_url="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_REF_NAME}/build/metainfo/dev.jvegaf.mojinext.metainfo.xml"
-          curl -fsSL -o "$pkg_file" "$pkg_url"
-          curl -fsSL -o "$metainfo_file" "$metainfo_url"
+          # This job is serialized in a concurrency group that never cancels, so a stalled transfer
+          # would hang the job until the workflow timeout and block every later AUR publish. Bound
+          # the transfers: connect timeout, total time limit, and a few retries for transient errors.
+          curl -fsSL --connect-timeout 10 --max-time 300 --retry 3 --retry-delay 5 -o "$pkg_file" "$pkg_url"
+          curl -fsSL --connect-timeout 10 --max-time 300 --retry 3 --retry-delay 5 -o "$metainfo_file" "$metainfo_url"
           if [ ! -s "$pkg_file" ]; then
             echo "::error::${pkg_url} is empty; refusing to hash it."
             exit 1

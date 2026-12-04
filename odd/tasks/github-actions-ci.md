@@ -50,10 +50,10 @@ S6 — Publicación AUR condicionada y repetible. El job de AUR actualiza `pkgve
 `ssh://aur@aur.archlinux.org/moji-next-bin.git` y, si el secreto `AUR_SSH_PRIVATE_KEY` no está configurado,
 registra un aviso y se saltea la publicación sin fallar el workflow. Además: descarga cada asset a un
 archivo y valida que sea el artefacto esperado antes de calcular su sha256 (un `curl` que devuelve un cuerpo
-truncado no debe producir un digest válido pero equivocado), se serializa con un grupo de `concurrency`
-propio para que dos releases no compitan por la rama `master` del AUR, y no falla cuando el paquete ya está
-en la versión publicada (sin diff: aviso y salida limpia). `pacman -Syu`, nunca `-Sy` solo, para no dejar el
-contenedor a medio actualizar.
+truncado no debe producir un digest válido pero equivocado) con timeouts y reintentos acotados, se serializa
+con un grupo de `concurrency` propio para que dos releases no compitan por la rama `master` del AUR, y no
+falla cuando el paquete ya está en la versión publicada (sin diff: aviso y salida limpia). `pacman -Syu`,
+nunca `-Sy` solo, para no dejar el contenedor a medio actualizar.
 
 S7 — Documentación. `odd/rules/FORK.md:104-106` deja de afirmar "No hay CI" y describe los dos workflows y
 el paquete de AUR; `README.md` suma el estado de CI y la instalación por AUR en las instrucciones de
@@ -126,3 +126,10 @@ idempotente: un rerun falla después de publicar la release), `R4-002` (dos rele
 del AUR), `R4-003` (digest calculado desde un `curl` sin validar el cuerpo). Quedan fuera, por no estar en
 la lista elegida: `F4` (`ssh-keyscan` como raíz de confianza), `F7` (`workflow_dispatch` de más en
 `ci.yml`) y el resto de `F8`.
+
+L9 — El review de la unidad de seguimiento aprobó y quemó (lineage `review-0bb0c3cbbd7b9342`) con un
+advisory nuevo: las descargas de assets no tenían timeout y el job de AUR, al estar serializado en un grupo
+que no cancela, podía quedar colgado hasta el límite de Actions bloqueando publicaciones posteriores. Se
+agregaron `--connect-timeout`, `--max-time` y `--retry` con reintentos acotados, probados contra un servidor
+local para confirmar que `--retry` reintenta un 503 aun con `-f`, que un 404 no se reintenta y que
+`--max-time` corta un cuerpo estancado.

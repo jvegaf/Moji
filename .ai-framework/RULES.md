@@ -2,7 +2,7 @@
 
 Este arquivo e a fonte oficial das regras do projeto.
 
-Projeto atual: Moji, aplicativo desktop Electron + React + TypeScript para abrir, visualizar, editar e exportar arquivos Markdown.
+Projeto atual: Moji Next, aplicativo desktop Electron + React + TypeScript para abrir, visualizar, editar e exportar arquivos Markdown. Versao derivada do Moji, de Alex Ishida, e do Moji Plus, de Joao Melo.
 
 ## Regras Gerais
 
@@ -11,7 +11,7 @@ Projeto atual: Moji, aplicativo desktop Electron + React + TypeScript para abrir
 - Manter alteracoes pequenas e alinhadas ao pedido.
 - Preservar mudancas locais de usuario; nao reverter arquivos fora do escopo solicitado.
 - Preferir `rg` para localizar arquivos/texto.
-- Usar `npm run typecheck` (ou `npm run verify`, que hoje so roda o typecheck) para validar TypeScript quando houver alteracao em codigo. Nao ha suite de testes automatizada no projeto; nao presumir cobertura de testes nem reintroduzir harness de teste sem pedido explicito.
+- Usar `pnpm run typecheck` (ou `pnpm run verify`, que corre o typecheck e o `scripts/check-branding.cjs`) para validar TypeScript quando houver alteracao em codigo. Ha um so ficheiro de testes automatizados, `electron/settingsMigration.test.ts`, sobre a migracao de definicoes: correr com `pnpm test` (precisa de Node 22.18 ou mais recente, porque executa TypeScript sem build; em Node 20.19, que o `engines` tambem permite, `pnpm run verify` e a verificacao que funciona). Nao presumir cobertura de testes para o resto da app nem reintroduzir harness de teste sem pedido explicito.
 
 ## Stack e Arquitetura
 

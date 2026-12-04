@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Rebuild first: npm run build
+ * Rebuild first: pnpm run build
  * Run: node docs/capture-readme-screenshots.cjs
  *
  * Requires Playwright with Chromium installed. The script launches Electron,
@@ -22,7 +22,7 @@ const guide = path.join(root, 'samples', 'markdown-guide.en.md')
 const debugPort = 9223
 
 if (!existsSync(electron) || !existsSync(main)) {
-  throw new Error('Electron build missing. Run `npm run build` first.')
+  throw new Error('Electron build missing. Run `pnpm run build` first.')
 }
 
 async function capture(page, file) {
@@ -49,7 +49,7 @@ async function connect() {
 ;(async () => {
   const env = { ...process.env }
   delete env.ELECTRON_RUN_AS_NODE
-  const profile = path.join(os.tmpdir(), 'moji-capture-profile')
+  const profile = path.join(os.tmpdir(), 'moji-next-capture-profile')
   rmSync(profile, { recursive: true, force: true })
   const app = spawn(electron, [`--remote-debugging-port=${debugPort}`, `--user-data-dir=${profile}`, main, guide], {
     cwd: root,
@@ -61,7 +61,7 @@ async function connect() {
   try {
     const browser = await connect()
     const page = browser.contexts()[0].pages().find((candidate) => candidate.url() !== 'about:blank')
-    if (!page) throw new Error('Moji renderer page not found.')
+    if (!page) throw new Error('Moji Next renderer page not found.')
 
     await page.locator('.markdown-body').waitFor()
     await page.waitForTimeout(500)

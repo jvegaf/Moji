@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Moji+ (officially Moji Plus) are documented in this file. Each release names the version of the original [Moji](https://github.com/alexishida/Moji) it is based on; the original changelog is kept in [docs/upstream/CHANGELOG.md](docs/upstream/CHANGELOG.md).
+All notable changes to Moji Next are documented in this file. Each release names the version of the original [Moji](https://github.com/alexishida/Moji) it is based on; the original changelog is kept in [docs/upstream/CHANGELOG.md](docs/upstream/CHANGELOG.md).
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 

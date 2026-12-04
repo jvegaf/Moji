@@ -1,6 +1,6 @@
 # Orçamento de desempenho
 
-Este documento define o orçamento aprovado para o Moji. Ele é aplicado a builds de produção, sem DevTools abertas, com o corpus gerado por `npm run benchmark:corpus`.
+Este documento define o orçamento aprovado para o Moji Next. Ele é aplicado a builds de produção, sem DevTools abertas, com o corpus gerado por `pnpm run benchmark:corpus`.
 
 ## Ambiente de referência
 
@@ -35,13 +35,13 @@ Baseline é mediana de três execuções completas do corpus. Cada operação co
 | `rich-5mb.md` | exportar HTML, PDF e PNG | duração e memória da janela de exportação |
 | `many-tabs/` | abrir 24 abas | memória de renderer e main |
 
-`docs/baseline-v1.json` contém primeira captura observada em build de produção. Recrie-a com `npm run benchmark:record`; o comando grava exports transitórios em `.tmp/benchmark-exports/`. A futura comparação de CI (`PERF-703`) deve calcular média, p50, p95 e pico de memória a partir dessas capturas. Os limites abaixo são contrato de produto.
+`docs/baseline-v1.json` contém primeira captura observada em build de produção. Recrie-a com `pnpm run benchmark:record`; o comando grava exports transitórios em `.tmp/benchmark-exports/`. A futura comparação de CI (`PERF-703`) deve calcular média, p50, p95 e pico de memória a partir dessas capturas. Os limites abaixo são contrato de produto.
 
 Captura diagnóstica PERF-301 de 16/08/2026, em uma rodada local: tabelas 49,9 ms; imagens 42,7 ms; código 124,3 ms; fórmulas 195,4 ms. Valores medem `preview:mount`; servem para validar composição e instrumentação, não substituem mediana de três rodadas exigida para baseline de regressão.
 
 ## Transporte de documento entre main e renderer
 
-`npm run benchmark:ipc` compara os dois transportes possíveis para entregar o conteúdo ao renderer. Ele modela a etapa de clone estruturado com `v8.serialize`/`v8.deserialize`, que é o mesmo algoritmo usado pelo IPC do Electron; não mede o pipe do Chromium, portanto serve para comparar transportes, não como tempo de abertura fim a fim.
+`pnpm run benchmark:ipc` compara os dois transportes possíveis para entregar o conteúdo ao renderer. Ele modela a etapa de clone estruturado com `v8.serialize`/`v8.deserialize`, que é o mesmo algoritmo usado pelo IPC do Electron; não mede o pipe do Chromium, portanto serve para comparar transportes, não como tempo de abertura fim a fim.
 
 Medição local de 16/08/2026, mediana de três execuções, chunk de 1 MiB, Node 25.4:
 
@@ -58,7 +58,7 @@ Medição local de 16/08/2026, mediana de três execuções, chunk de 1 MiB, Nod
 
 O ganho dominante é memória, não tempo. O clone estruturado de uma string com acentuação usa duas bytes por caractere, então o payload cai aproximadamente à metade ao enviar UTF-8. O pico em main deixa de acompanhar o tamanho do documento e passa a ser constante — um chunk mais sua cópia serializada — porque main nunca materializa a string completa.
 
-Medição no aplicativo empacotado, mesma rodada de `npm run benchmark:record`. `document:open-stream` mede o lado do main; `document:ipc-delivery` mede o caminho completo visto pelo renderer, incluindo IPC, decodificação em streaming e context bridge:
+Medição no aplicativo empacotado, mesma rodada de `pnpm run benchmark:record`. `document:open-stream` mede o lado do main; `document:ipc-delivery` mede o caminho completo visto pelo renderer, incluindo IPC, decodificação em streaming e context bridge:
 
 | Cenário | Tamanho | Chunks | `document:open-stream` | `document:ipc-delivery` |
 | --- | ---: | ---: | ---: | ---: |

@@ -1,5 +1,5 @@
-# Moji Plus: README.md e CHANGELOG.md sao proprios do fork. Nos merges do upstream mantem-se
-# a nossa versao; as do Moji original ficam em docs/upstream/ (scripts/sync-upstream.sh).
-# Requer: git config merge.ours.driver true (o script de sincronizacao ativa-o).
+# Moji Next: README.md y CHANGELOG.md son propiedad de la bifurcación. En las fusiones upstream, permanece
+# nuestra versión; los del Moji original están en docs/upstream/ (scripts/sync-upstream.sh).
+# Requiere: git config merge.ours.driver true (el script de sincronización lo activa).
 README.md merge=ours
 CHANGELOG.md merge=ours

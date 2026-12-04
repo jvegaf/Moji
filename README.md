@@ -2,43 +2,43 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="src/assets/brand/logo-mark.png" />
     <source media="(prefers-color-scheme: light)" srcset="src/assets/brand/logo-mark-on-light.png" />
-    <img src="src/assets/brand/logo-mark-on-light.png" alt="Moji+" width="200" />
+    <img src="src/assets/brand/logo-mark-on-light.png" alt="Moji Next" width="200" />
   </picture>
 </p>
 
-<h1 align="center">Moji+</h1>
+<h1 align="center">Moji Next</h1>
 
 <p align="center"><em>In Japanese, <strong>moji</strong> (文字) means "character", "letter" or "written symbol".</em></p>
 
 <p align="center">A lightweight, clean desktop app for opening, reading, editing, and exporting Markdown files, on macOS, Windows, and Linux.</p>
 
-<p align="center"><strong>Current version:</strong> v1.5.2</p>
+<p align="center"><strong>Current version:</strong> v1.8.0</p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/plus/screenshot-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="docs/plus/screenshot-light.png" />
-    <img src="docs/plus/screenshot-light.png" alt="Moji+ showing the Markdown guide in preview mode, with the outline open" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="docs/next/screenshot-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/next/screenshot-light.png" />
+    <img src="docs/next/screenshot-light.png" alt="Moji Next showing the Markdown guide in preview mode, with the outline open" width="100%" />
   </picture>
 </p>
 
 <p align="center">
-  <img src="build/plus/installer.svg" alt="Moji+ installer" width="72" />
+  <img src="build/next/installer.svg" alt="Moji Next installer" width="72" />
 </p>
 
 <p align="center">
-  <strong>Download v1.5.2:</strong>
-  <a href="https://github.com/jacbmelo/Moji/releases/download/v1.7.0/Moji-Plus.Setup.1.7.0.exe">Windows</a>
+  <strong>Download v1.8.0:</strong>
+  <a href="https://github.com/jvegaf/Moji/releases/download/v1.8.0/Moji-Next.Setup.1.8.0.exe">Windows</a>
   ·
-  <a href="https://github.com/jacbmelo/Moji/releases/download/v1.7.0/Moji-Plus-1.7.0-universal.dmg">macOS (DMG)</a>
+  <a href="https://github.com/jvegaf/Moji/releases/download/v1.8.0/Moji-Next-1.8.0-universal.dmg">macOS (DMG)</a>
   ·
-  <a href="https://github.com/jacbmelo/Moji/releases/download/v1.7.0/Moji-Plus-1.7.0-x86_64.AppImage">Linux (AppImage)</a>
+  <a href="https://github.com/jvegaf/Moji/releases/download/v1.8.0/Moji-Next-1.8.0-x86_64.AppImage">Linux (AppImage)</a>
   ·
-  <a href="https://github.com/jacbmelo/Moji/releases/download/v1.7.0/Moji-Plus-1.7.0-amd64.deb">Linux (DEB)</a>
+  <a href="https://github.com/jvegaf/Moji/releases/download/v1.8.0/Moji-Next-1.8.0-amd64.deb">Linux (DEB)</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/jacbmelo/Moji/releases">Other downloads and earlier versions on GitHub Releases</a>
+  <a href="https://github.com/jvegaf/Moji/releases">Other downloads and earlier versions on GitHub Releases</a>
 </p>
 
 ## Features
@@ -56,10 +56,10 @@
 ### Documents and sessions
 
 - **Tabs** for several documents, with close others, close to the right, close saved, and close all.
-- **Markdown and plain text**: besides `.md` and `.markdown`, Moji+ opens `.mdown`, `.mkd`, `.mkdn`, `.markdn`, and `.mdx` as Markdown, and `.txt` files exactly as written, without Markdown formatting.
-- **Session restore**: Moji+ reopens the tabs from last time, in the same order, each at the place where it was read, in the mode and layout you left.
+- **Markdown and plain text**: besides `.md` and `.markdown`, Moji Next opens `.mdown`, `.mkd`, `.mkdn`, `.markdn`, and `.mdx` as Markdown, and `.txt` files exactly as written, without Markdown formatting.
+- **Session restore**: Moji Next reopens the tabs from last time, in the same order, each at the place where it was read, in the mode and layout you left.
 - **Nothing lost**: new documents and unsaved changes are kept as recovery drafts between sessions; undoing every edit clears the unsaved-changes mark.
-- **Changes made by other apps**: an open file changed elsewhere reloads automatically, or, when it has unsaved edits or was deleted, Moji+ asks what to do. Saving never overwrites a change made elsewhere without asking.
+- **Changes made by other apps**: an open file changed elsewhere reloads automatically, or, when it has unsaved edits or was deleted, Moji Next asks what to do. Saving never overwrites a change made elsewhere without asking.
 - **Large files** stream in and render incrementally; very large documents keep only the visible part on screen.
 - **Recent files** on the Welcome screen.
 
@@ -83,55 +83,55 @@
 
 ## Installation
 
-Download the file for your system from the links above or from [GitHub Releases](https://github.com/jacbmelo/Moji/releases/latest).
+Download the file for your system from the links above or from [GitHub Releases](https://github.com/jvegaf/Moji/releases/latest).
 
 | System | File |
 |---|---|
-| macOS (Apple silicon and Intel) | `Moji-Plus-<version>-universal.dmg` |
-| Windows (x64) | `Moji-Plus.Setup.<version>.exe` |
-| Linux (x64) | `Moji-Plus-<version>-x86_64.AppImage` or `Moji-Plus-<version>-amd64.deb` |
+| macOS (Apple silicon and Intel) | `Moji-Next-<version>-universal.dmg` |
+| Windows (x64) | `Moji-Next.Setup.<version>.exe` |
+| Linux (x64) | `Moji-Next-<version>-x86_64.AppImage` or `Moji-Next-<version>-amd64.deb` |
 
 ### macOS
 
 The app is not signed with an Apple Developer ID, so macOS blocks it the first time and may say it is damaged or cannot be checked. The app is fine.
 
-1. Open the DMG and drag **Moji Plus** into the **Applications** folder.
-2. Open **Moji Plus**. When macOS blocks it, close the dialog.
-3. Open **System Settings > Privacy & Security**, scroll to **Security**, and click **Open Anyway** next to the message about Moji Plus.
+1. Open the DMG and drag **Moji Next** into the **Applications** folder.
+2. Open **Moji Next**. When macOS blocks it, close the dialog.
+3. Open **System Settings > Privacy & Security**, scroll to **Security**, and click **Open Anyway** next to the message about Moji Next.
 4. Confirm. macOS remembers the choice for this version.
 
 On macOS 15 (Sequoia) and later, Control-clicking the app and choosing *Open* no longer skips the check. Instead of steps 2–4 you can clear the quarantine flag in Terminal:
 
 ```bash
-xattr -dr com.apple.quarantine "/Applications/Moji Plus.app"
+xattr -dr com.apple.quarantine "/Applications/Moji Next.app"
 ```
 
 ### Windows
 
-Run `Moji-Plus.Setup.<version>.exe`. The installer is not signed, so Windows SmartScreen may show "Windows protected your PC": click **More info**, then **Run anyway**.
+Run `Moji-Next.Setup.<version>.exe`. The installer is not signed, so Windows SmartScreen may show "Windows protected your PC": click **More info**, then **Run anyway**.
 
-The installer is per user and needs no administrator rights. By default it installs to `%LOCALAPPDATA%\Programs\Moji Plus`, and it lets you choose another folder. It adds Start menu and desktop shortcuts and associates `.md` and `.markdown` files with Moji+.
+The installer is per user and needs no administrator rights. By default it installs to `%LOCALAPPDATA%\Programs\Moji Next`, and it lets you choose another folder. It adds Start menu and desktop shortcuts and associates `.md` and `.markdown` files with Moji Next.
 
 ### Linux
 
 **AppImage** (any distribution, no installation):
 
 ```bash
-chmod +x Moji-Plus-<version>-x86_64.AppImage
-./Moji-Plus-<version>-x86_64.AppImage
+chmod +x Moji-Next-<version>-x86_64.AppImage
+./Moji-Next-<version>-x86_64.AppImage
 ```
 
 **deb** (Debian, Ubuntu and derivatives):
 
 ```bash
-sudo apt install ./Moji-Plus-<version>-amd64.deb
+sudo apt install ./Moji-Next-<version>-amd64.deb
 ```
 
-The deb package installs the app to `/opt/Moji Plus`, the `moji-plus` command, a menu entry, and the icons.
+The deb package installs the app to `/opt/Moji Next`, the `moji-next` command, a menu entry, and the icons.
 
 ## Updating
 
-- **Windows**, **macOS**, and **Linux AppImage**: Moji+ checks GitHub Releases. When a newer version exists, it shows a notice with a link to the release page, where you download the new file. On macOS, drag the new app into **Applications** to replace the old one; because the app is not signed, macOS asks you to allow it again (see [macOS](#macos)).
+- **Windows**, **macOS**, and **Linux AppImage**: Moji Next checks GitHub Releases. When a newer version exists, it shows a notice with a link to the release page, where you download the new file. On macOS, drag the new app into **Applications** to replace the old one; because the app is not signed, macOS asks you to allow it again (see [macOS](#macos)).
 - **Linux deb**: there is no update check. Download the new deb from GitHub Releases and install it over the current version.
 
 Your settings are kept.
@@ -140,83 +140,98 @@ Your settings are kept.
 
 Removing the app keeps your settings and recovered drafts. To remove them as well, see [Removing settings and data](#removing-settings-and-data).
 
-- **macOS**: quit Moji+ and move `/Applications/Moji Plus.app` to the Trash.
-- **Windows**: **Settings > Apps > Installed apps**, find **Moji Plus**, and choose **Uninstall**. You can also run `Uninstall Moji Plus.exe` from the installation folder.
+- **macOS**: quit Moji Next and move `/Applications/Moji Next.app` to the Trash.
+- **Windows**: **Settings > Apps > Installed apps**, find **Moji Next**, and choose **Uninstall**. You can also run `Uninstall Moji Next.exe` from the installation folder.
 - **Linux AppImage**: delete the `.AppImage` file.
-- **Linux deb**: `sudo apt remove moji-plus`.
+- **Linux deb**: `sudo apt remove moji-next`.
 
 ### Removing settings and data
 
-Moji+ keeps all its data in one folder per user, `moji-plus`:
+Moji Next keeps all its data in one folder per user, `moji-next`:
 
 | System | Settings and data | Update cache |
 |---|---|---|
-| macOS | `~/Library/Application Support/moji-plus` | none |
-| Windows | `%APPDATA%\moji-plus` | `%LOCALAPPDATA%\moji-plus-updater` |
-| Linux | `~/.config/moji-plus` (and `~/.cache/moji-plus`, if present) | `~/.cache/moji-plus-updater` (AppImage) |
+| macOS | `~/Library/Application Support/moji-next` | none |
+| Windows | `%APPDATA%\moji-next` | `%LOCALAPPDATA%\moji-next-updater` |
+| Linux | `~/.config/moji-next` (and `~/.cache/moji-next`, if present) | `~/.cache/moji-next-updater` (AppImage) |
+
+On first run, Moji Next carries the previous fork's data forward from its own `moji-plus` folder into `moji-next`. Only the settings payload moves: `settings.json`, the `drafts/` recovery store, and the flat `drafts.json` that older installs kept. The rest of the old profile is deliberately left behind, because the app rebuilds it: Chromium caches, `Cookies`, `Local Storage` and the lock files are regenerated in the new folder on the next start. The old folder is only ever read, never written, moved or deleted, and a carry-forward that fails is logged and does not block startup: the app opens with fresh settings and tries again on the next launch, until it succeeds. A retry re-copies the payload, so its cost is bounded by the size of your settings and drafts rather than the size of the whole profile.
+
+When the whole payload is in place, the migration writes a marker file named `.settings-migration-complete` inside `moji-next`, last, and only then. That marker is the reliable sign that the carry-forward succeeded: the `moji-next` folder itself, and the `settings.json` and `drafts/` in it, are written by any normal launch, including one whose first attempt failed. If an earlier attempt was interrupted, the next launch finishes the job inside the same folder, adding what is still missing without overwriting any file you already have there. If the marker is missing, the payload has not been carried yet.
+
+If `moji-next` is itself a symbolic link — as a dotfiles or `XDG_CONFIG_HOME` setup can leave it — the migration refuses to write through it, because it could end up writing into the old folder. It logs a warning naming that directory and retries on later launches, so such a setup never migrates on its own; replacing the link with a real directory lets it run.
 
 The folder contains:
 
 - `settings.json`: preferences, window size, position and maximized state, theme, language, recent files, the last folder used, the view mode and outline, and the tabs of the last session with each one's reading position.
 - `drafts/`: recovery copies of untitled documents that were never saved to a file, and of unsaved changes to files.
+- `drafts.json`: the flat recovery file older installs kept; present only when the migration carried one over.
+- `.settings-migration-complete`: the migration's marker, written once the payload is in place (see above).
 - Electron and Chromium caches (`Cache`, `GPUCache`, `Local Storage`, and others).
+
+Once the marker exists, you can delete the old `moji-plus` folder by hand. Check for it first: `ls ~/.config/moji-next/.settings-migration-complete` on Linux, `ls ~/Library/Application\ Support/moji-next/.settings-migration-complete` on macOS, `dir "%APPDATA%\moji-next\.settings-migration-complete"` on Windows.
+
+If that file is missing, your settings have not been carried over yet, so don't delete `moji-plus`. Nothing is gained by deleting it early, and the settings and drafts it holds would never reach `moji-next`.
 
 > **Deleting the folder permanently removes the recovered drafts.** Save any untitled document, and any file with unsaved changes, that you want to keep before you delete it.
 
-Quit Moji+ first, then:
+Quit Moji Next first, then:
 
 **macOS**
 
 ```bash
-rm -rf ~/Library/Application\ Support/moji-plus
+rm -rf ~/Library/Application\ Support/moji-next
 # macOS may also have created these; remove them if they exist:
-rm -f ~/Library/Preferences/com.jacbmelo.mojiplus.plist
-rm -rf ~/Library/Saved\ Application\ State/com.jacbmelo.mojiplus.savedState
-rm -rf ~/Library/Caches/com.jacbmelo.mojiplus
+rm -f ~/Library/Preferences/dev.jvegaf.mojinext.plist
+rm -rf ~/Library/Saved\ Application\ State/dev.jvegaf.mojinext.savedState
+rm -rf ~/Library/Caches/dev.jvegaf.mojinext
 ```
 
 **Windows** (PowerShell)
 
 ```powershell
-Remove-Item -Recurse -Force "$env:APPDATA\moji-plus", "$env:LOCALAPPDATA\moji-plus-updater" -ErrorAction SilentlyContinue
+Remove-Item -Recurse -Force "$env:APPDATA\moji-next", "$env:LOCALAPPDATA\moji-next-updater" -ErrorAction SilentlyContinue
 ```
 
 **Linux**
 
 ```bash
-rm -rf ~/.config/moji-plus ~/.cache/moji-plus ~/.cache/moji-plus-updater
+rm -rf ~/.config/moji-next ~/.cache/moji-next ~/.cache/moji-next-updater
 ```
 
 ## Requirements
 
 - Node.js `^20.19.0 || >=22.12.0`
-- npm
+- pnpm
 
 ## Development
 
 ```bash
-npm install
-npm run dev
-npm run verify
+pnpm install
+pnpm run dev
+pnpm run verify
 ```
 
-- `npm run verify`: TypeScript checks plus `scripts/check-branding.cjs`, which checks how the app is named in its texts and links.
-- `npm run dist`, `dist:win`, `dist:linux`, `dist:mac`: package the app into `release/`.
+- `pnpm run verify` is the gate: TypeScript checks plus `scripts/check-branding.cjs`, which checks how the app is named in its texts and links.
+- `pnpm test` runs the suite with Node's own test runner. It executes a TypeScript test file directly, so it needs Node 22.18 or newer: on the Node 20.19 that `engines` also allows it does not run, and `pnpm run verify` is the check there.
+- `pnpm run dist`, `dist:win`, `dist:linux`, `dist:mac`: package the app into `release/`.
 
 ## History and the original Moji
 
-Moji+ began as a fork of **[Moji](https://github.com/alexishida/Moji)**, created by **[Alex Ishida](https://github.com/alexishida)** and distributed under the MIT License. Almost all of its code, design, and translations come from the original application, and Moji+ keeps merging the changes made there. Its official name is **Moji Plus**, written Moji+; the “+” stands for the changes it maintains on top of Moji. All credit for the original application goes to its author; see [CREDITS.md](CREDITS.md).
+Moji Next is a fork of **[Moji Plus](https://github.com/jacbmelo/Moji)**, the fork of **[Moji](https://github.com/alexishida/Moji)** created by **[Alex Ishida](https://github.com/alexishida)** and distributed under the MIT License. Almost all of its code, design, and translations come from the original application; the interface and the fork-specific document features come from Moji Plus, whose changes Moji Next keeps merging. All credit for the original application goes to its author; see [CREDITS.md](CREDITS.md).
 
-Moji+ has its own name, version, and releases, and installs next to the original Moji without sharing settings or recovery drafts:
+Moji Next has its own name, version, and releases, and installs next to the original Moji without sharing settings or recovery drafts:
 
-| | Moji | Moji+ |
+| | Moji | Moji Next |
 |---|---|---|
-| Repository | [alexishida/Moji](https://github.com/alexishida/Moji) | [jacbmelo/Moji](https://github.com/jacbmelo/Moji) |
-| App ID | `com.alexishida.moji` | `com.jacbmelo.mojiplus` |
-| Settings folder | `moji` | `moji-plus` |
-| Updates | alexishida/Moji releases | jacbmelo/Moji releases |
+| Repository | [alexishida/Moji](https://github.com/alexishida/Moji) | [jvegaf/Moji](https://github.com/jvegaf/Moji) |
+| App ID | `com.alexishida.moji` | `dev.jvegaf.mojinext` |
+| Settings folder | `moji` | `moji-next` |
+| Updates | alexishida/Moji releases | jvegaf/Moji releases |
 
-The current version is based on Moji v1.0.7. On top of it, Moji+ adds:
+Because the app ID changed with the new name, an installation of the previous fork is not upgraded in place: Moji Next installs alongside it, and its settings are carried forward from the previous fork's folder on first run.
+
+The current version is based on Moji v1.0.7. On top of it, Moji Next adds:
 
 - An interface following Apple's Human Interface Guidelines, the same on macOS, Windows, and Linux, with a native menu bar on macOS and an app menu button on Windows and Linux.
 - Native context menus, alerts, an Export sheet, and a Settings window.
@@ -237,13 +252,14 @@ git remote add upstream https://github.com/alexishida/moji.git   # once
 scripts/sync-upstream.sh
 ```
 
-The script merges `upstream/main` into a `sync/upstream-<date>` branch, refreshes the copies in `docs/upstream/`, records the base version in `package.json` (`upstreamVersion`), and runs `npm run verify`. The full workflow, including how to publish a Moji+ release, is in [.ai-framework/FORK.md](.ai-framework/FORK.md).
+The script merges `upstream/main` into a `sync/upstream-<date>` branch, refreshes the copies in `docs/upstream/`, records the base version in `package.json` (`upstreamVersion`), and runs `pnpm run verify`. The full workflow, including how to publish a Moji Next release, is in [.ai-framework/FORK.md](.ai-framework/FORK.md).
 
-The settings folder of the original Moji is `moji`, not `moji-plus`: removing Moji+ data never touches it.
+The settings folder of the original Moji is `moji`, and the one of Moji Plus is `moji-plus`: removing Moji Next data never touches either of them.
 
 ## Credits and license
 
-- Moji+: João Melo, [github.com/jacbmelo/Moji](https://github.com/jacbmelo/Moji)
+- Moji Next: Jose Vega, [github.com/jvegaf/Moji](https://github.com/jvegaf/Moji)
+- Moji Plus: João Melo, [github.com/jacbmelo/Moji](https://github.com/jacbmelo/Moji)
 - Original application: **Moji** by **Alex Ishida**, [github.com/alexishida/Moji](https://github.com/alexishida/Moji)
 
-MIT © Alex Ishida (Moji) · MIT © João Melo (Moji Plus modifications). See [LICENSE](LICENSE) and [CREDITS.md](CREDITS.md).
+MIT © Alex Ishida (Moji) · MIT © João Melo (Moji Plus modifications) · MIT © Jose Vega (Moji Next modifications). See [LICENSE](LICENSE) and [CREDITS.md](CREDITS.md).

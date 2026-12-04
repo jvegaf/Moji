@@ -21,10 +21,17 @@ arnés. Los `.yml` nuevos tampoco pueden nombrar ninguna de las rutas retiradas 
 S3 — Release por tag. `.github/workflows/release.yml` se dispara con `push` de tags `v*` y con
 `workflow_dispatch`, con `permissions: contents: write`, y corre tres jobs que publican al draft con
 `--publish always` usando `GITHUB_TOKEN`:
-- `ubuntu-latest`: AppImage + deb + pacman, `arch: x64` (`electron-builder.yml:100-111`).
+- `ubuntu-latest`: AppImage, deb y pacman, `arch: x64` (`electron-builder.yml:100-111`).
 - `windows-latest`: NSIS `x64`.
 - `macos-latest`: `dmg` + `zip`, `arch: universal`.
-`electron-builder.yml:13` mantiene `releaseType: draft`.
+`electron-builder.yml:13` mantiene `releaseType: draft`. La guardia de versión exige además
+`github.ref_type == 'tag'`, no solo que el nombre coincida.
+
+S3b — El `latest-linux.yml` publicado describe el AppImage. Los tres targets de Linux escriben ese archivo
+y gana el último, así que publicar el AppImage en una invocación y subir deb y pacman después sin volver a
+publicar el metadata. La razón no es cosmética: en Linux solo los builds AppImage comprueban
+actualizaciones (`electron/updater.ts:18` exige `process.env.APPIMAGE`), y quien instala por deb o por
+pacman actualiza con el gestor de paquetes.
 
 S4 — Publicación final condicionada. Un job `publish` con `needs` de los tres jobs de build corre solo si
 los tres terminaron con éxito y publica el draft (`gh release edit vX.Y.Z --draft=false`). El estado final
@@ -35,11 +42,18 @@ S5 — Paquete de AUR. El PKGBUILD de `moji-next-bin` se versiona en `packaging/
 sale del `.pkg.tar.zst` publicado de la misma versión. El paquete declara su propio `depends` correcto para
 Arch: no hereda los defaults legacy de fpm (`c-ares`, `ffmpeg`, `http-parser`, `libappindicator-gtk3`, …,
 `node_modules/app-builder-lib/out/targets/FpmTarget.js:327-328`), varios de los cuales ya no existen en los
-repos oficiales.
+repos oficiales. La lista incluye lo que el payload enlaza de forma directa y las transitivas que no llegan
+solo con sus dueños (`libxext`), y su comentario dice con precisión que el workflow reescribe `pkgver`,
+`pkgrel` y los dos `sha256sums`, sin describir la lista como si fuera todo enlace directo.
 
-S6 — Publicación AUR condicionada. El job de AUR actualiza `pkgver`/`sha256sums`, empuja a
+S6 — Publicación AUR condicionada y repetible. El job de AUR actualiza `pkgver`/`sha256sums`, empuja a
 `ssh://aur@aur.archlinux.org/moji-next-bin.git` y, si el secreto `AUR_SSH_PRIVATE_KEY` no está configurado,
-registra un aviso y se saltea la publicación sin fallar el workflow.
+registra un aviso y se saltea la publicación sin fallar el workflow. Además: descarga cada asset a un
+archivo y valida que sea el artefacto esperado antes de calcular su sha256 (un `curl` que devuelve un cuerpo
+truncado no debe producir un digest válido pero equivocado), se serializa con un grupo de `concurrency`
+propio para que dos releases no compitan por la rama `master` del AUR, y no falla cuando el paquete ya está
+en la versión publicada (sin diff: aviso y salida limpia). `pacman -Syu`, nunca `-Sy` solo, para no dejar el
+contenedor a medio actualizar.
 
 S7 — Documentación. `odd/rules/FORK.md:104-106` deja de afirmar "No hay CI" y describe los dos workflows y
 el paquete de AUR; `README.md` suma el estado de CI y la instalación por AUR en las instrucciones de
@@ -59,6 +73,7 @@ la imagen slim por defecto no trae git.
 | T3 | `packaging/aur/PKGBUILD` + `.install` + `pacman.depends` | S5 | writer | `c412c0d` (misma unidad que T2) |
 | T4 | `FORK.md`, `README.md`, `CHANGELOG.md` | S7 | writer | `185a286` |
 | T5 | Verificación: `act` real, `pnpm run verify`, `pnpm test`, verifier independiente, review | S1–S8 | parent + verify | — |
+| T6 | Seguimiento de los hallazgos del review y del verifier | S3, S3b, S5, S6 | writer | pendiente |
 
 ## Log
 
@@ -100,3 +115,14 @@ L7 — Verificación observada, no supuesta. `act` real del workflow de validaci
 sync DB de Arch, y `http-parser` y `libappindicator-gtk3` ya no existen. Los jobs de release (Windows,
 macOS, push a AUR) no son ejecutables en local: ahí la verificación es estructural y el verifier
 independiente revisa el contrato, no una ejecución.
+
+L8 — El review nativo aprobó y quemó la autoridad (lineage `review-12bb015264be3a49`) con cuatro hallazgos
+advisory no bloqueantes, y el verifier independiente sumó ocho más, también no bloqueantes. Decisión del
+mantenedor, textual: "Arreglar todo ahora en una unidad de seguimiento". Los ocho: `F1`
+(`latest-linux.yml` lo escriben los tres targets de Linux y gana el último, así que describía el
+`.pkg.tar.zst`), `F3` (`libxext` enlazada y ausente de ambas listas), `F5` (`pacman -Sy` sin `-u`), `F6`
+(guardia sólo por nombre), `R2-001` (comentario del PKGBUILD incompleto), `R4-001` (commit de AUR no
+idempotente: un rerun falla después de publicar la release), `R4-002` (dos releases compiten por `master`
+del AUR), `R4-003` (digest calculado desde un `curl` sin validar el cuerpo). Quedan fuera, por no estar en
+la lista elegida: `F4` (`ssh-keyscan` como raíz de confianza), `F7` (`workflow_dispatch` de más en
+`ci.yml`) y el resto de `F8`.

@@ -1,0 +1,85 @@
+# Maintainer: Jose Vega (https://github.com/jvegaf)
+
+pkgname=moji-next-bin
+pkgver=1.8.0
+pkgrel=1
+pkgdesc='Clean Markdown viewer and editor built with Electron and React'
+arch=('x86_64')
+url='https://github.com/jvegaf/Moji'
+license=('MIT')
+provides=('moji-next')
+conflicts=('moji-next')
+# The modules the packaged payload needs, derived with `ldd` over
+# linux-unpacked/{moji-next,chrome_crashpad_handler,libEGL.so,libGLESv2.so,libvulkan.so.1}
+# and mapped to packages with `pacman -Qo`. It is not all direct links: the payload links
+# libXext.so.6 directly, and libxext is listed because no other entry pulls it in on its own.
+# The fpm defaults electron-builder inherits are
+# legacy and must not be used: http-parser and libappindicator-gtk3 do not exist in any Arch
+# repository, and c-ares, ffmpeg, libevent, libvpx, libxslt, minizip, re2 or snappy are not
+# linked at all. libsecret, libnotify and libxss are not linked either, and glibc, libgcc and
+# libstdc++ come with every package.
+depends=(
+  'alsa-lib'
+  'at-spi2-core'
+  'cairo'
+  'dbus'
+  'expat'
+  'fontconfig'
+  'freetype2'
+  'gdk-pixbuf2'
+  'glib2'
+  'gtk3'
+  'gnutls'
+  'harfbuzz'
+  'libcups'
+  'libdrm'
+  'libpng'
+  'libx11'
+  'libxcb'
+  'libxcomposite'
+  'libxcursor'
+  'libxdamage'
+  'libxext'
+  'libxfixes'
+  'libxi'
+  'libxinerama'
+  'libxkbcommon'
+  'libxrandr'
+  'libxrender'
+  'mesa'
+  'nspr'
+  'nss'
+  'pango'
+  'systemd-libs'
+)
+# The payload is a prebuilt Electron tree: stripping or generating debug symbols would break it.
+options=('!strip' '!debug')
+install="$pkgname.install"
+source=(
+  "Moji-Next-${pkgver}-x64.pkg.tar.zst::https://github.com/jvegaf/Moji/releases/download/v${pkgver}/Moji-Next-${pkgver}-x64.pkg.tar.zst"
+  "dev.jvegaf.mojinext.metainfo.xml::https://raw.githubusercontent.com/jvegaf/Moji/v${pkgver}/build/metainfo/dev.jvegaf.mojinext.metainfo.xml"
+)
+# The payload is extracted by hand in package() so its fpm metadata never lands in the package.
+noextract=("Moji-Next-${pkgver}-x64.pkg.tar.zst")
+# The release workflow rewrites pkgver, pkgrel and both sha256sums with the released version and
+# its real digests before it pushes this file to the AUR, so the AUR package never ships without
+# real digests. The repo copy keeps SKIP, which tells makepkg to skip the check for that source;
+# that is safe because nothing builds this copy directly and the pushed copy always carries the
+# digests of the assets published for this same version.
+sha256sums=('SKIP' 'SKIP')
+
+package() {
+  # Everything under opt/ and usr/ is installed as shipped, except the fpm metadata at the
+  # archive root and the dead "opt/Moji Next/usr/" duplicate of the desktop entry.
+  bsdtar -xf "Moji-Next-${pkgver}-x64.pkg.tar.zst" -C "$pkgdir" \
+    --exclude '.PKGINFO' \
+    --exclude '.MTREE' \
+    --exclude '.INSTALL' \
+    --exclude 'opt/Moji Next/usr' \
+    --exclude 'opt/Moji Next/usr/*' \
+    opt usr
+
+  # electron-builder does not ship the metainfo in the pacman target, so it comes from the tag.
+  install -Dm644 dev.jvegaf.mojinext.metainfo.xml \
+    "$pkgdir/usr/share/metainfo/dev.jvegaf.mojinext.metainfo.xml"
+}

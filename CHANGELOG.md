@@ -6,6 +6,16 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Continuous integration on GitHub Actions: every push and pull request to `next` runs the type and brand checks, the test suite and the build on Node 22.x with pnpm 11.
+- Releases are built from a `vX.Y.Z` tag on Linux, Windows and macOS, and the GitHub release only becomes public when the three builds succeed, so a broken artifact never reaches the update check.
+- An AUR package, `moji-next-bin`, built from the published Linux package and its metainfo and published by the release workflow when the AUR key is configured.
+
+### Fixed
+
+- The Arch package no longer asks for `http-parser` or `libappindicator-gtk3`, which no Arch repository provides, so the published `.pkg.tar.zst` installs again. The dependency list is now the one the payload really links.
+
 ## [1.8.0] - 2026-11-27 — based on Moji 1.0.7
 
 ### Added

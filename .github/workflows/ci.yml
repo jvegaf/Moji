@@ -18,15 +18,15 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # The repository has no `packageManager` field and pnpm-workspace.yaml uses the
       # `allowBuilds:` key that only pnpm 11 understands, so the major is pinned here.
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 11
       # `pnpm test` loads TypeScript through Node's own runner, which needs 22.18 or newer.
       # `engines` also allows 20.19, where the suites do not run (README.md:216).
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22.x
           cache: pnpm

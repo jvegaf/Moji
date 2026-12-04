@@ -44,7 +44,7 @@
     "dev:update": "node scripts/run-electron-vite.cjs dev --mock-update",
     "build": "electron-vite build",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test electron/settingsMigration.test.ts",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test electron/settingsMigration.test.ts scripts/agentConfig.test.ts",
     "benchmark:corpus": "node scripts/generate-benchmark-corpus.cjs",
     "benchmark:ipc": "node scripts/measure-ipc-transport.cjs",
     "benchmark:record": "pnpm run build && pnpm run benchmark:corpus && node scripts/run-benchmark.cjs --benchmark-corpus=.tmp/benchmark-corpus --benchmark-output=docs/baseline-v1.json",

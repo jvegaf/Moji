@@ -11,7 +11,7 @@ Projeto atual: Moji Next, aplicativo desktop Electron + React + TypeScript para 
 - Manter alteracoes pequenas e alinhadas ao pedido.
 - Preservar mudancas locais de usuario; nao reverter arquivos fora do escopo solicitado.
 - Preferir `rg` para localizar arquivos/texto.
-- Usar `pnpm run typecheck` (ou `pnpm run verify`, que corre o typecheck e o `scripts/check-branding.cjs`) para validar TypeScript quando houver alteracao em codigo. Ha um so ficheiro de testes automatizados, `electron/settingsMigration.test.ts`, sobre a migracao de definicoes: correr com `pnpm test` (precisa de Node 22.18 ou mais recente, porque executa TypeScript sem build; em Node 20.19, que o `engines` tambem permite, `pnpm run verify` e a verificacao que funciona). Nao presumir cobertura de testes para o resto da app nem reintroduzir harness de teste sem pedido explicito.
+- Usar `pnpm run typecheck` (ou `pnpm run verify`, que corre o typecheck e o `scripts/check-branding.cjs`) para validar TypeScript quando houver alteracao em codigo. Ha dois ficheiros de testes automatizados: `electron/settingsMigration.test.ts`, sobre a migracao de definicoes, e `scripts/agentConfig.test.ts`, sobre a disposicao da configuracao de agentes (regras, specs, historico e skills). Correr os dois com `pnpm test` (precisa de Node 22.18 ou mais recente, porque executa TypeScript sem build; em Node 20.19, que o `engines` tambem permite, `pnpm run verify` e a verificacao que funciona). Nao presumir cobertura de testes para o resto da app; estender o harness exige uma razao e um pedido explicito.
 
 ## Stack e Arquitetura
 

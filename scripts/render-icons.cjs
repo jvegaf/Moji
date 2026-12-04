@@ -9,7 +9,8 @@ const source = (name) => readFileSync(join(root, 'build/next', name), 'utf8')
 
 const ICON_SIZES = [16, 24, 32, 48, 64, 128, 256, 512, 1024]
 // Por debajo de 48 px se usa la variante simplificada (marco más grueso, sin margen del azulejo).
-const SMALL_ICON_MAX = 32
+// El umbral es 24 y no 32: marca dónde el glifo completo deja de leerse, y con el doble chevron 32 px ya se lee.
+const SMALL_ICON_MAX = 24
 const LOGO_WIDTH = 676
 
 /** Altura proporcional al viewBox del SVG, para que el logotipo nunca quede deformado. */

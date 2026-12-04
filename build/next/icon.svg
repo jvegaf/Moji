@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <!-- Moji Next app icon (D-P1): the Markdown mark with an "M" and a double chevron ">>", on the macOS icon grid (824px tile).
-       Straight M in ink, orange ">>". -->
+       Straight M in ink, orange ">>". The two chevrons are drawn 16 units apart (edge to edge) inside the
+       548-748 box so they stay separable at 32px and above; see icon-small.svg for the optical 16-32px variant. -->
   <rect x="100" y="100" width="824" height="824" rx="186" fill="#f6f4f1" stroke="#e4e0da" stroke-width="4"/>
   <rect x="196" y="332" width="632" height="360" rx="60" fill="none" stroke="#343436" stroke-width="44"/>
   <path d="M278 612 V412 H334 L384 478 L434 412 H490 V612 H434 V500 L384 562 L334 500 V612 Z" fill="#343436"/>
-  <path d="M548 452 L648 512 L548 572 M648 452 L748 512 L648 572" fill="none" stroke="#ee7a12" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M576 452 L612 512 L576 572 M684 452 L720 512 L684 572" fill="none" stroke="#ee7a12" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

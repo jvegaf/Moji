@@ -1,6 +1,6 @@
 import { app, BrowserWindow, dialog, ipcMain, Menu, nativeTheme, protocol, shell } from 'electron'
 import { readFile, stat, writeFile } from 'node:fs/promises'
-import { existsSync } from 'node:fs'
+import { cpSync, existsSync, lstatSync, mkdirSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
 import { dirname, isAbsolute, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -40,7 +40,8 @@ import { stripLeadingBom } from './documentDecoder'
 import { AssetCache } from './assetCache'
 import { contentHash, DocumentWatcher } from './documentWatcher'
 import { beginMainMeasure, captureMainMemory, getMainPerformanceReport } from './performance'
-import { APP_NAME, BRAND_NAME, DESKTOP_NAME, SETTINGS_DIRECTORY } from './brand'
+import { APP_NAME, BRAND_NAME, DESKTOP_NAME, LEGACY_SETTINGS_DIRECTORY, SETTINGS_DIRECTORY } from './brand'
+import { migrateLegacySettingsDir } from './settingsMigration'
 import { systemAccentColor, watchSystemAccentColor } from './plusAppearance'
 import { applyWindowDocument, sanitizeMessageBox, sanitizeWindowDocument } from './plusWindow'
 import { applyPlusMenu, configureAboutPanel } from './plusMenu'
@@ -93,7 +94,7 @@ if (process.platform === 'linux') {
  * `app.name` also decides where `userData` lives, so renaming the app would move the
  * settings directory and orphan the preferences of everyone already running Moji, on every
  * platform. The name is corrected for display and the settings directory is pinned to the
- * one shipped builds already use. Moji Plus pins its own directory (see `brand.ts`) so it
+ * one shipped builds already use. Moji Next pins its own directory (see `brand.ts`) so it
  * can be installed next to the original Moji without sharing settings or drafts.
  */
 app.setName(APP_NAME)
@@ -102,7 +103,57 @@ app.setName(APP_NAME)
 // nothing in normal use, where the switch is absent, and it is what lets a test run
 // against a throwaway profile instead of the one belonging to whoever runs it.
 if (!process.argv.some((arg) => arg.startsWith('--user-data-dir='))) {
-  app.setPath('userData', join(app.getPath('appData'), SETTINGS_DIRECTORY))
+  const appDataDir = app.getPath('appData')
+  // The directory this app reads was renamed, so whatever the previous release left behind is
+  // carried forward once, here: `settings.ts` and `draftStore.ts` resolve their files from
+  // `app.getPath('userData')` the first time they run, and every consumer expects the new path
+  // to already hold the user's settings and drafts. A failure is logged and startup continues
+  // with fresh settings (see `settingsMigration.ts`).
+  migrateLegacySettingsDir({
+    appDataDir,
+    legacyName: LEGACY_SETTINGS_DIRECTORY,
+    targetName: SETTINGS_DIRECTORY,
+    fs: {
+      existsSync,
+      readdir: (path) => readdirSync(path),
+      isSymbolicLink: (path) => lstatSync(path).isSymbolicLink(),
+      isDirectory: (path) => statSync(path).isDirectory(),
+      mkdir: (path) => mkdirSync(path),
+      copyTree(source, destination) {
+        // `dereference` is what keeps the copy real: the legacy directory may be a symlink (a
+        // dotfiles or `XDG_CONFIG_HOME` setup), and publishing a link would make this app write
+        // into the directory it is supposed to be migrating away from.
+        cpSync(source, destination, {
+          recursive: true,
+          force: false,
+          errorOnExist: true,
+          dereference: true,
+          preserveTimestamps: true
+        })
+      },
+      rename: renameSync,
+      remove(path) {
+        rmSync(path, { recursive: true, force: true })
+      },
+      writeFile: (path, contents) => writeFileSync(path, contents, 'utf-8'),
+      // `kill(pid, 0)` only probes: ESRCH is the one answer that means the process is gone.
+      // EPERM (another user's process) still means it is running.
+      isPidAlive(pid) {
+        try {
+          process.kill(pid, 0)
+          return true
+        } catch (err) {
+          return (err as NodeJS.ErrnoException).code !== 'ESRCH'
+        }
+      }
+    },
+    pid: process.pid,
+    log: {
+      info: (message) => console.info(message),
+      warn: (message) => console.warn(message)
+    }
+  })
+  app.setPath('userData', join(appDataDir, SETTINGS_DIRECTORY))
 }
 
 const NORMAL_DOCUMENT_SIZE_LIMIT = 5 * 1024 * 1024
@@ -380,7 +431,7 @@ async function openLocalPath(fileUrl: unknown): Promise<WriteResult> {
 }
 
 /**
- * Moji Plus: a preview link that points at another Markdown document of this workspace.
+ * Moji Next: a preview link that points at another Markdown document of this workspace.
  *
  * The href comes from document content, so it is untrusted: the pure helper only names a local
  * Markdown file, and `capabilities` still decides whether that file sits inside a directory the
@@ -593,7 +644,7 @@ function schedulePersistWindowBounds(win: BrowserWindow): void {
  * checked once, centrally, rather than being assumed by twenty handlers.
  */
 function isTrustedSender(event: Electron.IpcMainInvokeEvent | Electron.IpcMainEvent, channel = ''): boolean {
-  // Moji Plus: the Settings window reaches only the settings channels (plusSettingsWindow.ts).
+  // Moji Next: the Settings window reaches only the settings channels (plusSettingsWindow.ts).
   const fromSettings = event.sender === settingsWebContents() && SETTINGS_WINDOW_CHANNELS.has(channel)
   if (!fromSettings && (!mainWindow || mainWindow.isDestroyed())) return false
   if (!fromSettings && event.sender !== mainWindow?.webContents) return false
@@ -660,7 +711,7 @@ function createWindow(): void {
     // macOS draws its traffic lights over the top-left corner; Windows and Linux get a native
     // controls overlay on the top-right, painted with the chrome colors of the resolved theme.
     titleBarStyle: 'hidden',
-    // Moji Plus: the macOS toolbar is a single 52px row over a sidebar material (see FORK.md).
+    // Moji Next: the macOS toolbar is a single 52px row over a sidebar material (see FORK.md).
     ...(process.platform === 'darwin'
       ? { trafficLightPosition: { x: 20, y: 19 }, vibrancy: 'sidebar' as const, visualEffectState: 'followWindow' as const }
       : { titleBarOverlay: titleBarOverlay() }),
@@ -800,7 +851,7 @@ function createWindow(): void {
   }
 }
 
-// Moji Plus: shared by the Settings window (plusSettingsWindow.ts).
+// Moji Next: shared by the Settings window (plusSettingsWindow.ts).
 function preloadPath(): string {
   return join(__dirname, '../preload/preload.js')
 }
@@ -829,14 +880,14 @@ function draftFailure(err: unknown): { error: string; problem?: DraftPersistProb
 
 /** Matches `--bg` of the resolved theme so resizes and reloads never flash the other palette. */
 function windowBackgroundColor(): string {
-  // Moji Plus: transparent so the vibrancy material shows through the chrome on macOS.
+  // Moji Next: transparent so the vibrancy material shows through the chrome on macOS.
   if (process.platform === 'darwin') return '#00000000'
   return nativeTheme.shouldUseDarkColors ? '#1e1e1e' : '#ffffff'
 }
 
 /** Windows/Linux window controls overlay: `--chrome-bg` and `--text-muted` of the resolved theme. */
 function titleBarOverlay(): { color: string; symbolColor: string; height: number } {
-  // Moji Plus: as tall as the single-row toolbar, on the content background it sits on.
+  // Moji Next: as tall as the single-row toolbar, on the content background it sits on.
   return nativeTheme.shouldUseDarkColors
     ? { color: '#1e1e1e', symbolColor: '#c8c8c8', height: 52 }
     : { color: '#ffffff', symbolColor: '#5c5c5c', height: 52 }

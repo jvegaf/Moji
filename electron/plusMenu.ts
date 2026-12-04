@@ -1,4 +1,4 @@
-// Moji Plus: the macOS menu bar (HIG "The menu bar"). The renderer owns the translations and
+// Moji Next: the macOS menu bar (HIG "The menu bar"). The renderer owns the translations and
 // the state, so it describes the menu and main only builds it: a click on an item with an `id`
 // goes back to the renderer as a command. See FORK.md.
 import { app, Menu, shell, type BrowserWindow, type MenuItemConstructorOptions } from 'electron'

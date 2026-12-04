@@ -1,4 +1,4 @@
-// Moji Plus: fits wide tables on the exported page (see FORK.md). A PDF or PNG cannot scroll,
+// Moji Next: fits wide tables on the exported page (see FORK.md). A PDF or PNG cannot scroll,
 // so a table wider than the page would be cut off; instead it is scaled down to fit.
 import type { BrowserWindow } from 'electron'
 import type { ExportPageOrientation } from './shared'

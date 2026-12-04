@@ -1,4 +1,4 @@
-// Moji Plus: native context menus (HIG "Context menus") on every platform. The editor and the
+// Moji Next: native context menus (HIG "Context menus") on every platform. The editor and the
 // preview get the standard text menu from Chromium's context-menu event; the renderer can pop
 // up its own menus (document tabs) and receive the chosen item. See FORK.md.
 import { clipboard, Menu, shell, type BrowserWindow, type MenuItemConstructorOptions } from 'electron'

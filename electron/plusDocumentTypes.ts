@@ -1,4 +1,4 @@
-// Moji Plus: the file types the app opens besides `.md`/`.markdown` (see FORK.md). Markdown
+// Moji Next: the file types the app opens besides `.md`/`.markdown` (see FORK.md). Markdown
 // variants render as Markdown; plain text is shown exactly as written. Shared by the main
 // process (open/save gates, dialogs) and the renderer and Markdown worker, so no Node imports.
 
@@ -33,7 +33,7 @@ export function isPlainTextPath(filePath: string | null | undefined): boolean {
 }
 
 /**
- * Moji Plus: the Markdown document a preview link points at, or `null` when it is not one.
+ * Moji Next: the Markdown document a preview link points at, or `null` when it is not one.
  *
  * Rendered hrefs come from document content, so this is untrusted input: it only recognises an
  * absolute local `file:` URL whose path names a Markdown file, never a directory, never a NUL

@@ -1,4 +1,4 @@
-// Moji Plus: native window state that mirrors the active document (see FORK.md).
+// Moji Next: native window state that mirrors the active document (see FORK.md).
 import { app, type BrowserWindow } from 'electron'
 import { BRAND_NAME } from './brand'
 

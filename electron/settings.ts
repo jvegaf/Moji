@@ -190,7 +190,7 @@ export function updateSettings(patch: Partial<Settings>): Settings {
   }
   cache = next
   try {
-    // Moji Plus: full width persists like every other view option, so the app reopens as it was.
+    // Moji Next: full width persists like every other view option, so the app reopens as it was.
     writeFileAtomicSync(settingsFile(), JSON.stringify(next, null, 2))
   } catch {
     // Non-fatal: preference simply won't persist this session. Any temporary file this attempt

@@ -187,30 +187,30 @@ const api = {
     ipcRenderer.on(IPC.fullscreenChanged, listener)
     return () => ipcRenderer.removeListener(IPC.fullscreenChanged, listener)
   },
-  /** Moji Plus: the OS accent color as `#rrggbb`, or null where there is none. */
+  /** Moji Next: the OS accent color as `#rrggbb`, or null where there is none. */
   getAccentColor: (): Promise<string | null> => ipcRenderer.invoke(IPC.getAccentColor),
   onAccentColorChange: (cb: (color: string | null) => void): (() => void) => {
     const listener = (_e: unknown, color: string | null): void => cb(color)
     ipcRenderer.on(IPC.accentColorChanged, listener)
     return () => ipcRenderer.removeListener(IPC.accentColorChanged, listener)
   },
-  /** Moji Plus: window title, edited state and represented file of the active document. */
+  /** Moji Next: window title, edited state and represented file of the active document. */
   setWindowDocument: (doc: { title: string; path: string | null; edited: boolean }): void =>
     ipcRenderer.send(IPC.setWindowDocument, doc),
-  /** Moji Plus: describe the macOS menu bar; clicks come back through `onMenuCommand`. */
+  /** Moji Next: describe the macOS menu bar; clicks come back through `onMenuCommand`. */
   setMenu: (items: PlusMenuItem[]): void => ipcRenderer.send(IPC.setMenu, items),
   onMenuCommand: (cb: (id: string) => void): (() => void) => {
     const listener = (_e: unknown, id: string): void => cb(id)
     ipcRenderer.on(IPC.menuCommand, listener)
     return () => ipcRenderer.removeListener(IPC.menuCommand, listener)
   },
-  /** Moji Plus: native context menu; resolves with the chosen item's id, or null. */
+  /** Moji Next: native context menu; resolves with the chosen item's id, or null. */
   showContextMenu: (items: PlusMenuItem[], position?: { x: number; y: number }): Promise<string | null> =>
     ipcRenderer.invoke(IPC.showContextMenu, items, position),
   setContextMenuLabels: (labels: Record<string, string>): void => ipcRenderer.send(IPC.setContextMenuLabels, labels),
-  /** Moji Plus: native alert (a sheet on macOS); resolves with the index of the button pressed. */
+  /** Moji Next: native alert (a sheet on macOS); resolves with the index of the button pressed. */
   showMessageBox: (box: PlusMessageBox): Promise<number> => ipcRenderer.invoke(IPC.showMessageBox, box),
-  /** Moji Plus: Settings lives in its own window; changes made anywhere arrive here. */
+  /** Moji Next: Settings lives in its own window; changes made anywhere arrive here. */
   openSettingsWindow: (): void => ipcRenderer.send(IPC.openSettingsWindow),
   onSettingsChanged: (cb: (settings: Settings) => void): (() => void) => {
     const listener = (_e: unknown, settings: Settings): void => cb(settings)

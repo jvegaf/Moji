@@ -1,4 +1,4 @@
-// Moji Plus: system appearance the renderer cannot read by itself (see FORK.md).
+// Moji Next: system appearance the renderer cannot read by itself (see FORK.md).
 import { systemPreferences } from 'electron'
 
 /** The user's accent color as `#rrggbb`, or null where the OS has none to offer (Linux). */

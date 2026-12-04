@@ -33,7 +33,7 @@ export function isWindowBounds(value: unknown): value is WindowBounds {
 
 export function isMarkdown(filePath: unknown): filePath is string {
   if (typeof filePath !== 'string') return false
-  // Moji Plus: also Markdown variants and plain text (see FORK.md).
+  // Moji Next: also Markdown variants and plain text (see FORK.md).
   return isPlusDocumentExtension(extname(filePath))
 }
 

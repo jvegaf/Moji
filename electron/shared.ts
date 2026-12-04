@@ -69,9 +69,9 @@ export interface Settings {
   autoSave: boolean
   /** Reopen the files that were open at quit, not just the ones with unsaved edits. */
   reopenFiles: boolean
-  /** Moji Plus: keep the tab bar visible with a single document. */
+  /** Moji Next: keep the tab bar visible with a single document. */
   alwaysShowTabs: boolean
-  /** Moji Plus: enable Vim-style keyboard navigation outside the editor. */
+  /** Moji Next: enable Vim-style keyboard navigation outside the editor. */
   vimNavigation: boolean
   /** Tabs open when the app was last used, so the next launch can restore them in order. */
   session?: SessionState
@@ -258,7 +258,7 @@ export type WriteResult =
   | { ok: true; path: string }
   | { ok: false; canceled?: boolean; error?: string }
 
-/** Moji Plus: result of asking main to open a preview link's Markdown document in its own tab.
+/** Moji Next: result of asking main to open a preview link's Markdown document in its own tab.
  *  A denial carries no path at all, so the renderer can only fall back to OS delegation. */
 export type OpenLinkedDocumentResult =
   | { ok: true; path: string }
@@ -365,7 +365,7 @@ export const IPC = {
   openManyDone: 'file:open-many-done',
   updateState: 'update:state',
   fullscreenChanged: 'window:fullscreen-changed',
-  // Moji Plus (see FORK.md)
+  // Moji Next (see FORK.md)
   getAccentColor: 'plus:get-accent-color',
   accentColorChanged: 'plus:accent-color-changed',
   setWindowDocument: 'plus:set-window-document',

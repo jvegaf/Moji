@@ -1,4 +1,4 @@
-// Moji Plus: Settings in a window of its own (HIG "Settings"), on every platform. It runs the
+// Moji Next: Settings in a window of its own (HIG "Settings"), on every platform. It runs the
 // same renderer at `#settings` and may only use the settings channels (see main.ts). Changes
 // apply immediately: main broadcasts every settings write to the other window. See FORK.md.
 import { BrowserWindow, nativeTheme, type WebContents } from 'electron'

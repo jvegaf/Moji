@@ -22,10 +22,10 @@ S5. `para desactivar el modo de navegacion entre enlaces es volviendo a pulsar c
   text is focused.
 - Preview click behaviour, anchor scrolling, editor behaviour, export and the existing vim motions stay
   unchanged. Non-link vim motions keep working when link mode is off.
-- No test harness: `.ai-framework/RULES.md` forbids reintroducing one without an explicit request, so
+- No test harness: `odd/rules/RULES.md` forbids reintroducing one without an explicit request, so
   verification is `npm run typecheck`, `npm run verify`, a bounded deterministic check of the pure
   functions (throwaway script outside the repo, no new dependency) plus a manual GUI smoke.
-- Fork conventions apply (`.ai-framework/FORK.md`): upstream files change minimally, fork behaviour is
+- Fork conventions apply (`odd/rules/FORK.md`): upstream files change minimally, fork behaviour is
   documented in FORK.md, brand-facing strings live in `src/locales/brand/*.json` (all 15 files).
 
 ## Tasks

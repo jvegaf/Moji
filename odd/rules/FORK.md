@@ -1,6 +1,6 @@
 # Regras do fork Moji Next
 
-Moji Next e uma versao derivada do Moji Plus de Joao Melo (https://github.com/jacbmelo/Moji), que por sua vez deriva do Moji de Alex Ishida (https://github.com/alexishida/Moji, MIT), mantida em https://github.com/jvegaf/Moji. A branch base do fork e `next`. Estas regras complementam `.ai-framework/RULES.md`; em caso de conflito, prevalecem as daqui.
+Moji Next e uma versao derivada do Moji Plus de Joao Melo (https://github.com/jacbmelo/Moji), que por sua vez deriva do Moji de Alex Ishida (https://github.com/alexishida/Moji, MIT), mantida em https://github.com/jvegaf/Moji. A branch base do fork e `next`. Estas regras complementam `odd/rules/RULES.md`; em caso de conflito, prevalecem as daqui.
 
 ## Principio
 

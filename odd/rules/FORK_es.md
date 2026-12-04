@@ -1,6 +1,6 @@
 # Reglas de la bifurcación Moji Next
 
-Moji Next es una versión derivada de Moji Plus de João Melo (<https://github.com/jacbmelo/Moji>), que a su vez deriva de Moji de Alex Ishida (<https://github.com/alexishida/Moji>, MIT), mantenida en <https://github.com/jvegaf/Moji>. La rama base de la bifurcación es `next`. Estas reglas complementan `.ai-framework/RULES.md`; en caso de conflicto, prevalecen los de aquí.
+Moji Next es una versión derivada de Moji Plus de João Melo (<https://github.com/jacbmelo/Moji>), que a su vez deriva de Moji de Alex Ishida (<https://github.com/alexishida/Moji>, MIT), mantenida en <https://github.com/jvegaf/Moji>. La rama base de la bifurcación es `next`. Estas reglas complementan `odd/rules/RULES.md`; en caso de conflicto, prevalecen los de aquí.
 
 ## Principio
 

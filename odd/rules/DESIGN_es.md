@@ -2,7 +2,7 @@
 
 Este archivo describe el estándar visual actual de Moji.
 
-Fuente de verdad para los tokens: [`src/styles/theme.css`](../src/styles/theme.css). Los componentes y las pantallas deben utilizar estos tokens antes de crear nuevos colores, medidas o variantes.
+Fuente de verdad para los tokens: [`src/styles/theme.css`](../../src/styles/theme.css). Los componentes y las pantallas deben utilizar estos tokens antes de crear nuevos colores, medidas o variantes.
 
 ## Principios
 
@@ -205,4 +205,4 @@ La vista previa debe mantener soporte visual para:
 
 ## Moji Next: Apple HIG
 
-La bifurcación superpone estos tokens y parte del marco anterior en `src/styles/plus-hig.css` (ver `.ai-framework/FORK.md`, "Interfaz alineada con Apple HIG"). En macOS: fuente del sistema (`--font-ui`) con escala `--text-title1..footnote` (22/17/15/13/12/11px), colores dinámicos del sistema con alfa, material de `barra lateral` de la ventana detrás de Chrome, barra de herramientas unificada de una línea, separadores solo con dos o más documentos, barras de desplazamiento nativas y cursor de flecha. En todas las plataformas: acento del sistema (`--system-accent`), anillo de enfoque `--focus-ring`, `prefiere-movimiento reducido`, `prefiere-contraste`, menús contextuales y alertas nativas, Exportar como hoja y Configuración en su propia ventana.
+La bifurcación superpone estos tokens y parte del marco anterior en `src/styles/plus-hig.css` (ver `odd/rules/FORK.md`, "Interfaz alineada con Apple HIG"). En macOS: fuente del sistema (`--font-ui`) con escala `--text-title1..footnote` (22/17/15/13/12/11px), colores dinámicos del sistema con alfa, material de `barra lateral` de la ventana detrás de Chrome, barra de herramientas unificada de una línea, separadores solo con dos o más documentos, barras de desplazamiento nativas y cursor de flecha. En todas las plataformas: acento del sistema (`--system-accent`), anillo de enfoque `--focus-ring`, `prefiere-movimiento reducido`, `prefiere-contraste`, menús contextuales y alertas nativas, Exportar como hoja y Configuración en su propia ventana.

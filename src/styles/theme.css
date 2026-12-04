@@ -1,5 +1,5 @@
 /* Design tokens — single source of truth for color, type, spacing.
-   Mirrored in .ai-framework/DESIGN.md.
+   Mirrored in odd/rules/DESIGN.md.
    :root holds the dark palette; <html data-theme="light"> swaps the whole app to light.
    [data-md-theme] scopes the markdown preview (and exports, which are always light). */
 :root {

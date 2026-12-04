@@ -23,9 +23,9 @@ S7 **Electron runtime identity.** `electron/brand.ts` carries `APP_NAME = 'Moji 
 
 S8 **Renderer copy.** Every `src/locales/brand/*.json` overlay speaks as `Moji Next`; no `Moji+` or `Moji Plus` remains in effective UI copy. Base `src/locales/*.json` keep the upstream `Moji v{{version}}` values untouched — the brand overlay overrides them (`src/i18n.ts`).
 
-S9 **Docs match reality.** `README.md`, `CREDITS.md`, `.ai-framework/FORK.md`, `.ai-framework/FORK_es.md`, `AGENTS.md`, `docs/**` describe Moji Next: `Moji Next`, appId `dev.jvegaf.mojinext`, release links under `jvegaf/Moji` at `v1.8.0`, settings dir `~/.config/moji-next`, macOS `dev.jvegaf.mojinext` paths, uninstall/cleanup commands for `moji-next`, updater caches `moji-next-updater`, install dirs `Moji Next` / `/opt/Moji Next`, screenshots under `docs/next/`. `.ai-framework/RULES.md` is untouched (official system rules).
+S9 **Docs match reality.** `README.md`, `CREDITS.md`, `odd/rules/FORK.md`, `odd/rules/FORK_es.md`, `AGENTS.md`, `docs/**` describe Moji Next: `Moji Next`, appId `dev.jvegaf.mojinext`, release links under `jvegaf/Moji` at `v1.8.0`, settings dir `~/.config/moji-next`, macOS `dev.jvegaf.mojinext` paths, uninstall/cleanup commands for `moji-next`, updater caches `moji-next-updater`, install dirs `Moji Next` / `/opt/Moji Next`, screenshots under `docs/next/`. `odd/rules/RULES.md` is untouched (official system rules).
 
-S10 **History is not rewritten.** Past `CHANGELOG.md` release entries, `docs/upstream/**`, `openspec/changes/archive/**`, `odd/tasks/*.md` and the `LICENSE` upstream notice keep their original wording. `CHANGELOG.md` gets the new identity only in its header/title line (the `MojiNxt` typo is fixed to `Moji Next`).
+S10 **History is not rewritten.** Past `CHANGELOG.md` release entries, `docs/upstream/**`, `odd/changes/archive/**`, `odd/tasks/*.md` and the `LICENSE` upstream notice keep their original wording. `CHANGELOG.md` gets the new identity only in its header/title line (the `MojiNxt` typo is fixed to `Moji Next`).
 
 S11 **No version change.** `package.json` `version` stays `1.8.0` and `upstreamVersion` stays `1.0.7`. `package.json` `homepage` moves to `https://github.com/jvegaf/Moji` and `description` stops opening with `Moji+`.
 
@@ -36,7 +36,7 @@ S12 **No functional regression.** Beyond identity strings, the settings migratio
 - T1 — Build, release and guard identity: `package.json` (`homepage`, `description`), `electron-builder.yml` (`linux.executableName: moji-next`, `X-AppImage-Description`, history comments), `scripts/check-branding.cjs` (retarget to `Moji Next`), `scripts/render-icons.cjs` (`build/next`), `build/**` (delete `plus/`, old desktop + metainfo, stale icons), `build/installer.nsh`, `justfile`. Specs S1, S4, S5, S6, S11. Commit 1.
 - T2 — Electron runtime identity + settings migration: `electron/brand.ts`, `electron/main.ts`, new migration module, `electron/plusMenu.ts`, `electron/plusWindow.ts`, `electron/updater.ts` env names. Specs S3, S7. Commit 2.
 - T3 — Renderer copy and brand overlays: `src/locales/brand/*.json`, `src/components/Welcome.tsx`, `src/components/AboutDialog.tsx`, `src/lib/plusMenu.ts`, `src/index.html`, `// Moji Plus:` header comments. Specs S2, S8. Commit 3.
-- T4 — Docs and credits: `README.md`, `CREDITS.md`, `.ai-framework/FORK.md`, `.ai-framework/FORK_es.md`, `AGENTS.md`, `CHANGELOG.md` header, `docs/**` (`plus/` → `next/`), `docs/performance-budget.md`. Specs S2, S9, S10. Commit 4.
+- T4 — Docs and credits: `README.md`, `CREDITS.md`, `odd/rules/FORK.md`, `odd/rules/FORK_es.md`, `AGENTS.md`, `CHANGELOG.md` header, `docs/**` (`plus/` → `next/`), `docs/performance-budget.md`. Specs S2, S9, S10. Commit 4.
 - T5 — Independent verification of S1–S12 across the whole tree, then report. Commit 5 only if verification forces fixes.
 
 ## Commits

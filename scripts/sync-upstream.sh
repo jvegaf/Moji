@@ -26,8 +26,18 @@ copy_upstream_docs() {
     echo "<!-- Copia do README do Moji original (https://github.com/alexishida/Moji) em $sha."
     echo "     Nao editar: gerado por scripts/sync-upstream.sh. -->"
     echo
+    # Os links do README vem na forma da arvore do UPSTREAM; o ficheiro gerado vive em
+    # docs/upstream/, entao cada prefixo do upstream e traduzido para o equivalente na nossa arvore:
+    #   docs/->../  src/->../../src/  .ai-framework/->../../odd/rules/  openspec/->../../odd/
+    # (openspec/specs/ e openspec/changes/ passam a odd/specs/ e odd/changes/). Nao "limpar"
+    # os prefixos .ai-framework/ e openspec/ deste mapa: descrevem o upstream, e remover as
+    # traducoes so trocaria um link morto por outro.
     git show "$UPSTREAM_REF:README.md" \
-      | sed -E 's#(src="|\]\()(docs/)#\1../#g; s#(src="|\]\()(src/|\.ai-framework/|openspec/)#\1../../\2#g'
+      | sed -E \
+        -e 's#(src="|\]\()docs/#\1../#g' \
+        -e 's#(src="|\]\()src/#\1../../src/#g' \
+        -e 's#(src="|\]\()\.ai-framework/#\1../../odd/rules/#g' \
+        -e 's#(src="|\]\()openspec/#\1../../odd/#g'
   } > docs/upstream/README.md
   {
     echo "<!-- Copia do CHANGELOG do Moji original (https://github.com/alexishida/Moji) em $sha."

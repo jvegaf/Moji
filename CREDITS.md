@@ -9,7 +9,7 @@ Moji Next is a derivative of **Moji**.
 - **Repository:** <https://github.com/alexishida/Moji>
 - **License:** MIT, Copyright (c) 2026 Alex Ishida
 
-Almost all of the application's code, design, translations, and documentation comes from the original project. Moji Next keeps merging its changes (see [.ai-framework/FORK.md](.ai-framework/FORK.md)); the version it is based on is recorded in `package.json` (`upstreamVersion`) and shown in the app under **About › Based on**.
+Almost all of the application's code, design, translations, and documentation comes from the original project. Moji Next keeps merging its changes (see [odd/rules/FORK.md](odd/rules/FORK.md)); the version it is based on is recorded in `package.json` (`upstreamVersion`) and shown in the app under **About › Based on**.
 
 ## Moji Plus
 

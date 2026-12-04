@@ -48,7 +48,7 @@ Proyecto actual: Moji Next, aplicación de escritorio Electron + React + TypeScr
 - `samples/`: documentos de Markdown de referencia empaquetados con la aplicación.
 - `scripts/`: scripts de ayuda para `electron-vite`, instalación del binario de Electron y puntos de referencia (`generate-benchmark-corpus`, `measure-ipc-transport`, `run-benchmark`, `compare-benchmark`).
 - `build/`: iconos y recursos para `electron-builder`.
-- `openspec/specs/`: especificaciones de comportamiento actuales.
+- `odd/specs/`: especificaciones de comportamiento actuales.
 
 ### Pila técnica
 
@@ -139,7 +139,7 @@ Proyecto actual: Moji Next, aplicación de escritorio Electron + React + TypeScr
 
 ## Reglas de diseño y diseño
 
-El patrón visual está documentado en `.ai-framework/DESIGN.md`.
+El patrón visual está documentado en `odd/rules/DESIGN.md`.
 
 - Utilice `src/styles/theme.css` como fuente de token.
 - El tema se aplica a toda la aplicación (chrome, editor, modales y vista previa). La preferencia `settings.appearance` (`system`/`light`/`dark`, `system` predeterminado) se aplica a `nativeTheme.themeSource` en main; el renderizador lee el tema resuelto por `prefiere-color-scheme` y escribe `data-theme` en `<html>`. El botón sol/luna en la barra superior registra la elección explícita frente al tema actual; Configuración > General le permite regresar a "Sistema". Exportar (HTML/PDF/PNG) siempre utiliza el tema claro.
@@ -156,7 +156,7 @@ El patrón visual está documentado en `.ai-framework/DESIGN.md`.
 ## Documentación
 
 - `README.md` debe describir el uso, las características y los comandos reales del proyecto.
-- `.ai-framework/DESIGN.md` debe reflejar los tokens y componentes implementados.
+- `odd/rules/DESIGN.md` debe reflejar los tokens y componentes implementados.
 - Actualice la versión que se muestra en README, `package.json`, `package-lock.json` y CHANGELOG cuando prepare una nueva versión.
 - Actualice las referencias de versiones visibles en HTML y configuraciones regionales al preparar una nueva versión, mientras la pantalla Acerca de continúa leyendo `package.json`.
 - No prometer recursos incompletos como listos; Si es necesario, márquelo como en progreso.

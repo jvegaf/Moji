@@ -48,7 +48,7 @@ Projeto atual: Moji Next, aplicativo desktop Electron + React + TypeScript para 
 - `samples/`: documentos Markdown de referencia empacotados com o app.
 - `scripts/`: scripts auxiliares para `electron-vite`, instalacao do binario do Electron e benchmarks (`generate-benchmark-corpus`, `measure-ipc-transport`, `run-benchmark`, `compare-benchmark`).
 - `build/`: icones e recursos para `electron-builder`.
-- `openspec/specs/`: especificacoes de comportamento atuais.
+- `odd/specs/`: especificacoes de comportamento atuais.
 
 ### Stack tecnica
 
@@ -139,7 +139,7 @@ Projeto atual: Moji Next, aplicativo desktop Electron + React + TypeScript para 
 
 ## Regras de Layout e Design
 
-O padrao visual esta documentado em `.ai-framework/DESIGN.md`.
+O padrao visual esta documentado em `odd/rules/DESIGN.md`.
 
 - Usar `src/styles/theme.css` como fonte de tokens.
 - O tema vale para a aplicacao inteira (chrome, editor, modais e preview). A preferencia `settings.appearance` (`system`/`light`/`dark`, padrao `system`) e aplicada em `nativeTheme.themeSource` no main; o renderer le o tema resolvido por `prefers-color-scheme` e grava `data-theme` no `<html>`. O botao sol/lua da top bar grava a escolha explicita oposta ao tema atual; Configuracoes > Geral permite voltar a `Sistema`. Exportacao (HTML/PDF/PNG) sempre usa o tema claro.
@@ -156,7 +156,7 @@ O padrao visual esta documentado em `.ai-framework/DESIGN.md`.
 ## Documentacao
 
 - `README.md` deve descrever uso, recursos e comandos reais do projeto.
-- `.ai-framework/DESIGN.md` deve espelhar tokens e componentes implementados.
+- `odd/rules/DESIGN.md` deve espelhar tokens e componentes implementados.
 - Atualizar a versao exibida no README, `package.json`, `package-lock.json` e CHANGELOG ao preparar uma nova versao.
 - Atualizar referencias de versao visiveis no HTML e nos locales ao preparar uma nova versao, enquanto a tela Sobre continua lendo `package.json`.
 - Nao prometer recursos incompletos como prontos; se necessario, marcar como em andamento.

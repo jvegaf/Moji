@@ -252,7 +252,7 @@ git remote add upstream https://github.com/alexishida/moji.git   # once
 scripts/sync-upstream.sh
 ```
 
-The script merges `upstream/main` into a `sync/upstream-<date>` branch, refreshes the copies in `docs/upstream/`, records the base version in `package.json` (`upstreamVersion`), and runs `pnpm run verify`. The full workflow, including how to publish a Moji Next release, is in [.ai-framework/FORK.md](.ai-framework/FORK.md).
+The script merges `upstream/main` into a `sync/upstream-<date>` branch, refreshes the copies in `docs/upstream/`, records the base version in `package.json` (`upstreamVersion`), and runs `pnpm run verify`. The full workflow, including how to publish a Moji Next release, is in [odd/rules/FORK.md](odd/rules/FORK.md).
 
 The settings folder of the original Moji is `moji`, and the one of Moji Plus is `moji-plus`: removing Moji Next data never touches either of them.
 

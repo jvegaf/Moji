@@ -1,51 +1,51 @@
-# Orçamento de desempenho
+# Presupuesto de rendimiento
 
-Este documento define o orçamento aprovado para o Moji Next. Ele é aplicado a builds de produção, sem DevTools abertas, com o corpus gerado por `pnpm run benchmark:corpus`.
+Este documento define el presupuesto aprobado para el Moji Next. Se aplica a builds de producción, sin DevTools abiertas, con el corpus generado por `pnpm run benchmark:corpus`.
 
-## Ambiente de referência
+## Entorno de referencia
 
-A primeira captura deve ser feita três vezes, após reiniciar o aplicativo entre execuções, nesta máquina de referência:
+La primera captura debe hacerse tres veces, tras reiniciar la aplicación entre ejecuciones, en esta máquina de referencia:
 
-| Item | Referência |
+| Elemento | Referencia |
 | --- | --- |
-| Sistema | Windows 11 Pro x64, versão 10.0.26200 |
-| CPU | AMD Ryzen 7 5800X, 8 núcleos / 16 threads |
-| Memória | 32 GB |
+| Sistema | Windows 11 Pro x64, versión 10.0.26200 |
+| CPU | AMD Ryzen 7 5800X, 8 núcleos / 16 hilos |
+| Memoria | 32 GB |
 | GPU | NVIDIA GeForce RTX 3080 |
-| Armazenamento | SSD local; corpus fora de diretório sincronizado ou rede |
-| Aplicativo | build empacotado de produção, Electron definido no `package-lock.json` |
+| Almacenamiento | SSD local; corpus fuera de directorio sincronizado o red |
+| Aplicación | build empaquetado de producción, Electron definido en el `pnpm-lock.yaml` |
 
-Fechar processos que consumam CPU, disco ou GPU de forma relevante. Usar resolução de 1920 × 1080, escala de 100%, energia em modo equilibrado ou melhor. Registrar versão de Windows, Electron, commit, perfil de energia e qualquer desvio junto à captura.
+Cerrar procesos que consuman CPU, disco o GPU de forma relevante. Usar resolución de 1920 × 1080, escala de 100%, energía en modo equilibrado o mejor. Registrar versión de Windows, Electron, commit, perfil de energía y cualquier desviación junto a la captura.
 
-## Captura de baseline
+## Captura de línea base
 
-Baseline é mediana de três execuções completas do corpus. Cada operação começa com aplicativo recém-aberto; descartar primeira abertura quando ela incluir cache ou compilação que não ocorra em release. Coletar `window.__mojiPerformance.getReport()` após cada cenário, sem texto de documento ou caminhos.
+La línea base es la mediana de tres ejecuciones completas del corpus. Cada operación comienza con la aplicación recién abierta; descartar la primera apertura cuando incluya caché o compilación que no ocurra en release. Recoger `window.__mojiPerformance.getReport()` tras cada escenario, sin texto de documento ni rutas.
 
-| Cenário | Operação | Medida |
+| Escenario | Operación | Medida |
 | --- | --- | --- |
-| `plain-1mb.md` | abrir em Editor | `document:open` e tempo externo até editor utilizável |
-| `rich-5mb.md` | abrir e mostrar Preview | `markdown:render` + `preview:mount` |
-| `layout-tables.md` | montar 458 tabelas | `preview:mount` + contagem `preview:dom` |
-| `layout-images.md` | montar 565 imagens e carregar somente proximidade da viewport | `preview:mount` + `preview:image-load` |
-| `layout-code.md` | montar 585 blocos de código | `preview:mount` + contagem `preview:dom` |
-| `layout-formulas.md` | montar 259 fórmulas KaTeX | `preview:mount` + contagem `preview:dom` |
-| `plain-1mb.md` | 100 inserções sequenciais | `editor:transaction-to-frame` p50 e p95 |
-| `short-lines-20mb.md` | abrir em Editor | pico de memória de renderer e main |
-| `long-lines-50mb.md` | abrir, inserir, salvar | sucesso e pico de memória |
-| `rich-5mb.md` | exportar HTML, PDF e PNG | duração e memória da janela de exportação |
-| `many-tabs/` | abrir 24 abas | memória de renderer e main |
+| `plain-1mb.md` | abrir en Editor | `document:open` y tiempo externo hasta editor utilizable |
+| `rich-5mb.md` | abrir y mostrar Preview | `markdown:render` + `preview:mount` |
+| `layout-tables.md` | montar 458 tablas | `preview:mount` + recuento `preview:dom` |
+| `layout-images.md` | montar 565 imágenes y cargar solo la proximidad de la viewport | `preview:mount` + `preview:image-load` |
+| `layout-code.md` | montar 585 bloques de código | `preview:mount` + recuento `preview:dom` |
+| `layout-formulas.md` | montar 259 fórmulas KaTeX | `preview:mount` + recuento `preview:dom` |
+| `plain-1mb.md` | 100 inserciones secuenciales | `editor:transaction-to-frame` p50 y p95 |
+| `short-lines-20mb.md` | abrir en Editor | pico de memoria de renderer y main |
+| `long-lines-50mb.md` | abrir, insertar, guardar | éxito y pico de memoria |
+| `rich-5mb.md` | exportar HTML, PDF y PNG | duración y memoria de la ventana de exportación |
+| `many-tabs/` | abrir 24 pestañas | memoria de renderer y main |
 
-`docs/baseline-v1.json` contém primeira captura observada em build de produção. Recrie-a com `pnpm run benchmark:record`; o comando grava exports transitórios em `.tmp/benchmark-exports/`. A futura comparação de CI (`PERF-703`) deve calcular média, p50, p95 e pico de memória a partir dessas capturas. Os limites abaixo são contrato de produto.
+`docs/baseline-v1.json` contiene la primera captura observada en build de producción. Recréala con `pnpm run benchmark:record`; el comando graba exports transitorios en `.tmp/benchmark-exports/`. La futura comparación de CI (`PERF-703`) debe calcular media, p50, p95 y pico de memoria a partir de esas capturas. Los límites de abajo son contrato de producto.
 
-Captura diagnóstica PERF-301 de 16/08/2026, em uma rodada local: tabelas 49,9 ms; imagens 42,7 ms; código 124,3 ms; fórmulas 195,4 ms. Valores medem `preview:mount`; servem para validar composição e instrumentação, não substituem mediana de três rodadas exigida para baseline de regressão.
+Captura diagnóstica PERF-301 de 16/08/2026, en una ronda local: tablas 49,9 ms; imágenes 42,7 ms; código 124,3 ms; fórmulas 195,4 ms. Los valores miden `preview:mount`; sirven para validar composición e instrumentación, no sustituyen la mediana de tres rondas exigida para una línea base de regresión.
 
-## Transporte de documento entre main e renderer
+## Transporte de documento entre main y renderer
 
-`pnpm run benchmark:ipc` compara os dois transportes possíveis para entregar o conteúdo ao renderer. Ele modela a etapa de clone estruturado com `v8.serialize`/`v8.deserialize`, que é o mesmo algoritmo usado pelo IPC do Electron; não mede o pipe do Chromium, portanto serve para comparar transportes, não como tempo de abertura fim a fim.
+`pnpm run benchmark:ipc` compara los dos transportes posibles para entregar el contenido al renderer. Modela la etapa de clonado estructurado con `v8.serialize`/`v8.deserialize`, que es el mismo algoritmo que usa el IPC de Electron; no mide el pipe de Chromium, por lo tanto sirve para comparar transportes, no como tiempo de apertura de extremo a extremo.
 
-Medição local de 16/08/2026, mediana de três execuções, chunk de 1 MiB, Node 25.4:
+Medición local de 16/08/2026, mediana de tres ejecuciones, chunk de 1 MiB, Node 25.4:
 
-| Documento | Transporte | Total | Payload no IPC | Pico em main |
+| Documento | Transporte | Total | Payload en el IPC | Pico en main |
 | --- | --- | ---: | ---: | ---: |
 | 1 MB | string (`invoke`) | 4 ms | 1,9 MB | 4,8 MB |
 | 1 MB | bytes (`MessagePort`) | 2 ms | 1,0 MB | 2,0 MB |
@@ -56,48 +56,48 @@ Medição local de 16/08/2026, mediana de três execuções, chunk de 1 MiB, Nod
 | 50 MB | string (`invoke`) | 134 ms | 94,9 MB | 240,0 MB |
 | 50 MB | bytes (`MessagePort`) | 95 ms | 50,1 MB | 2,0 MB |
 
-O ganho dominante é memória, não tempo. O clone estruturado de uma string com acentuação usa duas bytes por caractere, então o payload cai aproximadamente à metade ao enviar UTF-8. O pico em main deixa de acompanhar o tamanho do documento e passa a ser constante — um chunk mais sua cópia serializada — porque main nunca materializa a string completa.
+La ganancia dominante es memoria, no tiempo. El clonado estructurado de una cadena con acentuación usa dos bytes por carácter, así que el payload cae aproximadamente a la mitad al enviar UTF-8. El pico en main deja de acompañar el tamaño del documento y pasa a ser constante —un chunk más su copia serializada— porque main nunca materializa la cadena completa.
 
-Medição no aplicativo empacotado, mesma rodada de `pnpm run benchmark:record`. `document:open-stream` mede o lado do main; `document:ipc-delivery` mede o caminho completo visto pelo renderer, incluindo IPC, decodificação em streaming e context bridge:
+Medición en la aplicación empaquetada, misma ronda de `pnpm run benchmark:record`. `document:open-stream` mide el lado del main; `document:ipc-delivery` mide el camino completo visto por el renderer, incluyendo IPC, decodificación en streaming y context bridge:
 
-| Cenário | Tamanho | Chunks | `document:open-stream` | `document:ipc-delivery` |
+| Escenario | Tamaño | Chunks | `document:open-stream` | `document:ipc-delivery` |
 | --- | ---: | ---: | ---: | ---: |
 | `plain-1mb.md` | 1 MB | 1 | 2 ms | 3 ms |
 | `rich-5mb.md` | 5 MB | 5 | 7 ms | 9 ms |
 | `short-lines-20mb.md` | 20 MB | 20 | 28 ms | 36 ms |
 | `long-lines-50mb.md` | 50 MB | 50 | 65 ms | 73 ms |
 
-## Limites absolutos
+## Límites absolutos
 
-| Área | Cenário | Limite |
+| Área | Escenario | Límite |
 | --- | --- | ---: |
-| Abertura | `plain-1mb.md` até editor utilizável, p95 | 1 s |
-| Abertura | `rich-5mb.md` até editor utilizável, p95 | 3 s |
-| Abertura | `short-lines-20mb.md` até editor utilizável, p95 | 8 s |
-| Abertura | `long-lines-50mb.md` até editor utilizável, p95 | 15 s |
-| Digitação | `editor:transaction-to-frame`, p95 em 1 MB | 50 ms |
-| Digitação | `editor:transaction-to-frame`, p95 em 20 MB | 100 ms |
-| Preview | `markdown:render` + `preview:mount`, p95 em 1 MB | 1.5 s |
-| Preview | `markdown:render` + `preview:mount`, p95 em 5 MB | 5 s |
-| Memória | renderer em documento de 20 MB | 1.2 GB |
-| Memória | renderer + main + exportação durante cenário de 5 MB | 2.0 GB |
-| Exportação | HTML de 5 MB, p95 | 5 s |
-| Exportação | PDF de 5 MB, p95 | 15 s |
-| Exportação | PNG de 5 MB, p95 | 20 s |
-| Resistência | 50 MB: abrir, editar e salvar | sem crash, sem perda de conteúdo |
+| Apertura | `plain-1mb.md` hasta editor utilizable, p95 | 1 s |
+| Apertura | `rich-5mb.md` hasta editor utilizable, p95 | 3 s |
+| Apertura | `short-lines-20mb.md` hasta editor utilizable, p95 | 8 s |
+| Apertura | `long-lines-50mb.md` hasta editor utilizable, p95 | 15 s |
+| Digitación | `editor:transaction-to-frame`, p95 en 1 MB | 50 ms |
+| Digitación | `editor:transaction-to-frame`, p95 en 20 MB | 100 ms |
+| Preview | `markdown:render` + `preview:mount`, p95 en 1 MB | 1.5 s |
+| Preview | `markdown:render` + `preview:mount`, p95 en 5 MB | 5 s |
+| Memoria | renderer en documento de 20 MB | 1.2 GB |
+| Memoria | renderer + main + exportación durante escenario de 5 MB | 2.0 GB |
+| Exportación | HTML de 5 MB, p95 | 5 s |
+| Exportación | PDF de 5 MB, p95 | 15 s |
+| Exportación | PNG de 5 MB, p95 | 20 s |
+| Resistencia | 50 MB: abrir, editar y guardar | sin crash, sin pérdida de contenido |
 
-Memória usa maior valor disponível entre `usedJSHeapBytes`, memória do processo e processo de exportação. Se plataforma não expuser contador necessário, cenário registra `unsupported` e não converte ausência em zero.
+La memoria usa el mayor valor disponible entre `usedJSHeapBytes`, memoria del proceso y proceso de exportación. Si la plataforma no expone el contador necesario, el escenario registra `unsupported` y no convierte la ausencia en cero.
 
-## Política de regressão no CI
+## Política de regresión en CI
 
-Benchmark roda fora da suíte unitária rápida, em executor Windows dedicado e estável. Cada cenário roda três vezes; CI compara mediana de duração e maior pico de memória contra `baseline-v1.json` gerado na mesma classe de executor.
+El benchmark corre fuera de la suite unitaria rápida, en un ejecutor Windows dedicado y estable. Cada escenario corre tres veces; CI compara la mediana de duración y el mayor pico de memoria contra `baseline-v1.json` generado en la misma clase de ejecutor.
 
-- Duração: regressão relativa máxima de 15%.
-- Memória: regressão relativa máxima de 10%.
-- Picos de 0 a 50 ms têm margem fixa de 10 ms para evitar flutuação de relógio.
-- CI falha somente se métrica ultrapassar limite absoluto **e** tolerância relativa. Isto mantém orçamento firme sem bloquear por ruído de executor.
-- Nova baseline exige PR explícito, resultado completo anexado e justificativa. Não atualizar baseline para mascarar regressão.
-- Falha por ambiente indisponível, métrica ausente ou corpus inválido é erro de infraestrutura, não aprovação automática.
+- Duración: regresión relativa máxima de 15%.
+- Memoria: regresión relativa máxima de 10%.
+- Los picos de 0 a 50 ms tienen margen fija de 10 ms para evitar fluctuación del reloj.
+- CI falla solo si la métrica supera el límite absoluto **y** la tolerancia relativa. Esto mantiene el presupuesto firme sin bloquear por ruido del ejecutor.
+- Una nueva línea base exige un PR explícito, el resultado completo adjunto y justificación. No actualizar la línea base para enmascarar una regresión.
+- Una falla por entorno no disponible, métrica ausente o corpus inválido es error de infraestructura, no una aprobación automática.
 
 ## Formato mínimo de `baseline-v1.json`
 

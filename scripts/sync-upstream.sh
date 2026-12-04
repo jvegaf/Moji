@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Moji Next: integra as alteracoes do Moji original (alexishida/Moji) num branch de sincronizacao.
+# Moji Next: integra los cambios del Moji original (alexishida/Moji) en una rama de sincronización.
 #
-#   scripts/sync-upstream.sh           # fetch + merge de upstream/main num branch sync/upstream-<data>
-#   scripts/sync-upstream.sh --post    # depois de resolver conflitos e fazer commit do merge
+#   scripts/sync-upstream.sh           # fetch + merge de upstream/main en una rama sync/upstream-<fecha>
+#   scripts/sync-upstream.sh --post    # después de resolver conflictos y hacer commit del merge
 #
-# Variavel opcional: UPSTREAM_REF (padrao: upstream/main).
+# Variable opcional: UPSTREAM_REF (predeterminada: upstream/main).
 set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
@@ -17,7 +17,7 @@ require_clean_tree() {
   fi
 }
 
-# Copias dos documentos originais em docs/upstream/, com caminhos relativos corrigidos.
+# Copias de los documentos originales en docs/upstream/, con las rutas relativas corregidas.
 copy_upstream_docs() {
   local sha
   sha="$(git rev-parse --short "$UPSTREAM_REF")"
@@ -26,17 +26,17 @@ copy_upstream_docs() {
     echo "<!-- Copia do README do Moji original (https://github.com/alexishida/Moji) em $sha."
     echo "     Nao editar: gerado por scripts/sync-upstream.sh. -->"
     echo
-    # Os links do README vem na forma da arvore do UPSTREAM; o ficheiro gerado vive em
-    # docs/upstream/, entao cada prefixo do upstream e traduzido para o equivalente na nossa arvore:
+    # Los enlaces del README vienen en la forma del árbol del UPSTREAM; el archivo generado vive en
+    # docs/upstream/, así que cada prefijo del upstream se traduce al equivalente en nuestro árbol:
     #   docs/->../  src/->../../src/  .ai-framework/->../../odd/rules/  openspec/->../../odd/
-    # (openspec/specs/ e openspec/changes/ passam a odd/specs/ e odd/changes/). Nao "limpar"
-    # os prefixos .ai-framework/ e openspec/ deste mapa: descrevem o upstream, e remover as
-    # traducoes so trocaria um link morto por outro.
-    # O mapa e indexado pelos prefixos da arvore do UPSTREAM, nao pelos links que a copia
-    # atual por acaso tem. Na copia vendorizada em 7793dba o README do upstream menciona
-    # .ai-framework/ e openspec/ apenas como code spans em prosa, nunca como alvo de link,
-    # por isso essas duas regras nao tem correspondencia e isso e esperado. Se um sync futuro
-    # trouxer um link real para essas arvores, e aqui que a traducao tem de existir.
+    # (openspec/specs/ y openspec/changes/ pasan a odd/specs/ y odd/changes/). No "limpiar"
+    # los prefijos .ai-framework/ y openspec/ de este mapa: describen el upstream, y quitar las
+    # traducciones solo cambiaría un enlace muerto por otro.
+    # El mapa está indexado por los prefijos del árbol del UPSTREAM, no por los enlaces que la copia
+    # actual por casualidad tiene. En la copia vendorizada en 7793dba el README del upstream menciona
+    # .ai-framework/ y openspec/ solo como code spans en prosa, nunca como destino de enlace,
+    # por eso esas dos reglas no tienen correspondencia y eso es esperado. Si un sync futuro
+    # trae un enlace real a esos árboles, es aquí donde la traducción tiene que existir.
     git show "$UPSTREAM_REF:README.md" \
       | sed -E \
         -e 's#(src="|\]\()docs/#\1../#g' \
@@ -67,7 +67,7 @@ update_upstream_version() {
   echo "$version"
 }
 
-# Pode ser repetido: se o verify falhar, corrigir (ex.: overlays em src/locales/brand/) e voltar a correr.
+# Se puede repetir: si el verify falla, corregir (p. ej. overlays en src/locales/brand/) y volver a correrlo.
 post_merge() {
   if [[ -f "$(git rev-parse --git-dir)/MERGE_HEAD" ]]; then
     echo "Merge por concluir: resolver conflitos e fazer 'git commit --no-edit' primeiro." >&2
@@ -94,9 +94,9 @@ if [[ "${1:-}" == "--post" ]]; then
 fi
 
 require_clean_tree
-# README.md e CHANGELOG.md sao do Moji Next (.gitattributes merge=ours); este driver mantem a nossa versao.
+# README.md y CHANGELOG.md son del Moji Next (.gitattributes merge=ours); este driver mantiene nuestra versión.
 git config merge.ours.driver true
-# As tags v* sao do Moji Next; as do Moji original nao sao trazidas para evitar colisoes.
+# Las tags v* son del Moji Next; las del Moji original no se traen para evitar colisiones.
 git config remote.upstream.tagOpt --no-tags
 git fetch upstream
 
@@ -109,7 +109,7 @@ if ! git merge --no-ff --no-edit "$UPSTREAM_REF"; then
   git diff --name-only --diff-filter=U >&2
   echo
   echo "Em package.json / package-lock.json manter a 'version' do Moji Next." >&2
-  echo "Depois de resolver: git add <ficheiros> && git commit --no-edit && scripts/sync-upstream.sh --post" >&2
+  echo "Después de resolver: git add <archivos> && git commit --no-edit && scripts/sync-upstream.sh --post" >&2
   exit 1
 fi
 

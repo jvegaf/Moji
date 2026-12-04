@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Moji Next: gera os PNG do icone e do logotipo a partir dos SVG em build/next/.
-// Uso: npm run icons   (corre este ficheiro dentro do Electron do projeto, sem janela visivel)
+// Moji Next: genera los PNG del icono y del logotipo a partir de los SVG en build/next/.
+// Uso: npm run icons   (corre este archivo dentro del Electron del proyecto, sin ventana visible)
 const { readFileSync, writeFileSync, mkdirSync, rmSync } = require('node:fs')
 const { join, dirname } = require('node:path')
 
@@ -8,11 +8,11 @@ const root = join(__dirname, '..')
 const source = (name) => readFileSync(join(root, 'build/next', name), 'utf8')
 
 const ICON_SIZES = [16, 24, 32, 48, 64, 128, 256, 512, 1024]
-// Abaixo de 48 px usa-se a variante simplificada (moldura mais grossa, sem margem do azulejo).
+// Por debajo de 48 px se usa la variante simplificada (marco más grueso, sin margen del azulejo).
 const SMALL_ICON_MAX = 32
 const LOGO_WIDTH = 676
 
-/** Altura proporcional ao viewBox do SVG, para o logotipo nunca ficar deformado. */
+/** Altura proporcional al viewBox del SVG, para que el logotipo nunca quede deformado. */
 function heightFor(svg, width) {
   const [, , w, h] = svg.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number)
   return Math.round((width * h) / w)
@@ -31,7 +31,7 @@ function outputs() {
       width: size,
       height: size
     })),
-    // Logotipo do Welcome e do Sobre: tema escuro e tema claro.
+    // Logotipo del Welcome y del Sobre: tema oscuro y tema claro.
     { file: 'src/assets/brand/logo-mark.png', svg: logo, width: LOGO_WIDTH, height: heightFor(logo, LOGO_WIDTH) },
     {
       file: 'src/assets/brand/logo-mark-on-light.png',
@@ -67,7 +67,7 @@ async function main() {
     writeFileSync(path, await rasterize(window.webContents, output))
     console.log(`${output.file} (${output.width}x${output.height})`)
   }
-  // Instalador (DMG e setup do Windows) e desinstalador: icone da app com um selo.
+  // Instalador (DMG y setup de Windows) y desinstalador: icono de la app con un sello.
   const installer = source('installer.svg')
   const uninstaller = source('uninstaller.svg')
   await writeIco(window.webContents, installer, 'build/next/installer.ico')
@@ -78,7 +78,7 @@ async function main() {
 
 const ICO_SIZES = [16, 24, 32, 48, 64, 128, 256]
 
-/** .ico com uma imagem PNG por tamanho (formato aceite desde o Windows Vista). */
+/** .ico con una imagen PNG por tamaño (formato aceptado desde Windows Vista). */
 async function writeIco(webContents, svg, file) {
   const images = []
   for (const size of ICO_SIZES) images.push({ size, png: await rasterize(webContents, { svg, width: size, height: size }) })
@@ -103,10 +103,10 @@ async function writeIco(webContents, svg, file) {
   console.log(`${file} (${ICO_SIZES.join(', ')})`)
 }
 
-/** .icns do volume do DMG, pelo iconutil do macOS; noutros sistemas fica o ficheiro do repositorio. */
+/** .icns del volumen del DMG, mediante el iconutil de macOS; en otros sistemas queda el archivo del repositorio. */
 async function writeIcns(webContents, svg, file) {
   if (process.platform !== 'darwin') {
-    console.log(`${file}: iconutil so existe no macOS, mantido o ficheiro atual`)
+    console.log(`${file}: iconutil solo existe en macOS, mantenido el archivo actual`)
     return
   }
   const { execFileSync } = require('node:child_process')
@@ -131,7 +131,7 @@ if (process.versions.electron) {
     process.exit(1)
   })
 } else {
-  // Chamado com node: relancar dentro do Electron do projeto.
+  // Llamado con node: relanzar dentro del Electron del proyecto.
   const { spawnSync } = require('node:child_process')
   const env = { ...process.env }
   delete env.ELECTRON_RUN_AS_NODE

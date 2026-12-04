@@ -77,7 +77,7 @@ test('AGENTS.md is the single instruction surface and CLAUDE.md imports it', () 
  * (an agent fills `<...>` in), so they are not asserted to resolve; an explicit allowlist is used
  * instead of a looser "any token with angle brackets" rule so a real typo cannot hide behind it.
  */
-const AGENTS_PLACEHOLDERS = new Set(['odd/specs/<capacidade>/spec.md', '<nome>/SKILL.md'])
+const AGENTS_PLACEHOLDERS = new Set(['odd/specs/<capacidad>/spec.md', '<nombre>/SKILL.md'])
 
 /** A backticked token with a slash and no spaces is treated as a repository path. */
 function pathLikeTokens(line: string): string[] {
@@ -99,7 +99,7 @@ test('every path AGENTS.md names resolves', () => {
         assert.ok(exists(token), `${location}: path does not resolve: ${token}`)
         continue
       }
-      // A bare filename is a path only when it carries a file extension; `_es` and prose are not.
+      // A bare filename is a path only when it carries a file extension; prose is not.
       if (!/^[A-Za-z0-9_.-]+\.[A-Za-z0-9]+$/.test(token)) continue
       if (exists(token)) continue
       const inNamedDirectory = directories.some((directory) => exists(`${directory}${token}`))
@@ -150,7 +150,7 @@ test("every markdown link under odd/rules/ resolves from the file's own director
 })
 
 test('the rule documents moved intact and FORK.md still prevails over RULES.md', () => {
-  const expected = ['RULES.md', 'RULES_es.md', 'FORK.md', 'FORK_es.md', 'DESIGN.md', 'DESIGN_es.md']
+  const expected = ['RULES.md', 'FORK.md', 'DESIGN.md']
   for (const name of expected) {
     const relativeFile = `odd/rules/${name}`
     assert.ok(exists(relativeFile), `missing rule document: ${relativeFile}`)
@@ -164,10 +164,10 @@ test('the rule documents moved intact and FORK.md still prevails over RULES.md',
   assert.ok(precedence, 'odd/rules/FORK.md: no sentence states that its rules prevail')
   assert.match(precedence, /RULES\.md/, 'odd/rules/FORK.md: the prevailing sentence does not name RULES.md')
   for (const heading of [
-    /^## Identidade$/m,
-    /^## Creditos\b/m,
-    /^## Versao$/m,
-    /^## Sincronizacao com o upstream$/m
+    /^## Identidad$/m,
+    /^## Créditos\b/m,
+    /^## Versión$/m,
+    /^## Sincronización con el upstream$/m
   ]) {
     assert.match(fork, heading, `odd/rules/FORK.md: missing section ${heading}`)
   }
@@ -270,6 +270,10 @@ test('no live file points at a removed tree', () => {
   const offenders: string[] = []
   for (const file of trackedFiles(swept)) {
     if (exemptFromOldTreeSweep(file)) continue
+    // git still tracks a path the working tree no longer has while the deletion is unstaged: there
+    // is no content left to review, and reading it would crash the sweep with ENOENT instead of
+    // reporting the files that must be checked.
+    if (!exists(file)) continue
     const lines = liveText(file, read(file)).split('\n')
     lines.forEach((line, index) => {
       if (REMOVED_TREE.test(line)) offenders.push(`${file}:${index + 1}: ${line.trim()}`)

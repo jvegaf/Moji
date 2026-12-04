@@ -1,0 +1,3 @@
+# The slim default image has no git, and scripts/agentConfig.test.ts shells out to `git ls-files`.
+# catthehacker's act-latest image ships it.
+-P ubuntu-latest=catthehacker/ubuntu:act-latest

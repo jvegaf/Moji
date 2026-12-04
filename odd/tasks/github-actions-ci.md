@@ -15,8 +15,8 @@ S1 — Validación continua. `.github/workflows/ci.yml` corre en `push` a `next`
 S2 — Toolchain. Node `22.x` (es el mínimo que ejecuta `pnpm test`, que necesita 22.18 o más:
 `README.md:216`) y pnpm `11` (es la que entiende `allowBuilds:` de `pnpm-workspace.yaml` y la que usa el
 mantenedor). Los tests no se extienden: `odd/rules/RULES.md:14` exige un pedido explícito para tocar el
-arnés. Los `.yml` nuevos no pueden nombrar `.claude/`, `.codex/`, `.ai-framework` ni `openspec/`
-(`scripts/agentConfig.test.ts:30` barre todo archivo versionado con extensión `.yml`).
+arnés. Los `.yml` nuevos tampoco pueden nombrar ninguna de las rutas retiradas que define `REMOVED_TREE` en
+`scripts/agentConfig.test.ts:30`, que barre todo archivo versionado con extensión `.yml`.
 
 S3 — Release por tag. `.github/workflows/release.yml` se dispara con `push` de tags `v*` y con
 `workflow_dispatch`, con `permissions: contents: write`, y corre tres jobs que publican al draft con

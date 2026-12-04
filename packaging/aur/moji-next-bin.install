@@ -1,0 +1,44 @@
+# This package does not install an AppArmor profile: AUR packages leave AppArmor policy to the
+# user, who can add one for /opt/Moji Next if their distribution enables AppArmor.
+
+post_install() {
+  # /usr/bin/moji-next goes through update-alternatives, with a plain symlink as the fallback.
+  if command -v update-alternatives >/dev/null 2>&1; then
+    # Drop a stale plain symlink left by an older install, like electron-builder's scriptlet.
+    if [ -L /usr/bin/moji-next ] && [ "$(readlink /usr/bin/moji-next)" != /etc/alternatives/moji-next ]; then
+      rm -f /usr/bin/moji-next
+    fi
+    update-alternatives --install /usr/bin/moji-next moji-next '/opt/Moji Next/moji-next' 100 ||
+      ln -sf '/opt/Moji Next/moji-next' /usr/bin/moji-next
+  else
+    ln -sf '/opt/Moji Next/moji-next' /usr/bin/moji-next
+  fi
+
+  # The setuid sandbox is only needed on kernels without working user namespaces.
+  if ! { [ -L /proc/self/ns/user ] && unshare --user true; } 2>/dev/null; then
+    chmod 4755 '/opt/Moji Next/chrome-sandbox' || true
+  else
+    chmod 0755 '/opt/Moji Next/chrome-sandbox' || true
+  fi
+
+  command -v update-mime-database >/dev/null 2>&1 && update-mime-database /usr/share/mime || true
+  command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database /usr/share/applications || true
+}
+
+post_upgrade() {
+  post_install
+}
+
+pre_remove() {
+  # Release the alternative before pacman deletes the binary it points at.
+  if command -v update-alternatives >/dev/null 2>&1; then
+    update-alternatives --remove moji-next '/opt/Moji Next/moji-next' || true
+  fi
+}
+
+post_remove() {
+  rm -f /usr/bin/moji-next
+
+  command -v update-mime-database >/dev/null 2>&1 && update-mime-database /usr/share/mime || true
+  command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database /usr/share/applications || true
+}

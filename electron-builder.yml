@@ -115,6 +115,42 @@ linux:
     - text/plain
 pacman:
   artifactName: Moji-Next-${version}-${arch}.pkg.tar.zst
+  # fpm's pacman defaults are legacy: http-parser and libappindicator-gtk3 are gone from the Arch
+  # repositories, so pacman refuses to install the package, and the rest is not linked at all.
+  # This is the payload's real dependency set, from ldd over release/linux-unpacked mapped with
+  # pacman -Qo. Keep it in sync with packaging/aur/PKGBUILD.
+  depends:
+    - alsa-lib
+    - at-spi2-core
+    - cairo
+    - dbus
+    - expat
+    - fontconfig
+    - freetype2
+    - gdk-pixbuf2
+    - glib2
+    - gtk3
+    - gnutls
+    - harfbuzz
+    - libcups
+    - libdrm
+    - libpng
+    - libx11
+    - libxcb
+    - libxcomposite
+    - libxcursor
+    - libxdamage
+    - libxfixes
+    - libxi
+    - libxinerama
+    - libxkbcommon
+    - libxrandr
+    - libxrender
+    - mesa
+    - nspr
+    - nss
+    - pango
+    - systemd-libs
 
 appImage:
   artifactName: Moji-Next-${version}-${arch}.${ext}

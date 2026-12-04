@@ -22,6 +22,13 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
+/**
+ * A reference to a removed agent-configuration tree, matched anywhere in a file's text. The
+ * trailing slash on the directory trees keeps a bare mention (`.claude-agent`, say) from matching,
+ * while `.ai-framework` is matched with or without one. Both content sweeps use this definition.
+ */
+const REMOVED_TREE = /(?:\.ai-framework|\.claude\/|\.codex\/|openspec\/)/
+
 function repoPath(relativePath: string): string {
   return join(ROOT, relativePath)
 }
@@ -195,7 +202,6 @@ test('the skills are portable and complete', () => {
   const skillsRoot = '.agents/skills'
   const skillDirs = subdirectories(skillsRoot)
   assert.ok(skillDirs.length > 0, `${skillsRoot}/ contains no skill directories`)
-  const removedTrees = /(?:\.ai-framework|\.claude\/|\.codex\/|openspec\/)/
   for (const dir of skillDirs) {
     const relativeFile = `${skillsRoot}/${dir}/SKILL.md`
     assert.ok(exists(relativeFile), `skill directory has no SKILL.md: ${skillsRoot}/${dir}`)
@@ -209,7 +215,7 @@ test('the skills are portable and complete', () => {
       /\bopenspec\s+(?:list|status|new|instructions|validate)\b/,
       `${relativeFile}: invokes the openspec CLI, which is not installed`
     )
-    assert.doesNotMatch(text, removedTrees, `${relativeFile}: references a removed tree`)
+    assert.doesNotMatch(text, REMOVED_TREE, `${relativeFile}: references a removed tree`)
     for (const match of text.matchAll(/(?:^|[`\s])((?:odd|\.agents)\/[A-Za-z0-9_./*<>-]+)/gm)) {
       const reference = match[1]
       const prefix = staticPrefix(reference)
@@ -261,13 +267,12 @@ function liveText(file: string, text: string): string {
 
 test('no live file points at a removed tree', () => {
   const swept = new Set(['.md', '.ts', '.tsx', '.js', '.cjs', '.mjs', '.sh', '.json', '.yml', '.yaml', '.html'])
-  const removedTree = /(?:\.ai-framework|\.claude\/|\.codex\/|openspec\/)/
   const offenders: string[] = []
   for (const file of trackedFiles(swept)) {
     if (exemptFromOldTreeSweep(file)) continue
     const lines = liveText(file, read(file)).split('\n')
     lines.forEach((line, index) => {
-      if (removedTree.test(line)) offenders.push(`${file}:${index + 1}: ${line.trim()}`)
+      if (REMOVED_TREE.test(line)) offenders.push(`${file}:${index + 1}: ${line.trim()}`)
     })
   }
   assert.deepEqual(offenders, [], `live files still name a removed tree:\n${offenders.join('\n')}`)

@@ -32,6 +32,11 @@ copy_upstream_docs() {
     # (openspec/specs/ e openspec/changes/ passam a odd/specs/ e odd/changes/). Nao "limpar"
     # os prefixos .ai-framework/ e openspec/ deste mapa: descrevem o upstream, e remover as
     # traducoes so trocaria um link morto por outro.
+    # O mapa e indexado pelos prefixos da arvore do UPSTREAM, nao pelos links que a copia
+    # atual por acaso tem. Na copia vendorizada em 7793dba o README do upstream menciona
+    # .ai-framework/ e openspec/ apenas como code spans em prosa, nunca como alvo de link,
+    # por isso essas duas regras nao tem correspondencia e isso e esperado. Se um sync futuro
+    # trouxer um link real para essas arvores, e aqui que a traducao tem de existir.
     git show "$UPSTREAM_REF:README.md" \
       | sed -E \
         -e 's#(src="|\]\()docs/#\1../#g' \

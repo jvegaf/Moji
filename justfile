@@ -41,6 +41,10 @@ preview:
 verify:
     pnpm run verify
 
+# Check the flake package and published refs; needs nix, so it is deliberately not part of verify.
+check-flake:
+    scripts/check-flake.sh
+
 # Regenerate the app icons from their sources.
 icons:
     pnpm run icons

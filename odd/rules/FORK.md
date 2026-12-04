@@ -89,7 +89,7 @@ Dos límites deliberados:
 1. Publicar el release `vX.Y.Z` con `Moji-Next-X.Y.Z-x86_64.AppImage` (lo hace el workflow).
 2. `version` en `package.json` es la única fuente de la versión: el flake la lee de ahí y arma con ella la URL del asset, así que no se repite a mano.
 3. Actualizar el único dato que cambia por versión, `appImageHash` en `flake.nix`, con `nix store prefetch-file --json --hash-type sha256 https://github.com/jvegaf/Moji/releases/download/vX.Y.Z/Moji-Next-X.Y.Z-x86_64.AppImage` y copiar el campo `hash` (formato SRI).
-4. Verificar con `nix build .#default`, `nix flake check` y `nix develop --command node --version`.
+4. Verificar con `nix build .#default`, `nix flake check`, `nix develop --command node --version` y `just check-flake`.
 
 ## Instalador Windows
 

@@ -113,9 +113,11 @@
         };
       });
 
-      # Guarded so a consumer on a system without the package still evaluates the overlay. The
-      # system is read from `stdenv.hostPlatform`: forcing `prev.system` inside an overlay recurses
-      # in nixpkgs 26.05, and a `prev` without nixpkgs attributes has neither attribute.
+      # Guarded so a consumer on a system without the package still evaluates the overlay.
+      # Each fallback exists for a different `prev`: `stdenv.hostPlatform.system` is the path
+      # nixpkgs 26.05 provides (forcing `prev.system` there recurses), `system` is all a
+      # hand-built `prev` without `stdenv` exposes, and `null` makes a `prev` with neither add
+      # nothing instead of erroring.
       overlays.default =
         _final: prev:
         let

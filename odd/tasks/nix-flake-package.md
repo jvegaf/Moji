@@ -73,13 +73,24 @@ del próximo release, así que no se presenta como si funcionara hoy. El ref se 
 `git ls-remote --heads origin next` antes de publicarlo, no se supone, y un `nix profile install` contra el
 remoto no se declara exitoso mientras el mantenedor no haya empujado el commit.
 
+S11 — Guarda de regresión del flake. `scripts/check-flake.sh` (receta `just check-flake`) comprueba,
+contra el flake de la raíz, que `overlays.default` aplicado al nixpkgs fijado para `x86_64-linux` produce
+`moji-next-<version>`, que no agrega nada en `aarch64-darwin` ni en un `prev` sin atributos de nixpkgs, y
+que todo ref `github:jvegaf/Moji[/ref]` publicado en `README.md`, `CHANGELOG.md` y `odd/rules/FORK.md`
+existe en `origin` y su `flake.nix` ofrece `packages`; la forma desnuda `github:jvegaf/Moji` queda excluida
+porque está documentada como rota. Falla si la recursión vuelve o si un ref publicado no lleva el paquete
+(hoy es rojo mientras `origin/next` no reciba el commit con el paquete). No se integra en `just verify` ni
+en `package.json`: necesita `nix`, y la ruta de verificación de los contribuidores que no lo tienen debe
+seguir funcionando.
+
 ## Tasks
 
 | ID | Qué | Specs | Ruta | Commit |
 | --- | --- | --- | --- | --- |
 | T1 | `flake.nix` (paquete, apps, overlay) + `.gitignore` + docs (`FORK.md`, `README.md`, `CHANGELOG.md`) | S1–S5, S7, S9 | writer | `2db3046` |
 | T2 | Verificación observada: build, flake check, devShell, contenido instalado, humo bajo xvfb | S6, S8 | parent + verify | `2db3046` (verificación observada sobre ese commit) |
-| T3 | Corrección de los hallazgos del verificador independiente: recursión del overlay y refs de consumo | S1, S7, S10 | writer | pendiente |
+| T3 | Corrección de los hallazgos del verificador independiente: recursión del overlay y refs de consumo | S1, S7, S10 | writer | `64e3b02` |
+| T4 | Guarda de regresión del flake: `scripts/check-flake.sh`, receta `check-flake` y comentario del overlay | S1, S10, S11 | writer | pendiente (esta unidad) |
 
 Pronóstico de líneas tocadas a mano (adiciones + borrados, sin archivos generados): ~125, una sola unidad de
 entrega.
@@ -115,3 +126,15 @@ se observa `error: infinite recursion encountered` en `pkgs/top-level/aliases.ni
 nixpkgs. (2) La documentación publicaba `github:jvegaf/Moji`, que resuelve a `main`, donde el flake no tiene
 paquete, y ninguna etiqueta existente lo tiene: el ref verdadero hoy es `github:jvegaf/Moji/next`. Se agregó
 S10 y se reescribió S4.
+
+L5 — Segunda ronda de verificación independiente, sobre `64e3b02`. Confirmó que el overlay ya no recursa y
+que el paquete construido conserva el mismo `drvPath` que en `2db3046`, con el devShell, `nix build`,
+`nix flake check` y check-branding en verde. Precisó el hallazgo de S10: `github:jvegaf/Moji/next` existe en
+`origin`, pero su contenido sólo gana el paquete cuando el mantenedor empuje `next` con el commit del flake,
+así que `nix profile install` contra ese ref sigue roto y `just check-flake` queda rojo hasta entonces; y
+`main` no tiene `flake.nix` en absoluto, no sólo carece del paquete. Cerró además la advertencia R2-001 del
+review nativo: el comentario del overlay ahora explica por qué existe cada rama del fallback
+(`stdenv.hostPlatform.system` en nixpkgs 26.05, `system` sólo para un `prev` hecho a mano sin `stdenv`,
+`null` para que un `prev` sin ninguno de los dos no agregue nada), en vez de dejar la advertencia de
+recursión aparentemente contradiciendo el código. De esta ronda sale S11.
+

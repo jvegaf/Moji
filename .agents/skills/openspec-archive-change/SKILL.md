@@ -103,12 +103,17 @@ Archive a completed change in the experimental workflow.
      never copied into the main spec. If the title is already absent, report it as already removed
      and make no edit.
    - Renames are not a delta operation: a retitled requirement arrives as a `REMOVED` of the old
-     heading plus an `ADDED` of the new one, or as a `MODIFIED` when only the body changes. Never
-     rename or rewrite a heading the delta does not name.
+     heading plus an `ADDED` of the new one. Never rename or rewrite a heading the delta does not
+     name.
+   - A `MODIFIED` entry is not a retitle: its `### Requirement:` heading text is identical to the
+     one already in the main spec, and only the statement and scenarios under that heading change.
 
    **Main spec files.** If `odd/specs/<capability>/spec.md` does not exist and the delta only adds
    requirements, create it with that same shape (`# <capability> Specification`, `## Purpose`,
-   `## Requirements`) and apply the deltas; leave `## Purpose` as written in the specs that exist.
+   `## Requirements`) and apply the deltas. Author its `## Purpose` from this change's delta and the
+   other capability specs, in the register and level of detail they already use — today the single
+   line `TBD - created by archiving change <change-name>. Update Purpose after archive.` — never
+   copied from an archived change.
    If it does not exist and the delta modifies or removes requirements, stop and report the
    capability — there is nothing to modify.
 

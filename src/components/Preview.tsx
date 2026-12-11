@@ -16,6 +16,7 @@ import {
   getVirtualActiveHeadingId
 } from '../lib/previewVirtualization'
 import { patchMermaidFlowcharts } from '../lib/mermaid'
+import { previewLinkActivation } from '../lib/plusLinkNav'
 import { beginRendererMeasure, captureRendererMemory, recordRendererMeasure, recordRendererObservation } from '../lib/performanceMetrics'
 import { MermaidDiagramDialog, type DiagramContent } from './MermaidDiagramDialog'
 
@@ -32,6 +33,8 @@ interface PreviewProps {
   onSearchMatchCountChange: (count: number) => void
   settings: Settings
   onOpenLocalPath: (fileUrl: string) => void
+  /** Tries to open a Markdown document link in a new app tab; false keeps the OS delegation. */
+  onOpenDocumentLink: (href: string) => Promise<boolean>
   onPreviewHeadingsChange: (headings: HTMLElement[]) => void
   /** Writes a task checkbox click back to the source; false keeps the box as it was. */
   onToggleTask: (line: number, checked: boolean) => boolean
@@ -91,6 +94,7 @@ export function Preview({
   onSearchMatchCountChange,
   settings,
   onOpenLocalPath,
+  onOpenDocumentLink,
   onPreviewHeadingsChange,
   onToggleTask,
   onPaneElement,
@@ -380,11 +384,20 @@ export function Preview({
     }
     if (/^file:/i.test(href)) {
       e.preventDefault()
+      // A Markdown document opens in an app tab on a plain click, exactly like the Vim ring's
+      // Return (src/lib/plusLinkNav.ts); main may still refuse, and then this click keeps the
+      // OS delegation every other file link gets.
+      if (previewLinkActivation(href, e) === 'app-tab') {
+        void onOpenDocumentLink(href).then((opened) => {
+          if (!opened) onOpenLocalPath(href)
+        })
+        return
+      }
       onOpenLocalPath(href)
     }
     // External http(s) links carry target="_blank"; the main process opens them
     // in the OS browser via the window-open handler.
-  }, [onOpenLocalPath, onToggleTask, openDiagramAt, t, virtualBlocks, virtualized])
+  }, [onOpenDocumentLink, onOpenLocalPath, onToggleTask, openDiagramAt, t, virtualBlocks, virtualized])
 
   useEffect(() => {
     if (!bodyRef.current) return

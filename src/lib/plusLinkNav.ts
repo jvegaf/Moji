@@ -33,6 +33,33 @@ function fileUrlPath(href: string): string {
   }
 }
 
+/** How one preview link activation must be handled. */
+export type PreviewLinkActivation = 'app-tab' | 'delegate'
+
+/** Pointer state of an activation; the Vim ring's Return passes none, so it reads as a plain click. */
+export interface PreviewLinkPointer {
+  button?: number
+  ctrlKey?: boolean
+  metaKey?: boolean
+  shiftKey?: boolean
+  altKey?: boolean
+}
+
+/**
+ * The single rule for "this activation opens the linked document in a new app tab": a Markdown
+ * document target reached by an unmodified primary click. Both routes call it — the plain click
+ * delegation of the preview (src/components/Preview.tsx) and the Vim ring's Return
+ * (src/App.tsx) — so normal mode behaves exactly like link navigation. A modified click keeps
+ * the OS delegation it always had. What this returns is an intent, not permission: main still
+ * authorizes the path (see FORK.md).
+ */
+export function previewLinkActivation(href: string, pointer: PreviewLinkPointer = {}): PreviewLinkActivation {
+  if (classifyPreviewHref(href) !== 'markdown') return 'delegate'
+  if ((pointer.button ?? 0) !== 0) return 'delegate'
+  if (pointer.ctrlKey || pointer.metaKey || pointer.shiftKey || pointer.altKey) return 'delegate'
+  return 'app-tab'
+}
+
 export interface PreviewLinkBand {
   top: number
   bottom: number

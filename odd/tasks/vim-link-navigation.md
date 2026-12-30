@@ -15,6 +15,8 @@ S4. `tenemos que ser coherentes mientras estamos en el modo de navegacion entre 
 
 S5. `para desactivar el modo de navegacion entre enlaces es volviendo a pulsar ctrl-m.`
 
+S6. `ahora mismo cuando estamos usando el modo link navigation podemos abrir los documentos enlazados dentro de una nueva tab. pues lo queremos tambien para el modo normal, para que cuando hagamos click en el enlace se abra en una nueva tab, en lugar de mandar la peticion fuera de la app`
+
 ## Constraints (derived from the repository, not user requirements)
 
 - Gated by the existing `settings.vimNavigation` switch and by the existing vim key handler gate
@@ -35,6 +37,7 @@ S5. `para desactivar el modo de navegacion entre enlaces es volviendo a pulsar c
 | T1 Core link-navigation mode: pure logic `src/lib/plusLinkNav.ts`, DOM glue `src/hooks/usePreviewLinkNav.ts`, App wiring for Ctrl+M / j / k / gg / G / Ctrl+D / Ctrl+U / Return, focus-ring style | S1, S2, S4, S5 | gentle-ai-worker | 5d698d3 |
 | T2 Markdown-document links open in a new tab (main-process path authorization + preload + renderer) | S3 | gentle-ai-worker | f612c1c |
 | T3 Discoverability: vim shortcut table, 15 brand locale overlays, FORK.md, README, CHANGELOG | S1-S5 | gentle-ai-worker | C3 (the commit that carries this table) |
+| T4 Normal-mode click on a linked Markdown document opens the same new app tab; every other link keeps its OS delegation. One pure rule `previewLinkActivation` in `src/lib/plusLinkNav.ts`, called by the preview click delegation and by the Vim ring's Return | S3, S6 | gentle-ai-worker | this work |
 
 ## Log
 
@@ -105,3 +108,21 @@ logic is pinned by bounded ad-hoc checks run outside the repository.
 L6. User validated the Vim link-navigation smoke test. Release set to 1.8.0 (minor bump): the bump
 updated `package.json`, `package-lock.json` (root and `packages[""]` entries only), `CHANGELOG.md` and
 this log.
+
+L7. User request, verbatim:
+
+```
+ahora mismo cuando estamos usando el modo link navigation podemos abrir los documentos enlazados dentro de una nueva tab. pues lo queremos tambien para el modo normal, para que cuando hagamos click en el enlace se abra en una nueva tab, en lugar de mandar la peticion fuera de la app
+```
+
+L8. Release bump to 1.10.0 (T4, minor bump) for the normal-mode click on a preview link, together with
+the Nix installation entry that already landed on `next` after 1.9.1: the bump updated `package.json`,
+the title of `src/index.html`, the README version line and its five download links, `CHANGELOG.md` (new
+`## [1.10.0] - 2026-12-11 — based on Moji 1.0.7` section, with the Nix entry moved out of
+`## [Unreleased]` and an empty `## [Unreleased]` heading left behind) and the `<release>` of
+`build/metainfo/dev.jvegaf.mojinext.metainfo.xml`. `flake.nix` keeps its `appImageHash`: it can only be
+refreshed once the `v1.10.0` release assets exist.
+
+Native review lineage `review-4f24b60eee77fc3b` approved and acknowledged, with one non-blocking
+advisory R4-001: when an authorized document cannot be read into a tab, `notice.openFailed` flashes and
+the click still delegates to the OS.

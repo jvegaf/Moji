@@ -31,7 +31,7 @@ import { useDebounced } from './lib/useDebounced'
 import { useDocumentState, usePanelState, useSearchState, useSettingsState, useUpdateState, type WorkspaceDocument } from './hooks/useAppState'
 import { useElementWidth } from './hooks/useElementWidth'
 import { usePreviewLinkNav } from './hooks/usePreviewLinkNav'
-import { halfPageDistance, LINK_FOCUS_CLASS, type PreviewLinkKind } from './lib/plusLinkNav'
+import { halfPageDistance, LINK_FOCUS_CLASS, previewLinkActivation } from './lib/plusLinkNav'
 import { getPreviewSchedule } from './lib/previewSchedule'
 import { beginRendererMeasure } from './lib/performanceMetrics'
 import { findLiteralMatches } from './lib/search'
@@ -2228,42 +2228,44 @@ export function App(): JSX.Element {
     void document.documentElement.requestFullscreen()
   }, [])
 
+  // Moji Next: the app-tab route for a Markdown document link, shared by the plain preview click
+  // (src/components/Preview.tsx) and the Vim ring's Return (see FORK.md).
+  const openPreviewDocumentLink = useCallback(async (href: string): Promise<boolean> => {
+    // A window started before the preload change (renderer HMR does not rebuild it) has no
+    // such method: reading it off the bridge would throw where nothing can see it.
+    const openLinked = typeof window.api.openLinkedDocument === 'function' ? window.api.openLinkedDocument : null
+    // Main is the only authority: it resolves the href against the directories the user already
+    // opened. Every refusal — no bridge, a rejection, a denial — reports false.
+    const result = openLinked === null ? null : await openLinked(href).catch(() => null)
+    if (result === null || !result.ok) return false
+    try {
+      await openPaths([result.path])
+      return true
+    } catch (error) {
+      // Authorised but never read into a tab: that activation is impossible here, so it is
+      // reported with the notice the app already uses for a failed open, and the caller's OS
+      // delegation still gets its attempt.
+      const message = error instanceof Error ? error.message : String(error)
+      flash(t('notice.openFailed', { error: friendlyErrorMessage(message, t) }), true)
+      return false
+    }
+  }, [flash, openPaths, t])
+
   // Moji Next: Ctrl+M moves a visual ring across the preview links (see FORK.md).
-  const activatePreviewLink = useCallback(
-    (anchor: HTMLAnchorElement, kind: PreviewLinkKind): void => {
-      // Anchors, external URLs and non-markdown files keep the delegation they already had.
-      if (kind !== 'markdown') {
-        anchor.click()
-        return
-      }
-      const href = anchor.getAttribute('href') ?? ''
-      void (async (): Promise<void> => {
-        // A window started before the preload change (renderer HMR does not rebuild it) has no
-        // such method: reading it off the bridge would throw where nothing can see it, so the
-        // activation would die silently instead of reaching the click delegation below.
-        const openLinked = typeof window.api.openLinkedDocument === 'function' ? window.api.openLinkedDocument : null
-        // Main is the only authority: it resolves the href against the directories the user
-        // already opened. Every refusal — no bridge, a rejection, a denial — falls through to the
-        // same click delegation as any other file link, so the OS still owns the target.
-        const result = openLinked === null ? null : await openLinked(href).catch(() => null)
-        if (result === null || !result.ok) {
-          anchor.click()
-          return
-        }
-        try {
-          await openPaths([result.path])
-        } catch (error) {
-          // Authorised but never read into a tab: that activation is impossible here, so it is
-          // reported with the notice the app already uses for a failed open, and the delegation
-          // still gets its attempt.
-          const message = error instanceof Error ? error.message : String(error)
-          flash(t('notice.openFailed', { error: friendlyErrorMessage(message, t) }), true)
-          anchor.click()
-        }
-      })()
-    },
-    [flash, openPaths, t]
-  )
+  const activatePreviewLink = useCallback((anchor: HTMLAnchorElement): void => {
+    const href = anchor.getAttribute('href') ?? ''
+    // Anchors, external URLs, non-markdown files and modified clicks keep the delegation they
+    // already had.
+    if (previewLinkActivation(href) !== 'app-tab') {
+      anchor.click()
+      return
+    }
+    void openPreviewDocumentLink(href).then((opened) => {
+      // Every refusal falls through to the same OS delegation as any other file link, so the
+      // click is never swallowed and no new error surface appears.
+      if (!opened) void openLocalPath(href)
+    })
+  }, [openLocalPath, openPreviewDocumentLink])
 
   const linkNav = usePreviewLinkNav({
     pane: previewPaneElement,
@@ -2808,6 +2810,7 @@ export function App(): JSX.Element {
       onActiveHeadingChange={setActiveHeadingId}
       settings={settings}
       onOpenLocalPath={(fileUrl) => void openLocalPath(fileUrl)}
+      onOpenDocumentLink={openPreviewDocumentLink}
       onPreviewHeadingsChange={setPreviewHeadings}
       onToggleTask={toggleTask}
       onPaneElement={setPreviewPane}
